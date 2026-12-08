@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>反无人机视觉监测与追踪实验报告</title>
+  <style>
+:root {
+  --bg: #f7f5f1;
+  --card: #ffffff;
+  --ink: #1c2430;
+  --muted: #5b6573;
+  --line: #d8dde5;
+  --accent: #0f5c4c;
+  --accent-soft: #e6f2ef;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #e8efe9 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #e7eef6 0%, transparent 50%),
+    var(--bg);
+  line-height: 1.65;
+}
+.wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+header.hero {
+  padding: 1.5rem 1.5rem 1.25rem;
+  background: linear-gradient(135deg, #0f5c4c 0%, #1d4f72 100%);
+  color: #fff;
+  border-radius: 16px;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 12px 30px rgba(15, 40, 50, 0.18);
+}
+header.hero h1 {
+  margin: 0 0 0.6rem;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+header.hero .meta {
+  opacity: 0.92;
+  font-size: 0.95rem;
+}
+nav.toc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+nav.toc h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+  color: var(--accent);
+}
+nav.toc ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  columns: 2;
+  gap: 1.5rem;
+}
+@media (max-width: 720px) {
+  nav.toc ul { columns: 1; }
+}
+nav.toc a { color: var(--ink); text-decoration: none; }
+nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+main {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1.5rem 1.6rem 2rem;
+  box-shadow: 0 8px 24px rgba(20, 30, 40, 0.05);
+}
+main h1 { display: none; }
+main h2 {
+  margin-top: 2rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--accent);
+}
+main h2:first-of-type { margin-top: 0; border-top: 0; padding-top: 0; }
+main h3 { margin-top: 1.4rem; color: #244056; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.8rem 0 1.2rem;
+  font-size: 0.95rem;
+  overflow-x: auto;
+  display: block;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--accent-soft); }
+tr:nth-child(even) td { background: #fafbfc; }
+img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  margin: 0.4rem 0 0.8rem;
+  background: #111;
+}
+.media-link { display: inline-block; max-width: 100%; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: #f0f3f7;
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  word-break: break-all;
+}
+pre {
+  background: #15202b;
+  color: #e8eef5;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+.video-block {
+  margin: 0.6rem 0 1.2rem;
+  padding: 0.75rem;
+  background: #0f1720;
+  border-radius: 12px;
+}
+.video-label {
+  margin: 0 0 0.5rem;
+  color: #c9d5e2;
+  font-size: 0.9rem;
+}
+video {
+  width: 100%;
+  max-height: 70vh;
+  background: #000;
+  border-radius: 8px;
+  display: block;
+}
+.video-dl {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+}
+.video-dl a { color: #8fd6c4; }
+footer {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+strong { color: #123; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>反无人机视觉监测与追踪实验报告</h1>
+      <div class="meta">实验室 GPU（direct241 · 6× RTX 2080 Ti） · YOLOv8n + ByteTrack · 2026-12-07<br>
+      离线网页包：图像 / GIF / MP4 / AVI 均已内嵌到 <code>assets/</code>，可用浏览器直接打开本页。</div>
+    </header>
+    <nav class='toc'><h2>目录</h2><ul><li><a href="#1-实验结论摘要">1. 实验结论（摘要）</a></li>
+<li class='sub'><a href="#11-dut-anti-uav公开可见光">1.1 DUT Anti-UAV（公开可见光）</a></li>
+<li class='sub'><a href="#13-visdrone-mot空中多目标">1.3 VisDrone-MOT（空中多目标）</a></li>
+<li><a href="#2-dut-公开数据集实验">2. DUT 公开数据集实验</a></li>
+<li class='sub'><a href="#21-数据与方法">2.1 数据与方法</a></li>
+<li class='sub'><a href="#22-检测指标">2.2 检测指标</a></li>
+<li class='sub'><a href="#23-推理延迟">2.3 推理延迟</a></li>
+<li class='sub'><a href="#24-dut-追踪演示">2.4 DUT 追踪演示</a></li>
+<li class='sub'><a href="#31-数据构成">3.1 数据构成</a></li>
+<li class='sub'><a href="#32-训练配置">3.2 训练配置</a></li>
+<li class='sub'><a href="#33-检测结果">3.3 检测结果</a></li>
+<li class='sub'><a href="#34-真实采集原始录像">3.4 真实采集原始录像</a></li>
+<li class='sub'><a href="#35-真实采集追踪可视">3.5 真实采集追踪可视</a></li>
+<li class='sub'><a href="#36-合成困难原始录像">3.6 合成困难原始录像</a></li>
+<li class='sub'><a href="#37-合成困难追踪可视">3.7 合成困难追踪可视</a></li>
+<li><a href="#4-visdrone-mot-空中多目标">4. VisDrone-MOT 空中多目标</a></li>
+<li><a href="#5-产物路径汇总">5. 产物路径汇总</a></li>
+<li><a href="#6-后续建议">6. 后续建议</a></li></ul></nav>
+    <main>
+
+<header id="title-block-header">
+<h1 class="title">反无人机视觉监测与追踪实验报告</h1>
+</header>
+<h1
+id="反无人机视觉监测与追踪实验报告">反无人机视觉监测与追踪实验报告</h1>
+<p><strong>实验平台</strong>：实验室 GPU
+服务器（<code>direct241</code>，6× RTX 2080 Ti）<br />
+<strong>任务目标</strong>：地对空 UAV <strong>检测 +
+追踪</strong>基线（公开 DUT、本机真实采集 + 合成困难数据、VisDrone
+多目标）<br />
+<strong>模型</strong>：YOLOv8n + ByteTrack<br />
+<strong>日期</strong>：2026-12-07</p>
+<hr />
+<h2 id="1-实验结论摘要">1. 实验结论（摘要）</h2>
+<h3 id="11-dut-anti-uav公开可见光">1.1 DUT Anti-UAV（公开可见光）</h3>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>验证集 mAP50</td>
+<td><strong>0.937</strong></td>
+</tr>
+<tr>
+<td>测试集 mAP50</td>
+<td><strong>0.960</strong></td>
+</tr>
+<tr>
+<td>测试集 mAP50-95</td>
+<td><strong>0.699</strong></td>
+</tr>
+<tr>
+<td>纯推理延迟（imgsz=1280）</td>
+<td><strong>≈10.5 ms/帧</strong></td>
+</tr>
+<tr>
+<td>端到端墙钟延迟</td>
+<td><strong>≈26 ms/帧（约 38 FPS）</strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-本机真实采集--合成困难数据可见光--红外">1.2 本机真实采集 +
+合成困难数据（可见光 / 红外）</h3>
+<table>
+<thead>
+<tr>
+<th>评测集</th>
+<th>可见光 mAP50</th>
+<th>红外 mAP50</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真实测试集</td>
+<td><strong>0.859</strong></td>
+<td><strong>0.704</strong></td>
+</tr>
+<tr>
+<td>合成 hold-out 全部</td>
+<td><strong>0.568</strong></td>
+<td><strong>0.938</strong></td>
+</tr>
+<tr>
+<td>合成极小目标（难）</td>
+<td><strong>0.264</strong></td>
+<td><strong>0.896</strong></td>
+</tr>
+<tr>
+<td>合成中远目标</td>
+<td><strong>0.845</strong></td>
+<td><strong>0.971</strong></td>
+</tr>
+</tbody>
+</table>
+<p>可见光极小合成目标显著更难；红外合成整体更高，但极小目标定位精度（mAP50-95）仍下降。</p>
+<h3 id="13-visdrone-mot空中多目标">1.3 VisDrone-MOT（空中多目标）</h3>
+<p>验证集 mAP50 <strong>0.399</strong>（10
+类、航拍小目标）；路口序列可同时框出多车与行人。</p>
+<hr />
+<h2 id="2-dut-公开数据集实验">2. DUT 公开数据集实验</h2>
+<h3 id="21-数据与方法">2.1 数据与方法</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据集</td>
+<td>DUT Anti-UAV（大连理工，可见光反无人机）</td>
+</tr>
+<tr>
+<td>检测划分</td>
+<td>train 5200 / val 2600 / test 2200</td>
+</tr>
+<tr>
+<td>追踪序列</td>
+<td>Anti-UAV-Tracking-V0，20 段单目标视频</td>
+</tr>
+<tr>
+<td>标注</td>
+<td>检测：VOC→YOLO 单类 <code>uav</code>；追踪：逐帧 bbox</td>
+</tr>
+<tr>
+<td>检测器</td>
+<td>YOLOv8n，imgsz 1280，batch 4，40 epoch</td>
+</tr>
+<tr>
+<td>追踪器</td>
+<td>ByteTrack</td>
+</tr>
+<tr>
+<td>环境</td>
+<td>PyTorch 1.13.1+cu116，Ultralytics 8.0.196</td>
+</tr>
+</tbody>
+</table>
+<p>根目录：<code>/mnt/sdg/public/data/ycw/cuas_exp_4090/</code></p>
+<h3 id="22-检测指标">2.2 检测指标</h3>
+<table>
+<thead>
+<tr>
+<th>集合</th>
+<th>Precision</th>
+<th>Recall</th>
+<th>mAP50</th>
+<th>mAP50-95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Val（训练末）</td>
+<td>0.973</td>
+<td>0.880</td>
+<td><strong>0.937</strong></td>
+<td>0.644</td>
+</tr>
+<tr>
+<td><strong>Test</strong></td>
+<td><strong>0.959</strong></td>
+<td><strong>0.919</strong></td>
+<td><strong>0.960</strong></td>
+<td><strong>0.699</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>训练曲线（40 epoch）</strong></p>
+<p><a class="media-link" href="assets/preview_dut/results.png" target="_blank" rel="noopener"><img src="assets/preview_dut/results.png" alt="训练 results" / loading="lazy"></a></p>
+<p><strong>测试集预测样例</strong></p>
+<p><a class="media-link" href="assets/preview_dut/val_batch0_pred.jpg" target="_blank" rel="noopener"><img src="assets/preview_dut/val_batch0_pred.jpg"
+alt="测试集预测 batch0" / loading="lazy"></a></p>
+<p><a class="media-link" href="assets/preview_dut/val_batch1_pred.jpg" target="_blank" rel="noopener"><img src="assets/preview_dut/val_batch1_pred.jpg"
+alt="测试集预测 batch1" / loading="lazy"></a></p>
+<p><strong>PR 曲线 / 混淆矩阵</strong></p>
+<p><a class="media-link" href="assets/preview_dut/PR_curve.png" target="_blank" rel="noopener"><img src="assets/preview_dut/PR_curve.png" alt="PR 曲线" / loading="lazy"></a></p>
+<p><a class="media-link" href="assets/preview_dut/confusion_matrix_normalized.png" target="_blank" rel="noopener"><img src="assets/preview_dut/confusion_matrix_normalized.png"
+alt="归一化混淆矩阵" / loading="lazy"></a></p>
+<h3 id="23-推理延迟">2.3 推理延迟</h3>
+<p>测速：RTX 2080 Ti，DUT <code>video19</code> 连续 200
+帧，imgsz=1280。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>均值 (ms)</th>
+<th>中位数 (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>预处理</td>
+<td>5.69</td>
+<td>5.59</td>
+</tr>
+<tr>
+<td><strong>推理</strong></td>
+<td><strong>10.60</strong></td>
+<td><strong>10.48</strong></td>
+</tr>
+<tr>
+<td>后处理</td>
+<td>1.38</td>
+<td>1.35</td>
+</tr>
+<tr>
+<td>流水线合计</td>
+<td>17.67</td>
+<td>17.41</td>
+</tr>
+<tr>
+<td>墙钟端到端</td>
+<td><strong>26.31</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>约 <strong>38 FPS</strong>。imgsz=640 时墙钟约 22 ms（约 46
+FPS）。</p>
+<h3 id="24-dut-追踪演示">2.4 DUT 追踪演示</h3>
+<p><strong>冒烟（早期合成）</strong></p>
+<p><a class="media-link" href="assets/preview_track/track_preview.gif" target="_blank" rel="noopener"><img src="assets/preview_track/track_preview.gif"
+alt="合成数据追踪 GIF" / loading="lazy"></a></p>
+<p><strong>video01（1050 帧，近距）</strong></p>
+<p><a class="media-link" href="assets/preview_dut/dut_video01_track.gif" target="_blank" rel="noopener"><img src="assets/preview_dut/dut_video01_track.gif"
+alt="DUT video01 追踪" / loading="lazy"></a></p>
+<table>
+<thead>
+<tr>
+<th>帧 1</th>
+<th>帧 100</th>
+<th>帧 500</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="media-link" href="assets/preview_dut/00001.jpg" target="_blank" rel="noopener"><img src="assets/preview_dut/00001.jpg" alt="f1" / loading="lazy"></a></td>
+<td><a class="media-link" href="assets/preview_dut/00100.jpg" target="_blank" rel="noopener"><img src="assets/preview_dut/00100.jpg" alt="f100" / loading="lazy"></a></td>
+<td><a class="media-link" href="assets/preview_dut/00500.jpg" target="_blank" rel="noopener"><img src="assets/preview_dut/00500.jpg" alt="f500" / loading="lazy"></a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>video13（1915 帧，楼宇小目标）</strong></p>
+<p><a class="media-link" href="assets/preview_dut/dut_v13_small_long.gif" target="_blank" rel="noopener"><img src="assets/preview_dut/dut_v13_small_long.gif"
+alt="DUT video13" / loading="lazy"></a></p>
+<p><a class="media-link" href="assets/preview_dut/v13/01000.jpg" target="_blank" rel="noopener"><img src="assets/preview_dut/v13/01000.jpg"
+alt="video13 frame 1000" / loading="lazy"></a></p>
+<p><strong>video19（1300 帧，更小目标）</strong></p>
+<p><a class="media-link" href="assets/preview_dut/dut_v19_small_long.gif" target="_blank" rel="noopener"><img src="assets/preview_dut/dut_v19_small_long.gif"
+alt="DUT video19" / loading="lazy"></a></p>
+<p><a class="media-link" href="assets/preview_dut/v19/00800.jpg" target="_blank" rel="noopener"><img src="assets/preview_dut/v19/00800.jpg"
+alt="video19 frame 800" / loading="lazy"></a></p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>近距天空</td>
+<td>高置信、框紧、ID 较稳</td>
+</tr>
+<tr>
+<td>中远距小目标</td>
+<td>可检出，偶发漏检 / ID switch</td>
+</tr>
+<tr>
+<td>多机同框</td>
+<td>DUT 追踪集为单目标</td>
+</tr>
+</tbody>
+</table>
+<p>权重：<code>runs/detect/ground_dut_yolov8n/weights/best.pt</code></p>
+<hr />
+<h2 id="3-真实采集--合成困难数据实验">3. 真实采集 +
+合成困难数据实验</h2>
+<h3 id="31-数据构成">3.1 数据构成</h3>
+<p><strong>真实采集</strong>（本机 <code>Downloads/dataset</code>
+上传）：</p>
+<p><code>.../data/raw/local_downloads_dataset/</code></p>
+<table>
+<thead>
+<tr>
+<th>划分</th>
+<th>序列数</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>train</td>
+<td>160</td>
+<td><code>visible.mp4</code> + <code>infrared.mp4</code> +
+<code>json</code>（<code>exist</code> / <code>gt_rect</code>）</td>
+</tr>
+<tr>
+<td>val</td>
+<td>67</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>test</td>
+<td>91</td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<p>抽帧进入混合检测集：</p>
+<table>
+<thead>
+<tr>
+<th>模态</th>
+<th>train</th>
+<th>val</th>
+<th>test</th>
+<th>抽样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可见光</td>
+<td>1800</td>
+<td>400</td>
+<td>400</td>
+<td>训练 stride≈25；val/test≈40</td>
+</tr>
+<tr>
+<td>红外</td>
+<td>1800</td>
+<td>400</td>
+<td>400</td>
+<td>同上</td>
+</tr>
+</tbody>
+</table>
+<p><strong>合成数据</strong>（<code>synthetic/</code>）：</p>
+<table>
+<thead>
+<tr>
+<th>子集</th>
+<th>目标尺寸</th>
+<th>图像数</th>
+<th>train.txt</th>
+<th><strong>val.txt（未参训）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>demo_small</td>
+<td>8–15 px</td>
+<td>380</td>
+<td>304</td>
+<td><strong>76</strong></td>
+</tr>
+<tr>
+<td>demo_mid</td>
+<td>16–30 px</td>
+<td>380</td>
+<td>304</td>
+<td><strong>76</strong></td>
+</tr>
+<tr>
+<td>demo_ir_small</td>
+<td>6–16 px</td>
+<td>500</td>
+<td>400</td>
+<td><strong>100</strong></td>
+</tr>
+<tr>
+<td>demo_ir_mid</td>
+<td>14–30 px</td>
+<td>500</td>
+<td>400</td>
+<td><strong>100</strong></td>
+</tr>
+</tbody>
+</table>
+<p>训练只并入 <code>train.txt</code>；<strong><code>val.txt</code>
+作合成困难测试集</strong>。</p>
+<p><strong>混合训练集</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>模态</th>
+<th>真实训练帧</th>
+<th>合成训练图</th>
+<th>合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可见光</td>
+<td>1800</td>
+<td>608</td>
+<td>2408</td>
+</tr>
+<tr>
+<td>红外</td>
+<td>1800</td>
+<td>800</td>
+<td>2600</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-训练配置">3.2 训练配置</h3>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>可见光</th>
+<th>红外</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运行名</td>
+<td><code>mixed_visible_yolov8n</code></td>
+<td><code>mixed_infrared_yolov8n</code></td>
+</tr>
+<tr>
+<td>imgsz</td>
+<td>960</td>
+<td>640</td>
+</tr>
+<tr>
+<td>batch / epochs</td>
+<td>4 / 20</td>
+<td>8 / 20</td>
+</tr>
+<tr>
+<td>类别</td>
+<td><code>uav</code></td>
+<td><code>uav</code></td>
+</tr>
+</tbody>
+</table>
+<p>权重：</p>
+<ul>
+<li><code>runs/detect/mixed_visible_yolov8n/weights/best.pt</code></li>
+<li><code>runs/detect/mixed_infrared_yolov8n/weights/best.pt</code></li>
+</ul>
+<h3 id="33-检测结果">3.3 检测结果</h3>
+<p><strong>真实测试集</strong></p>
+<table>
+<thead>
+<tr>
+<th>模态</th>
+<th>P</th>
+<th>R</th>
+<th>mAP50</th>
+<th>mAP50-95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可见光</td>
+<td>0.958</td>
+<td>0.762</td>
+<td><strong>0.859</strong></td>
+<td>0.500</td>
+</tr>
+<tr>
+<td>红外</td>
+<td>0.887</td>
+<td>0.606</td>
+<td><strong>0.704</strong></td>
+<td>0.403</td>
+</tr>
+</tbody>
+</table>
+<p><strong>合成 hold-out（未参训，更难）</strong></p>
+<table>
+<thead>
+<tr>
+<th>模态 / 子集</th>
+<th>张数</th>
+<th>P</th>
+<th>R</th>
+<th>mAP50</th>
+<th>mAP50-95</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可见光 全部</td>
+<td>152</td>
+<td>0.796</td>
+<td>0.531</td>
+<td><strong>0.568</strong></td>
+<td>0.265</td>
+</tr>
+<tr>
+<td>可见光 极小</td>
+<td>76</td>
+<td>0.531</td>
+<td>0.325</td>
+<td><strong>0.264</strong></td>
+<td>0.068</td>
+</tr>
+<tr>
+<td>可见光 中远</td>
+<td>76</td>
+<td>0.895</td>
+<td>0.800</td>
+<td><strong>0.845</strong></td>
+<td>0.470</td>
+</tr>
+<tr>
+<td>红外 全部</td>
+<td>200</td>
+<td>0.955</td>
+<td>0.902</td>
+<td><strong>0.938</strong></td>
+<td>0.604</td>
+</tr>
+<tr>
+<td>红外 极小</td>
+<td>100</td>
+<td>0.929</td>
+<td>0.867</td>
+<td><strong>0.896</strong></td>
+<td>0.466</td>
+</tr>
+<tr>
+<td>红外 中远</td>
+<td>100</td>
+<td>0.976</td>
+<td>0.945</td>
+<td><strong>0.971</strong></td>
+<td>0.718</td>
+</tr>
+</tbody>
+</table>
+<p>真实测试偏近距大目标；合成极小更接近远距离预警，可见光难度跃升最明显。</p>
+<h3 id="34-真实采集原始录像">3.4 真实采集原始录像</h3>
+<p>序列：<code>test/20190926_134054_1_8</code>（各 1000 帧 / 50 s @ 20
+fps）。以下为<strong>未画检测框</strong>的原始录像（Markdown
+预览可直接播放 GIF；完整分辨率请打开 mp4）。</p>
+<p><strong>可见光原始</strong>（1920×1080）</p>
+<p><a class="media-link" href="assets/preview_mixed/raw_real_visible.gif" target="_blank" rel="noopener"><img src="assets/preview_mixed/raw_real_visible.gif"
+alt="真实可见光原始录像" / loading="lazy"></a></p>
+<div class="video-block"><p class="video-label">完整视频（可播放 / 可下载）</p><video controls preload="metadata" playsinline src="assets/preview_mixed/raw_real_visible.mp4">您的浏览器不支持 video 标签。<a href="assets/preview_mixed/raw_real_visible.mp4">下载视频</a></video><p class="video-dl"><a href="assets/preview_mixed/raw_real_visible.mp4" download>下载：raw_real_visible.mp4</a></p></div>
+<p><strong>红外原始</strong>（640×512）</p>
+<p><a class="media-link" href="assets/preview_mixed/raw_real_infrared.gif" target="_blank" rel="noopener"><img src="assets/preview_mixed/raw_real_infrared.gif"
+alt="真实红外原始录像" / loading="lazy"></a></p>
+<div class="video-block"><p class="video-label">完整视频（可播放 / 可下载）</p><video controls preload="metadata" playsinline src="assets/preview_mixed/raw_real_infrared.mp4">您的浏览器不支持 video 标签。<a href="assets/preview_mixed/raw_real_infrared.mp4">下载视频</a></video><p class="video-dl"><a href="assets/preview_mixed/raw_real_infrared.mp4" download>下载：raw_real_infrared.mp4</a></p></div>
+<p>可见光为雾霾天空下近距四旋翼侧视，带
+HUD（前端可见光、方位/俯仰、时间戳）；红外为灰度热像，目标呈亮斑，背景有暗圆晕影。服务器原件：<code>data/raw/local_downloads_dataset/test/20190926_134054_1_8/{visible,infrared}.mp4</code>。</p>
+<h3 id="35-真实采集追踪可视">3.5 真实采集追踪可视</h3>
+<p>同一序列上的检测+追踪结果（有框）。</p>
+<p><strong>可见光</strong></p>
+<p><a class="media-link" href="assets/preview_mixed/real_visible_track.gif" target="_blank" rel="noopener"><img src="assets/preview_mixed/real_visible_track.gif"
+alt="真实可见光追踪" / loading="lazy"></a></p>
+<p><a class="media-link" href="assets/preview_mixed/real_vis/f0000.jpg" target="_blank" rel="noopener"><img src="assets/preview_mixed/real_vis/f0000.jpg"
+alt="vis f0" / loading="lazy"></a></p>
+<p><a class="media-link" href="assets/preview_mixed/real_vis/f0400.jpg" target="_blank" rel="noopener"><img src="assets/preview_mixed/real_vis/f0400.jpg"
+alt="vis f400" / loading="lazy"></a></p>
+<div class="video-block"><p class="video-label">完整视频（可播放 / 可下载）</p><video controls preload="metadata" playsinline src="assets/preview_mixed/real_visible_track.mp4">您的浏览器不支持 video 标签。<a href="assets/preview_mixed/real_visible_track.mp4">下载视频</a></video><p class="video-dl"><a href="assets/preview_mixed/real_visible_track.mp4" download>下载：real_visible_track.mp4</a></p></div>
+<p><strong>红外</strong></p>
+<p><a class="media-link" href="assets/preview_mixed/real_infrared_track.gif" target="_blank" rel="noopener"><img src="assets/preview_mixed/real_infrared_track.gif"
+alt="真实红外追踪" / loading="lazy"></a></p>
+<p><a class="media-link" href="assets/preview_mixed/real_ir/f0000.jpg" target="_blank" rel="noopener"><img src="assets/preview_mixed/real_ir/f0000.jpg" alt="ir f0" / loading="lazy"></a></p>
+<p><a class="media-link" href="assets/preview_mixed/real_ir/f0400.jpg" target="_blank" rel="noopener"><img src="assets/preview_mixed/real_ir/f0400.jpg"
+alt="ir f400" / loading="lazy"></a></p>
+<div class="video-block"><p class="video-label">完整视频（可播放 / 可下载）</p><video controls preload="metadata" playsinline src="assets/preview_mixed/real_infrared_track.mp4">您的浏览器不支持 video 标签。<a href="assets/preview_mixed/real_infrared_track.mp4">下载视频</a></video><p class="video-dl"><a href="assets/preview_mixed/real_infrared_track.mp4" download>下载：real_infrared_track.mp4</a></p></div>
+<h3 id="36-合成困难原始录像">3.6 合成困难原始录像</h3>
+<p>hold-out 正样本序列约 50 帧。可见光目标在 <strong>1920×1080</strong>
+上仅约 <strong>13×9 px（small）/ 27×20
+px（mid）</strong>，全幅缩略几乎看不见——这正是“极小/中远困难”设定。下面可见光预览为<strong>左：全幅+定位圈
+/ 右：GT
+邻域最近邻放大</strong>（绿框为真值，便于人工确认；训练与评测仍用无标注原图）。</p>
+<p><strong>可见光极小（demo_small，8–15 px）</strong>— 序列
+<code>synth_0002</code></p>
+<p><a class="media-link" href="assets/preview_mixed/raw_synth_visible_small.gif" target="_blank" rel="noopener"><img src="assets/preview_mixed/raw_synth_visible_small.gif"
+alt="合成可见光极小原始" / loading="lazy"></a></p>
+<div class="video-block"><p class="video-label">完整视频（可播放 / 可下载）</p><video controls preload="metadata" playsinline src="assets/preview_mixed/raw_synth_visible_small.mp4">您的浏览器不支持 video 标签。<a href="assets/preview_mixed/raw_synth_visible_small.mp4">下载视频</a></video><p class="video-dl"><a href="assets/preview_mixed/raw_synth_visible_small.mp4" download>下载：raw_synth_visible_small.mp4</a></p></div>
+<p><strong>可见光中远（demo_mid，16–30 px）</strong>— 序列
+<code>synth_0002</code></p>
+<p><a class="media-link" href="assets/preview_mixed/raw_synth_visible_mid.gif" target="_blank" rel="noopener"><img src="assets/preview_mixed/raw_synth_visible_mid.gif"
+alt="合成可见光 mid 原始" / loading="lazy"></a></p>
+<div class="video-block"><p class="video-label">完整视频（可播放 / 可下载）</p><video controls preload="metadata" playsinline src="assets/preview_mixed/raw_synth_visible_mid.mp4">您的浏览器不支持 video 标签。<a href="assets/preview_mixed/raw_synth_visible_mid.mp4">下载视频</a></video><p class="video-dl"><a href="assets/preview_mixed/raw_synth_visible_mid.mp4" download>下载：raw_synth_visible_mid.mp4</a></p></div>
+<p><strong>红外极小（demo_ir_small，6–16 px）</strong>— 序列
+<code>ir_0004</code></p>
+<p><a class="media-link" href="assets/preview_mixed/raw_synth_infrared_small.gif" target="_blank" rel="noopener"><img src="assets/preview_mixed/raw_synth_infrared_small.gif"
+alt="合成红外极小原始" / loading="lazy"></a></p>
+<div class="video-block"><p class="video-label">完整视频（可播放 / 可下载）</p><video controls preload="metadata" playsinline src="assets/preview_mixed/raw_synth_infrared_small.mp4">您的浏览器不支持 video 标签。<a href="assets/preview_mixed/raw_synth_infrared_small.mp4">下载视频</a></video><p class="video-dl"><a href="assets/preview_mixed/raw_synth_infrared_small.mp4" download>下载：raw_synth_infrared_small.mp4</a></p></div>
+<p><strong>红外中远（demo_ir_mid，14–30 px）</strong>— 序列
+<code>ir_0004</code></p>
+<p><a class="media-link" href="assets/preview_mixed/raw_synth_infrared_mid.gif" target="_blank" rel="noopener"><img src="assets/preview_mixed/raw_synth_infrared_mid.gif"
+alt="合成红外 mid 原始" / loading="lazy"></a></p>
+<div class="video-block"><p class="video-label">完整视频（可播放 / 可下载）</p><video controls preload="metadata" playsinline src="assets/preview_mixed/raw_synth_infrared_mid.mp4">您的浏览器不支持 video 标签。<a href="assets/preview_mixed/raw_synth_infrared_mid.mp4">下载视频</a></video><p class="video-dl"><a href="assets/preview_mixed/raw_synth_infrared_mid.mp4" download>下载：raw_synth_infrared_mid.mp4</a></p></div>
+<p>红外目标为亮热斑，对比度高于可见光小目标，故全幅更易察觉；small/mid
+主要差在斑点尺度。</p>
+<h3 id="37-合成困难追踪可视">3.7 合成困难追踪可视</h3>
+<p>同一难度上的检测+追踪结果（有框）。</p>
+<p><strong>可见光极小（demo_small）</strong></p>
+<p><a class="media-link" href="assets/preview_mixed/synth_visible_small_track.gif" target="_blank" rel="noopener"><img src="assets/preview_mixed/synth_visible_small_track.gif"
+alt="合成可见光极小" / loading="lazy"></a></p>
+<p><a class="media-link" href="assets/preview_mixed/synth_vis_small/000020.jpg" target="_blank" rel="noopener"><img src="assets/preview_mixed/synth_vis_small/000020.jpg"
+alt="synth vis small" / loading="lazy"></a></p>
+<p><strong>红外极小（demo_ir_small）</strong></p>
+<p><a class="media-link" href="assets/preview_mixed/synth_infrared_small_track.gif" target="_blank" rel="noopener"><img src="assets/preview_mixed/synth_infrared_small_track.gif"
+alt="合成红外极小" / loading="lazy"></a></p>
+<p><a class="media-link" href="assets/preview_mixed/synth_ir_small/000020.jpg" target="_blank" rel="noopener"><img src="assets/preview_mixed/synth_ir_small/000020.jpg"
+alt="synth ir small" / loading="lazy"></a></p>
+<p><strong>可见光 / 红外 mid（对照）</strong></p>
+<p><a class="media-link" href="assets/preview_mixed/synth_visible_mid_track.gif" target="_blank" rel="noopener"><img src="assets/preview_mixed/synth_visible_mid_track.gif"
+alt="合成可见光 mid" / loading="lazy"></a></p>
+<p><a class="media-link" href="assets/preview_mixed/synth_infrared_mid_track.gif" target="_blank" rel="noopener"><img src="assets/preview_mixed/synth_infrared_mid_track.gif"
+alt="合成红外 mid" / loading="lazy"></a></p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>观察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>真实可见光</td>
+<td>近距易检出，框较稳</td>
+</tr>
+<tr>
+<td>真实红外</td>
+<td>热对比好时可跟住；部分帧置信偏低</td>
+</tr>
+<tr>
+<td>合成可见光极小</td>
+<td>数像素目标，漏检/低置信更常见</td>
+</tr>
+<tr>
+<td>合成红外极小</td>
+<td>相对更稳，仍有漏检与框抖</td>
+</tr>
+<tr>
+<td>合成 mid</td>
+<td>明显好于 small，与定量一致</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-visdrone-mot-空中多目标">4. VisDrone-MOT 空中多目标</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数据</td>
+<td>train 7.6GB + val 1.5GB，<code>data/raw/visdrone_mot/</code></td>
+</tr>
+<tr>
+<td>训练</td>
+<td>每隔 15 帧抽样，1646/194，10 类，25 epoch，imgsz 1280</td>
+</tr>
+<tr>
+<td>验证</td>
+<td>P 0.492，R 0.405，<strong>mAP50 0.399</strong>，mAP50-95 0.208</td>
+</tr>
+<tr>
+<td>追踪</td>
+<td><code>uav0000137</code>（约 180 IDs）、<code>uav0000086</code>（约
+82 IDs）</td>
+</tr>
+</tbody>
+</table>
+<p><a class="media-link" href="assets/preview_visdrone/visdrone_crowd.gif" target="_blank" rel="noopener"><img src="assets/preview_visdrone/visdrone_crowd.gif"
+alt="VisDrone 路口多目标" / loading="lazy"></a></p>
+<p><a class="media-link" href="assets/preview_visdrone/visdrone_street.gif" target="_blank" rel="noopener"><img src="assets/preview_visdrone/visdrone_street.gif"
+alt="VisDrone 街道多目标" / loading="lazy"></a></p>
+<p>权重：<code>runs/detect/aerial_visdrone_mot_yolov8n/weights/best.pt</code></p>
+<hr />
+<h2 id="5-产物路径汇总">5. 产物路径汇总</h2>
+<table>
+<thead>
+<tr>
+<th>内容</th>
+<th>路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DUT 权重</td>
+<td><code>runs/detect/ground_dut_yolov8n/weights/best.pt</code></td>
+</tr>
+<tr>
+<td>混合可见光 / 红外权重</td>
+<td><code>runs/detect/mixed_visible_yolov8n/</code>
+、<code>mixed_infrared_yolov8n/</code></td>
+</tr>
+<tr>
+<td>混合数据</td>
+<td><code>data/mixed/{visible,infrared}/</code></td>
+</tr>
+<tr>
+<td>合成 hold-out</td>
+<td><code>data/synth_heldout/</code></td>
+</tr>
+<tr>
+<td>DUT 配图</td>
+<td>本地 <code>preview_dut/</code> 、<code>preview_track/</code></td>
+</tr>
+<tr>
+<td>混合配图/视频</td>
+<td>本地 <code>preview_mixed/</code></td>
+</tr>
+<tr>
+<td>VisDrone 配图</td>
+<td>本地 <code>preview_visdrone/</code></td>
+</tr>
+<tr>
+<td>脚本</td>
+<td><code>scripts/build_mixed_yolo.py</code>、<code>run_mixed_train_test.sh</code>
+等</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-后续建议">6. 后续建议</h2>
+<ol type="1">
+<li><strong>可见光极小目标</strong>：更大
+imgsz、YOLOv8s/P2、SAHI、提高合成 small 占比。</li>
+<li><strong>红外背景多样性</strong>：继续扩 <code>bank_ir</code>。</li>
+<li><strong>追踪稳定性</strong>：小目标调低 conf、放宽 ByteTrack
+丢失缓冲；或换 BoT-SORT。</li>
+<li><strong>部署加速</strong>：TensorRT FP16。</li>
+<li><strong>多机地对空</strong>：需另寻多机反无序列；Anti-UAV300
+官方跟踪仍以单目标为主。</li>
+</ol>
+<hr />
+<p><em>Markdown 预览可直接播放 GIF；AVI 请用本地播放器打开。</em></p>
+
+    </main>
+    <footer>本地离线包 · 由实验报告 Markdown 自动生成 · 打开 index.html 即可浏览</footer>
+  </div>
+</body>
+</html>
