@@ -1742,24 +1742,22 @@
     color: var(--dir-color);
   }
 
-  .research-demo-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: auto;
-  }
-
-  .research-demo-tag {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.76rem;
+  .research-demo-sub {
+    margin: auto 0 0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(26, 26, 46, 0.07);
+    font-size: 0.83rem;
     font-weight: 500;
     color: var(--ink-light);
-    background: rgba(255, 255, 255, 0.86);
-    border: 1px solid rgba(26, 26, 46, 0.09);
-    border-radius: 6px;
-    padding: 2px 8px;
-    line-height: 1.45;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+
+  .research-demo-sub .sep {
+    color: var(--dir-color);
+    opacity: 0.45;
+    margin: 0 5px;
+    font-weight: 700;
   }
 
   @media (max-width: 980px) {
@@ -2154,7 +2152,7 @@
 <span class="research-demo-arrow">→</span>
 </div>
 <h3 class="research-demo-title">智能体系统</h3>
-<div class="research-demo-tags"><span class="research-demo-tag">具身导航</span><span class="research-demo-tag">多目标追踪</span><span class="research-demo-tag">无人集群</span></div>
+<p class="research-demo-sub">具身导航<span class="sep">·</span>目标导航<span class="sep">·</span>无人集群</p>
 </a>
 <a class="research-demo-card" href="research/spatial-ai/" style="--dir-color:#1e40af;--dir-soft:#f5f8ff;--dir-border:#d2dff7;">
 <div class="research-demo-head">
@@ -2165,7 +2163,7 @@
 <span class="research-demo-arrow">→</span>
 </div>
 <h3 class="research-demo-title">Spatial AI</h3>
-<div class="research-demo-tags"><span class="research-demo-tag">3D/4D 重建</span><span class="research-demo-tag">三维分割</span><span class="research-demo-tag">点云配准</span></div>
+<p class="research-demo-sub">3D/4D 重建<span class="sep">·</span>三维分割<span class="sep">·</span>点云配准</p>
 </a>
 <a class="research-demo-card" href="research/collaborative-perception/" style="--dir-color:#0f766e;--dir-soft:#f3fbfa;--dir-border:#cbe8e4;">
 <div class="research-demo-head">
@@ -2176,7 +2174,7 @@
 <span class="research-demo-arrow">→</span>
 </div>
 <h3 class="research-demo-title">协同感知</h3>
-<div class="research-demo-tags"><span class="research-demo-tag">协同检测</span><span class="research-demo-tag">异构融合</span><span class="research-demo-tag">协同驾驶</span></div>
+<p class="research-demo-sub">协同检测<span class="sep">·</span>异构融合<span class="sep">·</span>协同驾驶</p>
 </a>
 <a class="research-demo-card" href="research/slam/" style="--dir-color:#4338ca;--dir-soft:#f6f5ff;--dir-border:#d6d4f6;">
 <div class="research-demo-head">
@@ -2187,7 +2185,7 @@
 <span class="research-demo-arrow">→</span>
 </div>
 <h3 class="research-demo-title">SLAM</h3>
-<div class="research-demo-tags"><span class="research-demo-tag">3DGS SLAM</span><span class="research-demo-tag">视觉里程计</span><span class="research-demo-tag">重定位</span></div>
+<p class="research-demo-sub">3DGS SLAM<span class="sep">·</span>视觉里程计<span class="sep">·</span>重定位</p>
 </a>
 <a class="research-demo-card" href="research/multi-agent-rl/" style="--dir-color:#b45309;--dir-soft:#fffaf2;--dir-border:#f0dcbf;">
 <div class="research-demo-head">
@@ -2198,7 +2196,7 @@
 <span class="research-demo-arrow">→</span>
 </div>
 <h3 class="research-demo-title">多智能体强化学习</h3>
-<div class="research-demo-tags"><span class="research-demo-tag">无人机追逃</span><span class="research-demo-tag">协同控制</span><span class="research-demo-tag">决策优化</span></div>
+<p class="research-demo-sub">无人机追逃<span class="sep">·</span>决策优化</p>
 </a>
 <a class="research-demo-card" href="research/ai4science/" style="--dir-color:#6d28d9;--dir-soft:#f8f5ff;--dir-border:#dfd3f7;">
 <div class="research-demo-head">
@@ -2209,7 +2207,7 @@
 <span class="research-demo-arrow">→</span>
 </div>
 <h3 class="research-demo-title">AI4Science</h3>
-<div class="research-demo-tags"><span class="research-demo-tag">固态电池研发</span><span class="research-demo-tag">能源系统优化</span></div>
+<p class="research-demo-sub">固态电池研发<span class="sep">·</span>能源系统优化</p>
 </a>
 </div>
 </section>
