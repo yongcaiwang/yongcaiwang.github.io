@@ -97,21 +97,7 @@ a:hover { text-decoration: underline; }
   font-weight: 700;
 }
 .hero-en { font-size: 14.5px; opacity: 0.85; margin: 0 0 10px; }
-.hero-tagline { font-size: 14.5px; opacity: 0.92; margin: 0 0 20px; }
-.kpi-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-  max-width: 740px;
-}
-.kpi {
-  background: rgba(255, 255, 255, 0.11);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 10px;
-  padding: 11px 14px;
-}
-.kpi-val { font-size: 23px; font-weight: 700; line-height: 1.2; }
-.kpi-label { font-size: 12px; opacity: 0.84; margin-top: 2px; }
+.hero-tagline { font-size: 14.5px; opacity: 0.92; margin: 0; }
 
 .subnav {
   max-width: 1120px;
@@ -242,7 +228,6 @@ a:hover { text-decoration: underline; }
 }
 .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
 .filter-btn.is-active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
-.filter-count { margin-left: auto; font-size: 13px; color: var(--ink-faint); }
 .year-block { margin-bottom: 20px; }
 .year-block.is-empty { display: none; }
 .year-title {
@@ -339,7 +324,6 @@ footer {
   .systems-grid { grid-template-columns: 1fr; }
   .paper-card { grid-template-columns: 1fr; gap: 8px; }
   .paper-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
-  .filter-count { margin-left: 0; width: 100%; }
 }
 </style>
 </head>
@@ -361,16 +345,10 @@ footer {
     <h1>AI4Science</h1>
     <p class="hero-en">AI for Solid-State Battery R&amp;D &amp; Energy System Optimization</p>
     <p class="hero-tagline">AI for 固态电池研发（电解液性质预测 · 电芯寿命与筛选） · 能源系统智能优化</p>
-    <div class="kpi-row">
-      <div class="kpi"><div class="kpi-val">7 篇</div><div class="kpi-label">收录代表性论文</div></div>
-      <div class="kpi"><div class="kpi-val">3 篇</div><div class="kpi-label">CCF A 顶会 / 顶刊</div></div>
-      <div class="kpi"><div class="kpi-val">3 篇</div><div class="kpi-label">2023–2027 近年成果</div></div>
-      <div class="kpi"><div class="kpi-val">0 项</div><div class="kpi-label">含开源代码 / 项目页</div></div>
-    </div>
   </div>
 </header>
 
-<div class="subnav"><a href='#overview'>方向简介</a><a href='#roadmap'>演进脉络</a><a href='#publications'>代表论文 (7)</a></div>
+<div class="subnav"><a href='#overview'>方向简介</a><a href='#roadmap'>演进脉络</a><a href='#publications'>代表论文</a></div>
 
 <main class="wrap">
   <section class="sec" id="overview">
@@ -394,7 +372,6 @@ footer {
       <button type="button" class="filter-btn" data-mode="ccfb">CCF B</button>
       <button type="button" class="filter-btn" data-mode="ccfx">交叉领域</button>
       <button type="button" class="filter-btn" data-mode="open">含开源代码 / 项目页</button>
-      <span class="filter-count" id="filter-count"></span>
     </div>
     <div class='year-block'><h3 class='year-title'>2027</h3><div class='paper-card' data-ccf='ccfa' data-open='0'><div class='paper-side'><span class='vtag ccfa'>AAAI</span></div><div><div class='paper-title'>Omni-ELF: Unifying Data, Representation, and Learning for Comprehensive Electrolyte Property Prediction</div><div class='paper-authors'>Shuo Wang, Jiaxin Yu, Peng Wang, <strong>Yongcai Wang*</strong>, Wanting Li, Zhe Huang, Yiwei Feng, Deying Li, Zhaoxin Fan. AAAI 2027</div></div></div><div class='paper-card' data-ccf='ccfa' data-open='0'><div class='paper-side'><span class='vtag ccfa'>AAAI</span></div><div><div class='paper-title'>SCOUT: From Battery Life Prediction to Risk-Controlled Cell Screening</div><div class='paper-authors'>Peng Wang, Shuo Wang, Yutao Cui, Jiaxin Yu, <strong>Yongcai Wang*</strong>, Deying Li. AAAI 2027</div></div></div></div><div class='year-block'><h3 class='year-title'>2026</h3><div class='paper-card' data-ccf='ccfx' data-open='0'><div class='paper-side'><span class='vtag ccfx'>EnB</span></div><div><div class='paper-title'><a href='https://doi.org/10.1016/j.enbuild.2026.117849' target='_blank' rel='noopener noreferrer'>DCMSAC: Device-level Collaborative Multi-agent Soft Actor-critic HVAC Control for Comfort and Energy Efficiency</a></div><div class='paper-authors'>Junzhe Hu, <strong>Yongcai Wang</strong>, Lifeng Qiao, Ruixuan Liu, Haoran Feng, Energy and Buildings 2026</div><div class='paper-badges'><a class='pbadge paper' href='https://doi.org/10.1016/j.enbuild.2026.117849' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2021 and Before</h3><div class='paper-card' data-ccf='ccfb' data-open='0'><div class='paper-side'><span class='vtag ccfb'>CN</span></div><div><div class='paper-title'><a href='../../papers/CN-Ding-2020.pdf' target='_blank' rel='noopener noreferrer'>Optimal charger placement for wireless power transfer</a></div><div class='paper-authors'>Xingjian Ding, <strong>Yongcai Wang</strong>, Guodong Sun, et al. Comput. Networks 170 (2020)</div><div class='paper-badges'><a class='pbadge paper' href='../../papers/CN-Ding-2020.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='0'><div class='paper-side'><span class='vtag ccfb'>TCS</span></div><div><div class='paper-title'><a href='../../papers/tcs-DING-2020.pdf' target='_blank' rel='noopener noreferrer'>Efficient scheduling of a mobile charger in large-scale sensor networks</a></div><div class='paper-authors'>Xingjian Ding, Wenping Chen, <strong>Yongcai Wang</strong>, Deying Li, Yi Hong. Theor. Comput. Sci. 840 (2020)</div><div class='paper-badges'><a class='pbadge paper' href='../../papers/tcs-DING-2020.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='0'><div class='paper-side'><span class='vtag ccfa'>IJCAI</span></div><div><div class='paper-title'><a href='../../papers/ijcai.pdf' target='_blank' rel='noopener noreferrer'>On the Balance of Meter Deployment Cost and NILM Accuracy</a></div><div class='paper-authors'>Xiaohong Hao, Bangsheng Tang, <strong>Yongcai Wang*</strong>. IJCAI 2015</div><div class='paper-badges'><a class='pbadge paper' href='../../papers/ijcai.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='0'><div class='paper-side'><span class='vtag ccfb'>TECS</span></div><div><div class='paper-title'><a href='../../papers/TECS-wang.pdf' target='_blank' rel='noopener noreferrer'>Monitoring Massive Appliances by a Minimal Number of Smart Meters</a></div><div class='paper-authors'><strong>Yongcai Wang*</strong>, Xiaohong Hao, Lei Song, et al. ACM TECS 13(2s), 2014</div><div class='paper-badges'><a class='pbadge paper' href='../../papers/TECS-wang.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div></div>
   </section>
@@ -412,12 +389,9 @@ footer {
 <script>
 (function () {
   var btns = document.querySelectorAll('.filter-btn');
-  var cards = document.querySelectorAll('.paper-card');
   var blocks = document.querySelectorAll('.year-block');
-  var countEl = document.getElementById('filter-count');
 
   function apply(mode) {
-    var shown = 0;
     blocks.forEach(function (blk) {
       var vis = 0;
       blk.querySelectorAll('.paper-card').forEach(function (c) {
@@ -425,11 +399,10 @@ footer {
           || (mode === 'open' && c.dataset.open === '1')
           || c.dataset.ccf === mode;
         c.classList.toggle('is-hidden', !ok);
-        if (ok) { vis += 1; shown += 1; }
+        if (ok) { vis += 1; }
       });
       blk.classList.toggle('is-empty', vis === 0);
     });
-    if (countEl) countEl.textContent = '显示 ' + shown + ' / ' + cards.length + ' 篇';
   }
 
   btns.forEach(function (b) {

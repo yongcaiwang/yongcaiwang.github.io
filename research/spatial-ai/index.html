@@ -97,21 +97,7 @@ a:hover { text-decoration: underline; }
   font-weight: 700;
 }
 .hero-en { font-size: 14.5px; opacity: 0.85; margin: 0 0 10px; }
-.hero-tagline { font-size: 14.5px; opacity: 0.92; margin: 0 0 20px; }
-.kpi-row {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-  max-width: 740px;
-}
-.kpi {
-  background: rgba(255, 255, 255, 0.11);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 10px;
-  padding: 11px 14px;
-}
-.kpi-val { font-size: 23px; font-weight: 700; line-height: 1.2; }
-.kpi-label { font-size: 12px; opacity: 0.84; margin-top: 2px; }
+.hero-tagline { font-size: 14.5px; opacity: 0.92; margin: 0; }
 
 .subnav {
   max-width: 1120px;
@@ -242,7 +228,6 @@ a:hover { text-decoration: underline; }
 }
 .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
 .filter-btn.is-active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
-.filter-count { margin-left: auto; font-size: 13px; color: var(--ink-faint); }
 .year-block { margin-bottom: 20px; }
 .year-block.is-empty { display: none; }
 .year-title {
@@ -339,7 +324,6 @@ footer {
   .systems-grid { grid-template-columns: 1fr; }
   .paper-card { grid-template-columns: 1fr; gap: 8px; }
   .paper-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
-  .filter-count { margin-left: 0; width: 100%; }
 }
 </style>
 </head>
@@ -361,16 +345,10 @@ footer {
     <h1>Spatial AI</h1>
     <p class="hero-en">Spatial AI &amp; 3D Scene Understanding</p>
     <p class="hero-tagline">3D/4D 场景重建 · 实时三维分割 · 泛化点云理解 · 低重叠几何配准</p>
-    <div class="kpi-row">
-      <div class="kpi"><div class="kpi-val">17 篇</div><div class="kpi-label">收录代表性论文</div></div>
-      <div class="kpi"><div class="kpi-val">10 篇</div><div class="kpi-label">CCF A 顶会 / 顶刊</div></div>
-      <div class="kpi"><div class="kpi-val">16 篇</div><div class="kpi-label">2023–2027 近年成果</div></div>
-      <div class="kpi"><div class="kpi-val">11 项</div><div class="kpi-label">含开源代码 / 项目页</div></div>
-    </div>
   </div>
 </header>
 
-<div class="subnav"><a href='#overview'>方向简介</a><a href='#roadmap'>演进脉络</a><a href='#demos'>演示与框架</a><a href='#publications'>代表论文 (17)</a></div>
+<div class="subnav"><a href='#overview'>方向简介</a><a href='#roadmap'>演进脉络</a><a href='#demos'>演示与框架</a><a href='#publications'>代表论文</a></div>
 
 <main class="wrap">
   <section class="sec" id="overview">
@@ -394,7 +372,6 @@ footer {
       <button type="button" class="filter-btn" data-mode="ccfb">CCF B</button>
       <button type="button" class="filter-btn" data-mode="ccfx">交叉领域</button>
       <button type="button" class="filter-btn" data-mode="open">含开源代码 / 项目页</button>
-      <span class="filter-count" id="filter-count"></span>
     </div>
     <div class='year-block'><h3 class='year-title'>2027</h3><div class='paper-card' data-ccf='ccfa' data-open='0'><div class='paper-side'><span class='vtag ccfa'>AAAI</span></div><div><div class='paper-title'>StreamIGGT: Streaming Instance-Grounded Geometry Transformer via Geometry-Guided Identity Re-Decoding</div><div class='paper-authors'>Peng Wang, Wang Chen, <strong>Yongcai Wang*</strong>, Deying Li. AAAI 2027</div></div></div></div><div class='year-block'><h3 class='year-title'>2026</h3><div class='paper-card' data-ccf='ccfa' data-open='0'><div class='paper-side'><span class='vtag ccfa'>NeurIPS</span></div><div><div class='paper-title'>CoLa3D: Composable Latent 3D Decomposition</div><div class='paper-authors'>Xudong Cai, <strong>Yongcai Wang</strong>, Deying Li, Chuanxia Zheng. NeurIPS 2026</div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>TVCG</span></div><div><div class='paper-title'><a href='https://ieeexplore.ieee.org/document/11456202/media#media' target='_blank' rel='noopener noreferrer'>Dust to Tower: Prior-Driven Coarse-to-Fine Photo-Realistic Scene Reconstruction from Sparse Uncalibrated Images</a></div><div class='paper-authors'>Xudong Cai, <strong>Yongcai Wang</strong>, Zhaoxin Fan, et al. IEEE TVCG 2026</div><div class='paper-badges'><a class='pbadge paper' href='https://ieeexplore.ieee.org/document/11456202/media#media' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/minoTrey/DUSt3R-Paper-Collection/blob/main/docs/gaussian-splatting/dust-to-tower.md' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>CVPR</span></div><div><div class='paper-title'><a href='https://github.com/PenK1nG/SAMosaic3D' target='_blank' rel='noopener noreferrer'>MOSAIC3D: Modular Scene Assembly for Real-Time 3D Segment Anything</a></div><div class='paper-authors'>Peng Wang, <strong>Yongcai Wang*</strong>, Wang Chen, Hualong Cao, et al. CVPR 2026</div><div class='paper-badges'><a class='pbadge paper' href='https://github.com/PenK1nG/SAMosaic3D' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/PenK1nG/SAMosaic3D' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2025</h3><div class='paper-card' data-ccf='ccfa' data-open='0'><div class='paper-side'><span class='vtag ccfa'>AAAI</span></div><div><div class='paper-title'><a href='https://openreview.net/forum?id=wVCOgaKBn9' target='_blank' rel='noopener noreferrer'>Mem4D: Decoupling Static and Dynamic Memory for Dynamic Scene Reconstruction</a></div><div class='paper-authors'>Xudong Cai, Shuo Wang, Peng Wang, <strong>Yongcai Wang*</strong>, et al. AAAI 2026</div><div class='paper-badges'><a class='pbadge paper' href='https://openreview.net/forum?id=wVCOgaKBn9' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>CVPR</span></div><div><div class='paper-title'><a href='https://openaccess.thecvf.com/content/CVPR2025/html/Sun_Point-Cache_Test-time_Dynamic_and_Hierarchical_Cache_for_Robust_and_Generalizable_CVPR_2025_paper.html' target='_blank' rel='noopener noreferrer'>Point-Cache: Test-time Dynamic and Hierarchical Cache for Robust and Generalizable Point Cloud Analysis</a></div><div class='paper-authors'>Hongyu Sun, Qiuhong Ke, <strong>Yongcai Wang*</strong>, et al. CVPR 2025</div><div class='paper-badges'><a class='pbadge paper' href='https://openaccess.thecvf.com/content/CVPR2025/html/Sun_Point-Cache_Test-time_Dynamic_and_Hierarchical_Cache_for_Robust_and_Generalizable_CVPR_2025_paper.html' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/auniquesun/Point-Cache' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='0'><div class='paper-side'><span class='vtag ccfb'>TOSN</span></div><div><div class='paper-title'><a href='https://doi.org/10.1145/3746453' target='_blank' rel='noopener noreferrer'>A Geometric and Hypothesis-Based Method for Low-Overlap, Sparse, and Featureless Point Set Matching</a></div><div class='paper-authors'>Xuewei Bai, <strong>Yongcai Wang*</strong>, Peng Wang, Chunxu Li, Shuo Wang, Xudong Cai, Deying Li. ACM TOSN 21(5) (2025)</div><div class='paper-badges'><a class='pbadge paper' href='https://doi.org/10.1145/3746453' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='1'><div class='paper-side'><span class='vtag ccfb'>ICMR</span></div><div><div class='paper-title'><a href='https://doi.org/10.1145/3731715.3733416' target='_blank' rel='noopener noreferrer'>QUEST: QUasi-clique Enhanced Structure-aware Transformation for Low-overlap Point Cloud Registration</a></div><div class='paper-authors'>Yance Fang, Hualong Cao, <strong>Yongcai Wang*</strong>, Haoyu Liu, Deying Li. ICMR 2025</div><div class='paper-badges'><a class='pbadge paper' href='https://doi.org/10.1145/3731715.3733416' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/Flanture/QUEST-QUasi-clique-Enhanced-Structure-aware-Transformation-for-Low-overlap-Point-Cloud-Registration' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2024</h3><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>NeurIPS</span></div><div><div class='paper-title'><a href='../../papers/neurips2024/Point_PRC.pdf' target='_blank' rel='noopener noreferrer'>A Prompt Learning Based Regulation Framework for Generalizable Point Cloud Analysis</a></div><div class='paper-authors'>Hongyu Sun, Qiuhong Ke, <strong>Yongcai Wang*</strong>, et al. NeurIPS 2024</div><div class='paper-badges'><a class='pbadge paper' href='../../papers/neurips2024/Point_PRC.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/auniquesun/Point-PRC' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>MM</span></div><div><div class='paper-title'><a href='https://www.arxiv.org/abs/2408.03598' target='_blank' rel='noopener noreferrer'>PRISM: PRogressive dependency maxImization for Scale-invariant image Matching</a></div><div class='paper-authors'>Xudong Cai, <strong>Yongcai Wang*</strong>, et al. ACM MM 2024</div><div class='paper-badges'><a class='pbadge paper' href='https://www.arxiv.org/abs/2408.03598' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/Master-cai/PRISM' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>TVCG</span></div><div><div class='paper-title'><a href='../../DMS/DMS.pdf' target='_blank' rel='noopener noreferrer'>DMS: Low-overlap Registration of 3D Point Clouds with Double-layer Multi-scale Star-graph</a></div><div class='paper-authors'>Hualong Cao, <strong>Yongcai Wang*</strong>, Deying Li. IEEE TVCG 2024</div><div class='paper-badges'><a class='pbadge paper' href='../../DMS/DMS.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge project' href='../../DMS/DMS.html' target='_blank' rel='noopener noreferrer'>Project ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>TVCG</span></div><div><div class='paper-title'><a href='../../vsformer/VSFormer.pdf' target='_blank' rel='noopener noreferrer'>VSFormer: Mining Correlations in Flexible View Set for Multi-view 3D Shape Understanding</a></div><div class='paper-authors'>Hongyu Sun, <strong>Yongcai Wang*</strong>, et al. IEEE TVCG 2024</div><div class='paper-badges'><a class='pbadge paper' href='../../vsformer/VSFormer.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge project' href='../../vsformer/VSFormer.html' target='_blank' rel='noopener noreferrer'>Project ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='1'><div class='paper-side'><span class='vtag ccfb'>ICRA</span></div><div><div class='paper-title'><a href='../../ppt/ppt.pdf' target='_blank' rel='noopener noreferrer'>Parameter-efficient Prompt Learning for 3D Point Cloud Understanding</a></div><div class='paper-authors'>Hongyu Sun, <strong>Yongcai Wang*</strong>, et al. ICRA 2024</div><div class='paper-badges'><a class='pbadge paper' href='../../ppt/ppt.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge project' href='../../ppt/ppt.html' target='_blank' rel='noopener noreferrer'>Project ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2023</h3><div class='paper-card' data-ccf='ccfb' data-open='1'><div class='paper-side'><span class='vtag ccfb'>ICRA</span></div><div><div class='paper-title'><a href='../../vipformer/vipformer.pdf' target='_blank' rel='noopener noreferrer'>ViPFormer: Efficient Vision-and-Pointcloud Transformer for Unsupervised Pointcloud Understanding</a></div><div class='paper-authors'>Hongyu Sun, <strong>Yongcai Wang*</strong>, Xudong Cai, Xuewei Bai, Deying Li. ICRA 2023</div><div class='paper-badges'><a class='pbadge paper' href='../../vipformer/vipformer.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge project' href='../../vipformer/vipformer.html' target='_blank' rel='noopener noreferrer'>Project ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='0'><div class='paper-side'><span class='vtag ccfb'>ADVEI</span></div><div><div class='paper-title'><a href='../../papers/object_detection.pdf' target='_blank' rel='noopener noreferrer'>An object detection algorithm combining semantic and geometric information of the 3D point cloud</a></div><div class='paper-authors'>Zhe Huang, <strong>Yongcai Wang*</strong>, Jie Wen, Peng Wang, Xudong Cai. Adv. Eng. Informatics 56 (2023)</div><div class='paper-badges'><a class='pbadge paper' href='../../papers/object_detection.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div><div class='paper-card' data-ccf='ccfx' data-open='1'><div class='paper-side'><span class='vtag ccfx'>IJCNN</span></div><div><div class='paper-title'><a href='https://doi.org/10.1109/IJCNN54540.2023.10191728' target='_blank' rel='noopener noreferrer'>Boundary-Aware Set Abstraction for 3D Object Detection</a></div><div class='paper-authors'>Zhe Huang, <strong>Yongcai Wang*</strong>, Xingui Tang, Hongyu Sun. IJCNN 2023</div><div class='paper-badges'><a class='pbadge paper' href='https://doi.org/10.1109/IJCNN54540.2023.10191728' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/HuangZhe885/Boundary-Aware-SA' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2022</h3><div class='paper-card' data-ccf='ccfb' data-open='0'><div class='paper-side'><span class='vtag ccfb'>ISMAR</span></div><div><div class='paper-title'>VTONShoes: Virtual Try-on of Shoes in Augmented Reality on a Mobile Device</div><div class='paper-authors'>Wenshuang Song, Yanhe Gong, <strong>Yongcai Wang*</strong>. ISMAR 2022</div></div></div></div>
   </section>
@@ -412,12 +389,9 @@ footer {
 <script>
 (function () {
   var btns = document.querySelectorAll('.filter-btn');
-  var cards = document.querySelectorAll('.paper-card');
   var blocks = document.querySelectorAll('.year-block');
-  var countEl = document.getElementById('filter-count');
 
   function apply(mode) {
-    var shown = 0;
     blocks.forEach(function (blk) {
       var vis = 0;
       blk.querySelectorAll('.paper-card').forEach(function (c) {
@@ -425,11 +399,10 @@ footer {
           || (mode === 'open' && c.dataset.open === '1')
           || c.dataset.ccf === mode;
         c.classList.toggle('is-hidden', !ok);
-        if (ok) { vis += 1; shown += 1; }
+        if (ok) { vis += 1; }
       });
       blk.classList.toggle('is-empty', vis === 0);
     });
-    if (countEl) countEl.textContent = '显示 ' + shown + ' / ' + cards.length + ' 篇';
   }
 
   btns.forEach(function (b) {
