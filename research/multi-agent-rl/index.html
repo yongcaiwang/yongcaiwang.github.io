@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>多智能体强化学习（Multi-Agent Reinforcement Learning &amp; Control）— 王永才教授课题组研究方向</title>
-<meta name="description" content="多智能体强化学习 — 三维多无人机博弈追逃 · 扰动恢复协同规划 · 建筑能源多智能体控制 · 在线优化决策。中国人民大学王永才教授课题组代表性研究方向与论文成果。">
+<meta name="description" content="多智能体强化学习 — 三维多无人机博弈追逃 · 扰动恢复协同规划 · 建筑能源多智能体控制 · 在线优化决策。中国人民大学王永才教授课题组主要工作贡献总结与代表性论文。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ a:hover { text-decoration: underline; }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 249, 247, 0.94);
+  background: rgba(250, 249, 247, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -59,10 +59,7 @@ a:hover { text-decoration: underline; }
   font-size: 13.5px;
   font-weight: 500;
 }
-.back-home {
-  color: var(--ink);
-  font-weight: 600;
-}
+.back-home { color: var(--ink); font-weight: 600; }
 .back-home:hover { color: var(--ruc); text-decoration: none; }
 .lang-pill {
   font-size: 12px;
@@ -73,11 +70,7 @@ a:hover { text-decoration: underline; }
   background: #fff;
 }
 .lang-pill:hover { border-color: var(--ruc); color: var(--ruc); text-decoration: none; }
-.dir-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
+.dir-nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .dir-nav a {
   font-size: 12.5px;
   padding: 4px 11px;
@@ -87,17 +80,8 @@ a:hover { text-decoration: underline; }
   border: 1px solid transparent;
   transition: all 0.16s ease;
 }
-.dir-nav a:hover {
-  color: var(--ink);
-  border-color: var(--border);
-  background: #fff;
-  text-decoration: none;
-}
-.dir-nav a.is-current {
-  background: var(--accent);
-  color: #fff;
-  font-weight: 500;
-}
+.dir-nav a:hover { color: var(--ink); border-color: var(--border); background: #fff; text-decoration: none; }
+.dir-nav a.is-current { background: var(--accent); color: #fff; font-weight: 500; }
 
 /* Hero */
 .hero {
@@ -105,10 +89,7 @@ a:hover { text-decoration: underline; }
   color: #fff;
   padding: 44px 22px 38px;
 }
-.hero-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-}
+.hero-inner { max-width: 1120px; margin: 0 auto; }
 .hero-kicker {
   display: inline-flex;
   align-items: center;
@@ -127,19 +108,9 @@ a:hover { text-decoration: underline; }
   font-family: "Noto Serif SC", Georgia, serif;
   font-size: clamp(26px, 4vw, 36px);
   font-weight: 700;
-  letter-spacing: 0.01em;
 }
-.hero-en {
-  font-size: 15px;
-  opacity: 0.85;
-  margin: 0 0 14px;
-  font-weight: 400;
-}
-.hero-tagline {
-  font-size: 14.5px;
-  opacity: 0.92;
-  margin: 0 0 22px;
-}
+.hero-en { font-size: 15px; opacity: 0.85; margin: 0 0 12px; }
+.hero-tagline { font-size: 14.5px; opacity: 0.92; margin: 0 0 22px; }
 .kpi-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -152,26 +123,35 @@ a:hover { text-decoration: underline; }
   border-radius: 10px;
   padding: 12px 15px;
 }
-.kpi-val {
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.2;
+.kpi-val { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.kpi-label { font-size: 12px; opacity: 0.84; margin-top: 3px; }
+
+/* Sub-anchor bar */
+.subnav {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 22px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.kpi-label {
-  font-size: 12px;
-  opacity: 0.84;
-  margin-top: 3px;
+.subnav a {
+  font-size: 13px;
+  color: var(--ink-light);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 12px;
 }
+.subnav a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
 /* Main */
 .wrap {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 32px 22px 64px;
+  padding: 26px 22px 64px;
 }
-.sec {
-  margin-bottom: 38px;
-}
+.sec { margin-bottom: 42px; }
 .sec-head {
   display: flex;
   align-items: center;
@@ -185,53 +165,155 @@ a:hover { text-decoration: underline; }
   color: var(--ink);
   white-space: nowrap;
 }
-.sec-line {
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
+.sec-line { flex: 1; height: 1px; background: var(--border); }
 .summary-box {
   background: var(--card);
   border: 1px solid var(--border);
   border-left: 4px solid var(--accent);
   border-radius: 8px;
-  padding: 18px 20px;
+  padding: 18px 22px;
   color: var(--ink);
   box-shadow: var(--shadow);
-  margin-bottom: 18px;
 }
 .summary-box p { margin: 0; }
 
-/* Pillars */
-.pillars {
+/* Roadmap Timeline */
+.roadmap {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 14px;
 }
-.pillar-card {
+.rm-step {
   background: var(--card);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
   border-radius: 8px;
-  padding: 16px 18px;
+  padding: 15px 17px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.rm-era {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  padding: 2px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+.rm-step h3 {
+  margin: 2px 0 0;
+  font-size: 15.5px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.rm-step p {
+  margin: 0;
+  font-size: 13.8px;
+  color: var(--ink-light);
+  line-height: 1.62;
+}
+.rm-chips {
+  margin-top: auto;
+  padding-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.rm-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 7px;
+}
+
+/* Key Contributions Cards */
+.contrib-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contrib-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
   box-shadow: var(--shadow);
 }
-.pillar-num {
+.contrib-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.contrib-tag {
   font-size: 12px;
   font-weight: 700;
   color: var(--accent);
-  letter-spacing: 0.06em;
-  margin-bottom: 4px;
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
 }
-.pillar-card h3 {
-  margin: 0 0 6px;
-  font-size: 16px;
+.contrib-venues {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-faint);
+}
+.contrib-card h3 {
+  margin: 0 0 12px;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 17.5px;
   color: var(--ink);
+  line-height: 1.45;
 }
-.pillar-card p {
+.contrib-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.cblock {
+  background: var(--paper);
+  border: 1px solid #ebe6dc;
+  border-radius: 7px;
+  padding: 11px 13px;
+}
+.cblock.is-core {
+  background: #fdfbf7;
+  border-color: var(--border);
+  border-left: 3px solid var(--accent);
+}
+.cblock-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+.cblock.is-core .cblock-label { color: var(--accent); }
+.cblock p {
   margin: 0;
-  font-size: 14px;
+  font-size: 13.8px;
   color: var(--ink-light);
-  line-height: 1.65;
+  line-height: 1.62;
+}
+.contrib-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
 }
 
 /* Featured systems */
@@ -251,37 +333,13 @@ a:hover { text-decoration: underline; }
   padding: 18px 20px;
   box-shadow: var(--shadow);
   color: inherit;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
-.sys-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(26, 26, 46, 0.12);
-  text-decoration: none;
-}
-.sys-kicker {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--sys-color, var(--accent));
-}
-.sys-title {
-  font-family: "Noto Serif SC", Georgia, serif;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.sys-desc {
-  margin: 0;
-  font-size: 14px;
-  color: var(--ink-light);
-  line-height: 1.6;
-}
-.sys-cta {
-  margin-top: auto;
-  padding-top: 6px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--sys-color, var(--accent));
-}
+.sys-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26, 26, 46, 0.12); text-decoration: none; }
+.sys-kicker { font-size: 12px; font-weight: 600; color: var(--sys-color, var(--accent)); }
+.sys-title { font-family: "Noto Serif SC", Georgia, serif; font-size: 17px; font-weight: 700; color: var(--ink); }
+.sys-desc { margin: 0; font-size: 14px; color: var(--ink-light); line-height: 1.6; }
+.sys-cta { margin-top: auto; padding-top: 6px; font-size: 13.5px; font-weight: 600; color: var(--sys-color, var(--accent)); }
 
 /* Media gallery */
 .media-grid {
@@ -306,38 +364,13 @@ a:hover { text-decoration: underline; }
   background: #111827;
   display: block;
 }
-.media-card img {
-  background: #ffffff;
-  padding: 10px;
-  border-bottom: 1px solid var(--border);
-}
-.media-meta {
-  padding: 12px 15px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-}
-.media-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.5;
-}
-.media-link {
-  margin-top: auto;
-  font-size: 13px;
-  font-weight: 500;
-}
+.media-card img { background: #ffffff; padding: 10px; border-bottom: 1px solid var(--border); }
+.media-meta { padding: 12px 15px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.media-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.5; }
+.media-link { margin-top: auto; font-size: 13px; font-weight: 500; }
 
 /* Paper filter & list */
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
-}
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
 .filter-btn {
   border: 1px solid var(--border);
   background: #fff;
@@ -349,17 +382,8 @@ a:hover { text-decoration: underline; }
   transition: all 0.15s ease;
 }
 .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
-.filter-btn.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  font-weight: 500;
-}
-.filter-count {
-  margin-left: auto;
-  font-size: 13px;
-  color: var(--ink-faint);
-}
+.filter-btn.is-active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+.filter-count { margin-left: auto; font-size: 13px; color: var(--ink-faint); }
 .year-block { margin-bottom: 22px; }
 .year-block.is-empty { display: none; }
 .year-title {
@@ -383,17 +407,9 @@ a:hover { text-decoration: underline; }
   margin-bottom: 10px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.paper-card:hover {
-  border-color: #c5beb2;
-  box-shadow: var(--shadow);
-}
+.paper-card:hover { border-color: #c5beb2; box-shadow: var(--shadow); }
 .paper-card.is-hidden { display: none; }
-.paper-side {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  align-items: flex-start;
-}
+.paper-side { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
 .vtag {
   display: inline-block;
   font-size: 12px;
@@ -416,26 +432,11 @@ a:hover { text-decoration: underline; }
   padding: 1px 6px;
   font-weight: 600;
 }
-.paper-title {
-  font-size: 15.5px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.48;
-  margin-bottom: 4px;
-}
+.paper-title { font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.48; margin-bottom: 4px; }
 .paper-title a { color: var(--ink); }
 .paper-title a:hover { color: var(--accent); }
-.paper-authors {
-  font-size: 13.5px;
-  color: var(--ink-light);
-  line-height: 1.55;
-}
-.paper-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
+.paper-authors { font-size: 13.5px; color: var(--ink-light); line-height: 1.55; }
+.paper-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .pbadge {
   display: inline-flex;
   align-items: center;
@@ -454,11 +455,7 @@ a:hover { text-decoration: underline; }
 .pbadge.paper { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
 
 /* Other directions footer grid */
-.other-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px;
-}
+.other-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .other-card {
   display: block;
   background: var(--paper-warm);
@@ -468,12 +465,7 @@ a:hover { text-decoration: underline; }
   color: var(--ink);
   transition: all 0.16s ease;
 }
-.other-card:hover {
-  background: #fff;
-  border-color: var(--ruc);
-  box-shadow: var(--shadow);
-  text-decoration: none;
-}
+.other-card:hover { background: #fff; border-color: var(--ruc); box-shadow: var(--shadow); text-decoration: none; }
 .other-card .en { font-size: 11.5px; color: var(--ink-faint); display: block; }
 .other-card .zh { font-size: 15px; font-weight: 600; color: var(--ink); }
 
@@ -485,8 +477,9 @@ footer {
   color: var(--ink-faint);
 }
 
-@media (max-width: 780px) {
-  .pillars, .systems-grid { grid-template-columns: 1fr; }
+@media (max-width: 860px) {
+  .contrib-grid { grid-template-columns: 1fr; }
+  .systems-grid { grid-template-columns: 1fr; }
   .paper-card { grid-template-columns: 1fr; gap: 8px; }
   .paper-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .filter-count { margin-left: 0; width: 100%; }
@@ -522,18 +515,29 @@ footer {
   </div>
 </header>
 
+<div class="subnav"><a href='#overview'>方向综述</a><a href='#roadmap'>演进脉络</a><a href='#contributions'>主要工作贡献总结</a><a href='#publications'>完整论文清单 (10)</a></div>
+
 <main class="wrap">
   <section class="sec" id="overview">
-    <div class="sec-head"><h2>方向概览与研究主线</h2><div class="sec-line"></div></div>
-    <div class="summary-box"><p>面向复杂动态博弈、工业产线扰动与大规模分布式控制系统，课题组研究具备显式结构建模与高效通信机制的多智能体强化学习（MARL）与在线决策方法，将图注意力网络、阶段感知引导与分布式柔性执行器-评论家（SAC）引入无人机集群追逃、制造系统恢复及绿色建筑设备级协同控制等真实任务。</p></div>
-    <div class="pillars"><div class='pillar-card'><div class='pillar-num'>01</div><h3>多无人机三维博弈与追逃决策</h3><p>基于类型感知图注意力网络建模异构无人机间的空间博弈关系，提升三维连续空间下多无人机协同围捕与追逃策略的泛化性与成功率。</p></div><div class='pillar-card'><div class='pillar-num'>02</div><h3>工业扰动恢复与阶段引导 MAPPO</h3><p>针对装配产线突发扰动下的多工位协同恢复，提出阶段感知引导注入的循环 MAPPO 框架，加速长视野稀疏奖励下的策略收敛。</p></div><div class='pillar-card'><div class='pillar-num'>03</div><h3>设备级协同控制与绿色节能</h3><p>提出面向暖通空调（HVAC）系统的设备级协同多智能体 SAC 控制框架（DCMSAC），在保障室内热舒适度的同时显著降低建筑综合能耗。</p></div><div class='pillar-card'><div class='pillar-num'>04</div><h3>轨迹优化、共识通信与在线决策</h3><p>围绕共识知识共享（CCKS）、多无人机精细化数据采集轨迹规划、在线冲突消解与无线充电调度，夯实多智能体决策与优化算法基础。</p></div></div>
+    <div class="sec-head"><h2>方向综述与定位</h2><div class="sec-line"></div></div>
+    <div class="summary-box"><p>面向复杂物理博弈、工业产线突发扰动与大规模分布式控制系统，课题组致力于将显式图结构建模、领域先验引导与共识通信机制融入多智能体强化学习（MARL）与在线优化决策，突破传统 MARL 在异构协作、长视野稀疏奖励、高通信开销与真实物理约束下难以稳定收敛的瓶颈，在无人机对抗博弈、智能制造恢复调度与绿色建筑协同节能等场景实现系统落地。</p></div>
+  </section>
+
+  <section class="sec" id="roadmap">
+    <div class="sec-head"><h2>技术演进脉络</h2><div class="sec-line"></div></div>
+    <div class="roadmap"><div class='rm-step'><span class='rm-era'>2015–2023</span><h3>在线优化、资源调度与多无人机轨迹规划基础</h3><p>围绕混合网络任务路由、增量单纯形在线模型自适应（AAAI）、无线充电调度、多无人机精细化数据采集轨迹优化（TON&#x27;21）及在线冲突消解，夯实分布式决策与组合优化基础。</p><div class='rm-chips'><span class='rm-chip'>AAAI</span><span class='rm-chip'>TON&#x27;21</span><span class='rm-chip'>Inf.Sci.&#x27;23</span></div></div><div class='rm-step'><span class='rm-era'>2026</span><h3>结构化 MARL 在博弈、制造与能源系统的全面突破</h3><p>集中攻克三维多无人机类型感知图注意力追逃博弈、产线扰动恢复阶段引导循环 MAPPO、去中心化共识通信与知识共享（CCKS）及设备级暖通协同 SAC 控制（DCMSAC）。</p><div class='rm-chips'><span class='rm-chip'>CASE&#x27;26 × 3</span><span class='rm-chip'>Energy &amp; Buildings&#x27;26</span></div></div></div>
+  </section>
+
+  <section class="sec" id="contributions">
+    <div class="sec-head"><h2>主要工作与核心学术贡献总结</h2><div class="sec-line"></div></div>
+    <div class="contrib-list"><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>工业制造扰动恢复 · 结构化 MARL</span><span class='contrib-venues'>IEEE CASE 2026</span></div><h3>面向装配产线扰动恢复的阶段感知引导循环 MAPPO</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>工业装配线面对设备故障、工人缺勤与紧急插单等突发扰动时，传统启发式规则僵化，而纯端到端 MARL 难以在决策期有效吸收异构外部恢复先验，导致恢复周期长、交付率下降。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>提出阶段感知引导注入（Phase-Aware Guidance Injection）的循环 MAPPO 框架，根据扰动演化阶段动态融合外部恢复策略先验与循环隐状态记忆，显著缩短异常恢复时间（ART）并维持高准时交付率（OTD）。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>发表于自动化与制造顶会 IEEE CASE 2026，探索了领域知识与多智能体强化学习融合的新范式。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='https://arxiv.org/abs/2606.16330' target='_blank' rel='noopener noreferrer'>CASE Paper Paper ↗</a></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>去中心化协同与通信效率</span><span class='contrib-venues'>IEEE CASE 2026</span></div><h3>面向去中心化 MARL 的共识通信与知识共享（CCKS）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>在去中心化训练与执行（DTDE）合作 MARL 中，现有基于动作建议的知识共享往往盲目服从教师指导、忽视师生策略兼容性，引发过度通信、负迁移与训练不稳定。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>提出基于共识筛选的通信与知识共享框架（CCKS），动态评估智能体间的策略兼容性并仅在形成有效共识时触发知识迁移，大幅削减冗余通信并提升群体收敛稳定性。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>发表于 IEEE CASE 2026 并开源代码，为大规模可扩展去中心化多智能体学习提供了轻量化协同机制。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='https://arxiv.org/abs/2606.12281' target='_blank' rel='noopener noreferrer'>CCKS Paper ↗</a><a class='pbadge code' href='https://github.com/yuanxpy/CCKS' target='_blank' rel='noopener noreferrer'>CCKS Code ↗</a></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>三维无人集群博弈与轨迹协同</span><span class='contrib-venues'>IEEE CASE 2026 · IEEE/ACM TON 2021</span></div><h3>三维多无人机类型感知图注意力追逃博弈与精细化轨迹规划</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>三维连续空域下的多无人机对抗追逃面临角色异构、空间关系动态演化与高维连续动作协作等严峻挑战。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>引入类型感知图注意力网络显式建模追捕者与逃逸者之间的异构交互拓扑，提升三维协同围捕策略的泛化性与成功率；结合前期多无人机精细化轨迹优化（TON&#x27;21），打通对抗博弈与任务规划。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>支撑低空无人集群自主博弈、围捕与高效协同巡检任务。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='../../finegrained/Fine-Grained.pdf' target='_blank' rel='noopener noreferrer'>TON Paper Paper ↗</a></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>连续控制与绿色建筑协同节能</span><span class='contrib-venues'>Energy and Buildings 2026</span></div><h3>设备级协同多智能体 Soft Actor-Critic 暖通节能控制（DCMSAC）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>大型建筑暖通空调（HVAC）系统由众多强耦合子设备组成，在室外气象与室内人员动态变化下极难同时兼顾热舒适度与全局能耗最优。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>设计设备级协同多智能体 SAC 连续控制框架（DCMSAC），通过多智能体协同策略优化实现各暖通设备的精细化动态联动调控。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>发表于建筑能源权威期刊 Energy and Buildings (2026)，验证了 MARL 在高维真实能源控制系统中的工程价值。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='https://doi.org/10.1016/j.enbuild.2026.117849' target='_blank' rel='noopener noreferrer'>DCMSAC Paper ↗</a></div></article></div>
   </section>
 
   
   
 
   <section class="sec" id="publications">
-    <div class="sec-head"><h2>代表性论文清单</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><h2>完整代表性论文清单</h2><div class="sec-line"></div></div>
     <div class="filter-bar">
       <button type="button" class="filter-btn is-active" data-mode="all">全部论文</button>
       <button type="button" class="filter-btn" data-mode="ccfa">CCF A</button>

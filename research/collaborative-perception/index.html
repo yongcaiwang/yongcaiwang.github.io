@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>协同感知（Collaborative Perception）— 王永才教授课题组研究方向</title>
-<meta name="description" content="协同感知 — LLM 协同驾驶决策落地 · 异构无准备在线协同 · 不确定性增强融合 · 鲁棒位姿对齐。中国人民大学王永才教授课题组代表性研究方向与论文成果。">
+<meta name="description" content="协同感知 — LLM 协同驾驶决策落地 · 异构无准备在线协同 · 不确定性增强融合 · 鲁棒位姿对齐。中国人民大学王永才教授课题组主要工作贡献总结与代表性论文。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ a:hover { text-decoration: underline; }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 249, 247, 0.94);
+  background: rgba(250, 249, 247, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -59,10 +59,7 @@ a:hover { text-decoration: underline; }
   font-size: 13.5px;
   font-weight: 500;
 }
-.back-home {
-  color: var(--ink);
-  font-weight: 600;
-}
+.back-home { color: var(--ink); font-weight: 600; }
 .back-home:hover { color: var(--ruc); text-decoration: none; }
 .lang-pill {
   font-size: 12px;
@@ -73,11 +70,7 @@ a:hover { text-decoration: underline; }
   background: #fff;
 }
 .lang-pill:hover { border-color: var(--ruc); color: var(--ruc); text-decoration: none; }
-.dir-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
+.dir-nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .dir-nav a {
   font-size: 12.5px;
   padding: 4px 11px;
@@ -87,17 +80,8 @@ a:hover { text-decoration: underline; }
   border: 1px solid transparent;
   transition: all 0.16s ease;
 }
-.dir-nav a:hover {
-  color: var(--ink);
-  border-color: var(--border);
-  background: #fff;
-  text-decoration: none;
-}
-.dir-nav a.is-current {
-  background: var(--accent);
-  color: #fff;
-  font-weight: 500;
-}
+.dir-nav a:hover { color: var(--ink); border-color: var(--border); background: #fff; text-decoration: none; }
+.dir-nav a.is-current { background: var(--accent); color: #fff; font-weight: 500; }
 
 /* Hero */
 .hero {
@@ -105,10 +89,7 @@ a:hover { text-decoration: underline; }
   color: #fff;
   padding: 44px 22px 38px;
 }
-.hero-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-}
+.hero-inner { max-width: 1120px; margin: 0 auto; }
 .hero-kicker {
   display: inline-flex;
   align-items: center;
@@ -127,19 +108,9 @@ a:hover { text-decoration: underline; }
   font-family: "Noto Serif SC", Georgia, serif;
   font-size: clamp(26px, 4vw, 36px);
   font-weight: 700;
-  letter-spacing: 0.01em;
 }
-.hero-en {
-  font-size: 15px;
-  opacity: 0.85;
-  margin: 0 0 14px;
-  font-weight: 400;
-}
-.hero-tagline {
-  font-size: 14.5px;
-  opacity: 0.92;
-  margin: 0 0 22px;
-}
+.hero-en { font-size: 15px; opacity: 0.85; margin: 0 0 12px; }
+.hero-tagline { font-size: 14.5px; opacity: 0.92; margin: 0 0 22px; }
 .kpi-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -152,26 +123,35 @@ a:hover { text-decoration: underline; }
   border-radius: 10px;
   padding: 12px 15px;
 }
-.kpi-val {
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.2;
+.kpi-val { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.kpi-label { font-size: 12px; opacity: 0.84; margin-top: 3px; }
+
+/* Sub-anchor bar */
+.subnav {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 22px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.kpi-label {
-  font-size: 12px;
-  opacity: 0.84;
-  margin-top: 3px;
+.subnav a {
+  font-size: 13px;
+  color: var(--ink-light);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 12px;
 }
+.subnav a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
 /* Main */
 .wrap {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 32px 22px 64px;
+  padding: 26px 22px 64px;
 }
-.sec {
-  margin-bottom: 38px;
-}
+.sec { margin-bottom: 42px; }
 .sec-head {
   display: flex;
   align-items: center;
@@ -185,53 +165,155 @@ a:hover { text-decoration: underline; }
   color: var(--ink);
   white-space: nowrap;
 }
-.sec-line {
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
+.sec-line { flex: 1; height: 1px; background: var(--border); }
 .summary-box {
   background: var(--card);
   border: 1px solid var(--border);
   border-left: 4px solid var(--accent);
   border-radius: 8px;
-  padding: 18px 20px;
+  padding: 18px 22px;
   color: var(--ink);
   box-shadow: var(--shadow);
-  margin-bottom: 18px;
 }
 .summary-box p { margin: 0; }
 
-/* Pillars */
-.pillars {
+/* Roadmap Timeline */
+.roadmap {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 14px;
 }
-.pillar-card {
+.rm-step {
   background: var(--card);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
   border-radius: 8px;
-  padding: 16px 18px;
+  padding: 15px 17px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.rm-era {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  padding: 2px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+.rm-step h3 {
+  margin: 2px 0 0;
+  font-size: 15.5px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.rm-step p {
+  margin: 0;
+  font-size: 13.8px;
+  color: var(--ink-light);
+  line-height: 1.62;
+}
+.rm-chips {
+  margin-top: auto;
+  padding-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.rm-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 7px;
+}
+
+/* Key Contributions Cards */
+.contrib-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contrib-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
   box-shadow: var(--shadow);
 }
-.pillar-num {
+.contrib-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.contrib-tag {
   font-size: 12px;
   font-weight: 700;
   color: var(--accent);
-  letter-spacing: 0.06em;
-  margin-bottom: 4px;
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
 }
-.pillar-card h3 {
-  margin: 0 0 6px;
-  font-size: 16px;
+.contrib-venues {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-faint);
+}
+.contrib-card h3 {
+  margin: 0 0 12px;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 17.5px;
   color: var(--ink);
+  line-height: 1.45;
 }
-.pillar-card p {
+.contrib-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.cblock {
+  background: var(--paper);
+  border: 1px solid #ebe6dc;
+  border-radius: 7px;
+  padding: 11px 13px;
+}
+.cblock.is-core {
+  background: #fdfbf7;
+  border-color: var(--border);
+  border-left: 3px solid var(--accent);
+}
+.cblock-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+.cblock.is-core .cblock-label { color: var(--accent); }
+.cblock p {
   margin: 0;
-  font-size: 14px;
+  font-size: 13.8px;
   color: var(--ink-light);
-  line-height: 1.65;
+  line-height: 1.62;
+}
+.contrib-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
 }
 
 /* Featured systems */
@@ -251,37 +333,13 @@ a:hover { text-decoration: underline; }
   padding: 18px 20px;
   box-shadow: var(--shadow);
   color: inherit;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
-.sys-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(26, 26, 46, 0.12);
-  text-decoration: none;
-}
-.sys-kicker {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--sys-color, var(--accent));
-}
-.sys-title {
-  font-family: "Noto Serif SC", Georgia, serif;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.sys-desc {
-  margin: 0;
-  font-size: 14px;
-  color: var(--ink-light);
-  line-height: 1.6;
-}
-.sys-cta {
-  margin-top: auto;
-  padding-top: 6px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--sys-color, var(--accent));
-}
+.sys-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26, 26, 46, 0.12); text-decoration: none; }
+.sys-kicker { font-size: 12px; font-weight: 600; color: var(--sys-color, var(--accent)); }
+.sys-title { font-family: "Noto Serif SC", Georgia, serif; font-size: 17px; font-weight: 700; color: var(--ink); }
+.sys-desc { margin: 0; font-size: 14px; color: var(--ink-light); line-height: 1.6; }
+.sys-cta { margin-top: auto; padding-top: 6px; font-size: 13.5px; font-weight: 600; color: var(--sys-color, var(--accent)); }
 
 /* Media gallery */
 .media-grid {
@@ -306,38 +364,13 @@ a:hover { text-decoration: underline; }
   background: #111827;
   display: block;
 }
-.media-card img {
-  background: #ffffff;
-  padding: 10px;
-  border-bottom: 1px solid var(--border);
-}
-.media-meta {
-  padding: 12px 15px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-}
-.media-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.5;
-}
-.media-link {
-  margin-top: auto;
-  font-size: 13px;
-  font-weight: 500;
-}
+.media-card img { background: #ffffff; padding: 10px; border-bottom: 1px solid var(--border); }
+.media-meta { padding: 12px 15px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.media-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.5; }
+.media-link { margin-top: auto; font-size: 13px; font-weight: 500; }
 
 /* Paper filter & list */
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
-}
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
 .filter-btn {
   border: 1px solid var(--border);
   background: #fff;
@@ -349,17 +382,8 @@ a:hover { text-decoration: underline; }
   transition: all 0.15s ease;
 }
 .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
-.filter-btn.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  font-weight: 500;
-}
-.filter-count {
-  margin-left: auto;
-  font-size: 13px;
-  color: var(--ink-faint);
-}
+.filter-btn.is-active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+.filter-count { margin-left: auto; font-size: 13px; color: var(--ink-faint); }
 .year-block { margin-bottom: 22px; }
 .year-block.is-empty { display: none; }
 .year-title {
@@ -383,17 +407,9 @@ a:hover { text-decoration: underline; }
   margin-bottom: 10px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.paper-card:hover {
-  border-color: #c5beb2;
-  box-shadow: var(--shadow);
-}
+.paper-card:hover { border-color: #c5beb2; box-shadow: var(--shadow); }
 .paper-card.is-hidden { display: none; }
-.paper-side {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  align-items: flex-start;
-}
+.paper-side { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
 .vtag {
   display: inline-block;
   font-size: 12px;
@@ -416,26 +432,11 @@ a:hover { text-decoration: underline; }
   padding: 1px 6px;
   font-weight: 600;
 }
-.paper-title {
-  font-size: 15.5px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.48;
-  margin-bottom: 4px;
-}
+.paper-title { font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.48; margin-bottom: 4px; }
 .paper-title a { color: var(--ink); }
 .paper-title a:hover { color: var(--accent); }
-.paper-authors {
-  font-size: 13.5px;
-  color: var(--ink-light);
-  line-height: 1.55;
-}
-.paper-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
+.paper-authors { font-size: 13.5px; color: var(--ink-light); line-height: 1.55; }
+.paper-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .pbadge {
   display: inline-flex;
   align-items: center;
@@ -454,11 +455,7 @@ a:hover { text-decoration: underline; }
 .pbadge.paper { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
 
 /* Other directions footer grid */
-.other-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px;
-}
+.other-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .other-card {
   display: block;
   background: var(--paper-warm);
@@ -468,12 +465,7 @@ a:hover { text-decoration: underline; }
   color: var(--ink);
   transition: all 0.16s ease;
 }
-.other-card:hover {
-  background: #fff;
-  border-color: var(--ruc);
-  box-shadow: var(--shadow);
-  text-decoration: none;
-}
+.other-card:hover { background: #fff; border-color: var(--ruc); box-shadow: var(--shadow); text-decoration: none; }
 .other-card .en { font-size: 11.5px; color: var(--ink-faint); display: block; }
 .other-card .zh { font-size: 15px; font-weight: 600; color: var(--ink); }
 
@@ -485,8 +477,9 @@ footer {
   color: var(--ink-faint);
 }
 
-@media (max-width: 780px) {
-  .pillars, .systems-grid { grid-template-columns: 1fr; }
+@media (max-width: 860px) {
+  .contrib-grid { grid-template-columns: 1fr; }
+  .systems-grid { grid-template-columns: 1fr; }
   .paper-card { grid-template-columns: 1fr; gap: 8px; }
   .paper-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .filter-count { margin-left: 0; width: 100%; }
@@ -522,18 +515,29 @@ footer {
   </div>
 </header>
 
+<div class="subnav"><a href='#overview'>方向综述</a><a href='#roadmap'>演进脉络</a><a href='#contributions'>主要工作贡献总结</a><a href='#demos'>演示视频 / 架构</a><a href='#publications'>完整论文清单 (10)</a></div>
+
 <main class="wrap">
   <section class="sec" id="overview">
-    <div class="sec-head"><h2>方向概览与研究主线</h2><div class="sec-line"></div></div>
-    <div class="summary-box"><p>单机感知易受远距稀疏、遮挡与视野局限影响。协同感知与协同驾驶通过车-车、车-路及多无人机之间的信息与决策互补，突破单视角物理瓶颈。课题组系统攻克了位姿误差、异构模型兼容、通信带宽受限、融合不确定性以及大模型高层协同决策到可执行轨迹落地等核心难题，在 AAAI、NeurIPS、ECCV、ACM MM（Oral 3.97%）、ICRA、CASE、ADVEI 等连续产出代表成果。</p></div>
-    <div class="pillars"><div class='pillar-card'><div class='pillar-num'>01</div><h3>LLM 协同驾驶决策-轨迹落地（CoDriveD2T）</h3><p>针对大模型多车语义协商与底层运动规划间的鸿沟，提出融合动力学约束的共识决策、有序阶段边界对齐与语义引导轨迹精炼（AAAI&#x27;27）。</p></div><div class='pillar-card'><div class='pillar-num'>02</div><h3>异构无准备在线协同（BOLT）</h3><p>面向现实场景中不同架构与传感器的异构智能体，提出无需预先对齐准备的在线轻量适配机制（NeurIPS&#x27;26），降低多主体协同接入成本。</p></div><div class='pillar-card'><div class='pillar-num'>03</div><h3>鲁棒位姿对齐与不确定性融合（RoCo / UECP / ACCO）</h3><p>通过迭代目标匹配与位姿联合修正（ACM MM&#x27;24 Oral 3.97%）、不确定性增强协同融合（ECCV&#x27;26）与高效离散化表示（ICRA&#x27;25），应对定位噪声与通信约束。</p></div><div class='pillar-card'><div class='pillar-num'>04</div><h3>多模态实例级协同与知识共享（EIMC / CCKS）</h3><p>融合视觉与点云多模态实例线索（ICRA&#x27;26），并在共识通信机制下实现轻量级知识共享（CASE&#x27;26），支撑复杂交通与无人集群实时协同。</p></div></div>
+    <div class="sec-head"><h2>方向综述与定位</h2><div class="sec-line"></div></div>
+    <div class="summary-box"><p>单机传感器在远距稀疏、遮挡与盲区场景中存在物理天花板。课题组长期聚焦面向智能网联汽车与无人集群的多智能体协同感知与协同驾驶，针对现实落地中最棘手的「位姿误差错位、通信带宽受限、跨车融合权重偏差、异构模型难以即插即用、以及高层协同决策难以落地」五大核心瓶颈，形成了一套从底层特征融合到高层大模型协同规划的完整开源技术体系。</p></div>
+  </section>
+
+  <section class="sec" id="roadmap">
+    <div class="sec-head"><h2>技术演进脉络</h2><div class="sec-line"></div></div>
+    <div class="roadmap"><div class='rm-step'><span class='rm-era'>2023–2024</span><h3>分布式协同估计与抗位姿误差鲁棒对齐</h3><p>建立通信高效分布式相对状态估计（JSAC&#x27;23）与 BEV 协同深度精炼（CoDRMA），并提出 RoCo（ACM MM&#x27;24 Oral 3.97%）攻克位姿噪声导致的跨车特征错位难题。</p><div class='rm-chips'><span class='rm-chip'>JSAC&#x27;23</span><span class='rm-chip'>CoDRMA</span><span class='rm-chip'>RoCo (MM Oral)</span></div></div><div class='rm-step'><span class='rm-era'>2025</span><h3>超越离散网格的灵活融合与异构车联语义协同</h3><p>反思主流离散化 BEV 特征图传输与融合的灵活性局限（ACCO），并结合语义信息与智能体异构性提升智慧车联协同 3D 检测性能（ADVEI&#x27;25）。</p><div class='rm-chips'><span class='rm-chip'>ACCO (ICRA&#x27;25)</span><span class='rm-chip'>ADVEI&#x27;25</span></div></div><div class='rm-step'><span class='rm-era'>2026</span><h3>早协同、无偏不确定性融合与无准备异构在线适配</h3><p>集中突破 EIMC 多模态实例级轻量体素早协同、UECP 无偏观测可靠性融合、CCKS 共识知识共享，以及 BOLT（NeurIPS&#x27;26）无准备异构智能体即插即用在线适配。</p><div class='rm-chips'><span class='rm-chip'>EIMC</span><span class='rm-chip'>UECP</span><span class='rm-chip'>CCKS</span><span class='rm-chip'>BOLT (NeurIPS&#x27;26)</span></div></div><div class='rm-step'><span class='rm-era'>2027</span><h3>迈向大模型协同自动驾驶决策与轨迹规划</h3><p>提出 CoDriveD2T（AAAI&#x27;27），将多智能体协同从感知层延伸至大模型语义协商与动力学安全轨迹执行层。</p><div class='rm-chips'><span class='rm-chip'>CoDriveD2T (AAAI&#x27;27)</span></div></div></div>
+  </section>
+
+  <section class="sec" id="contributions">
+    <div class="sec-head"><h2>主要工作与核心学术贡献总结</h2><div class="sec-line"></div></div>
+    <div class="contrib-list"><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>异构即插即用协同 · 顶会代表作</span><span class='contrib-venues'>NeurIPS 2026（CCF A）</span></div><h3>面向「无准备异构协同感知」的在线轻量适配（BOLT）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>现有异构协同感知普遍依赖离线联合训练或针对合作方模型的预先适配；然而真实道路上偶遇的网联车辆通常由不同厂商独立训练，无法提前进行协同准备。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>定义并系统解决「无准备异构协同感知（Preparation-Free Heterogeneous Cooperative Perception）」这一关键实际问题，提出在线轻量适配框架 BOLT，实现独立训练异构智能体之间的即插即用实时协同。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>发表于 NeurIPS 2026 并开源代码，大幅扫清多厂商异构网联车协同感知走向真实路端部署的核心障碍。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='https://arxiv.org/abs/2605.00405' target='_blank' rel='noopener noreferrer'>BOLT Paper ↗</a><a class='pbadge code' href='https://github.com/sidiangongyuan/BOLT' target='_blank' rel='noopener noreferrer'>BOLT Code ↗</a></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>无偏不确定性融合 · 顶会代表作</span><span class='contrib-venues'>ECCV 2026</span></div><h3>基于无偏观测可靠性的不确定性增强协同感知（UECP）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>主流协同感知常利用与检测头共同训练的置信度图来分配跨智能体融合权重，但该置信度与检测结果天然耦合，无法提供客观无偏的局部观测质量证据。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>解耦观测可靠性评估与检测预测，显式估计各智能体在 BEV 空间不同区域的点云观测不确定性图，在本地证据充分时保持自主置信、证据薄弱时精准借助邻车互补信息。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>发表于 ECCV 2026 并开源实现，在多种遮挡与远距稀疏场景下显著提升协同 3D 检测稳健性。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='https://arxiv.org/abs/2606.23046' target='_blank' rel='noopener noreferrer'>UECP Paper ↗</a><a class='pbadge code' href='https://github.com/sidiangongyuan/UECP' target='_blank' rel='noopener noreferrer'>UECP Code ↗</a></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>通信高效与早协同范式</span><span class='contrib-venues'>ICRA 2026 · ICRA 2025</span></div><h3>实例级多模态早协同（EIMC）与超越离散化特征融合（ACCO）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>传统多模态协同遵循「先本地融合再传输」流程，需要高带宽发送稠密特征图；而离散化特征网格也限制了对关键信息区域的灵活聚焦。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>EIMC 创新性提出早协同范式，在极低通信带宽下交互实例感知的轻量协同体素，兼顾多模态精度与带宽效率；ACCO 深入剖析并突破离散特征图融合的固有瓶颈，提升跨智能体关键特征提取与融合灵活性。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>连续发表于 ICRA 2025 / 2026（EIMC 获 Oral）并全部开源，实现感知精度与通信负载的显著帕累托改进。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='https://arxiv.org/abs/2603.02532' target='_blank' rel='noopener noreferrer'>EIMC Paper ↗</a><a class='pbadge code' href='https://github.com/sidiangongyuan/EIMC' target='_blank' rel='noopener noreferrer'>EIMC Code ↗</a><a class='pbadge paper' href='https://arxiv.org/abs/2503.13946' target='_blank' rel='noopener noreferrer'>ICRA Paper Paper ↗</a><a class='pbadge code' href='https://github.com/sidiangongyuan/ACCO' target='_blank' rel='noopener noreferrer'>ICRA Paper Code ↗</a></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>抗位姿噪声标杆工作 · ACM MM Oral</span><span class='contrib-venues'>ACM MM 2024（Oral, 3.97%）· ADVEI 2025 · CASE 2024</span></div><h3>迭代目标匹配与位姿修正的鲁棒协同感知（RoCo / CoDRMA）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>真实网联车队中存在定位误差与通信异步，极小的相对位姿偏差便会在特征融合时造成严重的空间错位与检测性能崩塌。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>RoCo 提出迭代目标匹配与相对位姿联合调整机制，在无需完美定位前提下自动校正跨车几何错位；CoDRMA 与 ADVEI&#x27;25 进一步从双掩码双注意力深度细化与异构语义融合维度提升检测鲁棒性。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>RoCo 入选 ACM MM 2024 Oral（录用率 3.97%）并开源，成为抗位姿噪声协同感知领域的重要代表方法。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='https://arxiv.org/html/2408.00257v1' target='_blank' rel='noopener noreferrer'>RoCo Paper ↗</a><a class='pbadge code' href='https://github.com/HuangZhe885/RoCo' target='_blank' rel='noopener noreferrer'>RoCo Code ↗</a><a class='pbadge paper' href='https://www.sciencedirect.com/science/article/abs/pii/S1474034625002447' target='_blank' rel='noopener noreferrer'>ADVEI Paper Paper ↗</a><a class='pbadge code' href='https://github.com/HuangZhe885/Collaborative-Perception' target='_blank' rel='noopener noreferrer'>ADVEI Paper Code ↗</a><a class='pbadge paper' href='https://doi.org/10.1109/CASE59546.2024.10711318' target='_blank' rel='noopener noreferrer'>CoDRMA Paper ↗</a></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>大模型协同驾驶决策 · 最新突破</span><span class='contrib-venues'>AAAI 2027（CCF A）</span></div><h3>LLM 协同自动驾驶的决策-轨迹落地框架（CoDriveD2T）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>多车大模型协同协商产生的高层语义决策难以直接转化为满足动力学约束、阶段一致的连续可执行驾驶轨迹。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>通过动力学感知 LLM 共识决策（LCDM）、运动学阶段有序边界对齐（OBA）与语义引导轨迹精炼（STR），将多车协同从感知融合进一步推进至可解释、安全可控的闭环规划执行。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>发表于 AAAI 2027，在高交互换道与复杂路口场景下取得显著闭环驾驶得分提升。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='https://arxiv.org/abs/2612.09397' target='_blank' rel='noopener noreferrer'>CoDriveD2T Paper ↗</a></div></article></div>
   </section>
 
   
   <section class='sec' id='demos'><div class='sec-head'><h2>代表性成果可视化与演示</h2><div class='sec-line'></div></div><div class='media-grid'><div class='media-card'><img loading='lazy' src='../../JSAC2023/overview.png' alt='分布式无人集群协同相对状态估计架构示意图（IEEE JSAC 2023）'><div class='media-meta'><div class='media-title'>分布式无人集群协同相对状态估计架构示意图（IEEE JSAC 2023）</div><a class='media-link' href='../../JSAC2023/JSAC2023Wang.html'>查看 JSAC2023 项目页 ↗</a></div></div><div class='media-card'><video controls preload='metadata' playsinline src='../../JSAC2023/JSAC.mp4'></video><div class='media-meta'><div class='media-title'>通信受限条件下的多无人机协同估计与追踪动态演示</div><a class='media-link' href='../../JSAC2023/JSAC2023Wang.html'>查看项目详情 ↗</a></div></div></div></section>
 
   <section class="sec" id="publications">
-    <div class="sec-head"><h2>代表性论文清单</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><h2>完整代表性论文清单</h2><div class="sec-line"></div></div>
     <div class="filter-bar">
       <button type="button" class="filter-btn is-active" data-mode="all">全部论文</button>
       <button type="button" class="filter-btn" data-mode="ccfa">CCF A</button>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SLAM（SLAM &amp; Spatial Localization）— 王永才教授课题组研究方向</title>
-<meta name="description" content="SLAM — 3DGS SLAM · 深度视觉里程计 · 协同建图与重定位 · 稀疏网络可定位性理论。中国人民大学王永才教授课题组代表性研究方向与论文成果。">
+<meta name="description" content="SLAM — 3DGS SLAM · 深度视觉里程计 · 协同建图与重定位 · 稀疏网络可定位性理论。中国人民大学王永才教授课题组主要工作贡献总结与代表性论文。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ a:hover { text-decoration: underline; }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 249, 247, 0.94);
+  background: rgba(250, 249, 247, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -59,10 +59,7 @@ a:hover { text-decoration: underline; }
   font-size: 13.5px;
   font-weight: 500;
 }
-.back-home {
-  color: var(--ink);
-  font-weight: 600;
-}
+.back-home { color: var(--ink); font-weight: 600; }
 .back-home:hover { color: var(--ruc); text-decoration: none; }
 .lang-pill {
   font-size: 12px;
@@ -73,11 +70,7 @@ a:hover { text-decoration: underline; }
   background: #fff;
 }
 .lang-pill:hover { border-color: var(--ruc); color: var(--ruc); text-decoration: none; }
-.dir-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
+.dir-nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .dir-nav a {
   font-size: 12.5px;
   padding: 4px 11px;
@@ -87,17 +80,8 @@ a:hover { text-decoration: underline; }
   border: 1px solid transparent;
   transition: all 0.16s ease;
 }
-.dir-nav a:hover {
-  color: var(--ink);
-  border-color: var(--border);
-  background: #fff;
-  text-decoration: none;
-}
-.dir-nav a.is-current {
-  background: var(--accent);
-  color: #fff;
-  font-weight: 500;
-}
+.dir-nav a:hover { color: var(--ink); border-color: var(--border); background: #fff; text-decoration: none; }
+.dir-nav a.is-current { background: var(--accent); color: #fff; font-weight: 500; }
 
 /* Hero */
 .hero {
@@ -105,10 +89,7 @@ a:hover { text-decoration: underline; }
   color: #fff;
   padding: 44px 22px 38px;
 }
-.hero-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-}
+.hero-inner { max-width: 1120px; margin: 0 auto; }
 .hero-kicker {
   display: inline-flex;
   align-items: center;
@@ -127,19 +108,9 @@ a:hover { text-decoration: underline; }
   font-family: "Noto Serif SC", Georgia, serif;
   font-size: clamp(26px, 4vw, 36px);
   font-weight: 700;
-  letter-spacing: 0.01em;
 }
-.hero-en {
-  font-size: 15px;
-  opacity: 0.85;
-  margin: 0 0 14px;
-  font-weight: 400;
-}
-.hero-tagline {
-  font-size: 14.5px;
-  opacity: 0.92;
-  margin: 0 0 22px;
-}
+.hero-en { font-size: 15px; opacity: 0.85; margin: 0 0 12px; }
+.hero-tagline { font-size: 14.5px; opacity: 0.92; margin: 0 0 22px; }
 .kpi-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -152,26 +123,35 @@ a:hover { text-decoration: underline; }
   border-radius: 10px;
   padding: 12px 15px;
 }
-.kpi-val {
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.2;
+.kpi-val { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.kpi-label { font-size: 12px; opacity: 0.84; margin-top: 3px; }
+
+/* Sub-anchor bar */
+.subnav {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 22px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.kpi-label {
-  font-size: 12px;
-  opacity: 0.84;
-  margin-top: 3px;
+.subnav a {
+  font-size: 13px;
+  color: var(--ink-light);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 12px;
 }
+.subnav a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
 /* Main */
 .wrap {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 32px 22px 64px;
+  padding: 26px 22px 64px;
 }
-.sec {
-  margin-bottom: 38px;
-}
+.sec { margin-bottom: 42px; }
 .sec-head {
   display: flex;
   align-items: center;
@@ -185,53 +165,155 @@ a:hover { text-decoration: underline; }
   color: var(--ink);
   white-space: nowrap;
 }
-.sec-line {
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
+.sec-line { flex: 1; height: 1px; background: var(--border); }
 .summary-box {
   background: var(--card);
   border: 1px solid var(--border);
   border-left: 4px solid var(--accent);
   border-radius: 8px;
-  padding: 18px 20px;
+  padding: 18px 22px;
   color: var(--ink);
   box-shadow: var(--shadow);
-  margin-bottom: 18px;
 }
 .summary-box p { margin: 0; }
 
-/* Pillars */
-.pillars {
+/* Roadmap Timeline */
+.roadmap {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 14px;
 }
-.pillar-card {
+.rm-step {
   background: var(--card);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
   border-radius: 8px;
-  padding: 16px 18px;
+  padding: 15px 17px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.rm-era {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  padding: 2px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+.rm-step h3 {
+  margin: 2px 0 0;
+  font-size: 15.5px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.rm-step p {
+  margin: 0;
+  font-size: 13.8px;
+  color: var(--ink-light);
+  line-height: 1.62;
+}
+.rm-chips {
+  margin-top: auto;
+  padding-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.rm-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 7px;
+}
+
+/* Key Contributions Cards */
+.contrib-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contrib-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
   box-shadow: var(--shadow);
 }
-.pillar-num {
+.contrib-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.contrib-tag {
   font-size: 12px;
   font-weight: 700;
   color: var(--accent);
-  letter-spacing: 0.06em;
-  margin-bottom: 4px;
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
 }
-.pillar-card h3 {
-  margin: 0 0 6px;
-  font-size: 16px;
+.contrib-venues {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-faint);
+}
+.contrib-card h3 {
+  margin: 0 0 12px;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 17.5px;
   color: var(--ink);
+  line-height: 1.45;
 }
-.pillar-card p {
+.contrib-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.cblock {
+  background: var(--paper);
+  border: 1px solid #ebe6dc;
+  border-radius: 7px;
+  padding: 11px 13px;
+}
+.cblock.is-core {
+  background: #fdfbf7;
+  border-color: var(--border);
+  border-left: 3px solid var(--accent);
+}
+.cblock-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+.cblock.is-core .cblock-label { color: var(--accent); }
+.cblock p {
   margin: 0;
-  font-size: 14px;
+  font-size: 13.8px;
   color: var(--ink-light);
-  line-height: 1.65;
+  line-height: 1.62;
+}
+.contrib-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
 }
 
 /* Featured systems */
@@ -251,37 +333,13 @@ a:hover { text-decoration: underline; }
   padding: 18px 20px;
   box-shadow: var(--shadow);
   color: inherit;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
-.sys-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(26, 26, 46, 0.12);
-  text-decoration: none;
-}
-.sys-kicker {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--sys-color, var(--accent));
-}
-.sys-title {
-  font-family: "Noto Serif SC", Georgia, serif;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.sys-desc {
-  margin: 0;
-  font-size: 14px;
-  color: var(--ink-light);
-  line-height: 1.6;
-}
-.sys-cta {
-  margin-top: auto;
-  padding-top: 6px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--sys-color, var(--accent));
-}
+.sys-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26, 26, 46, 0.12); text-decoration: none; }
+.sys-kicker { font-size: 12px; font-weight: 600; color: var(--sys-color, var(--accent)); }
+.sys-title { font-family: "Noto Serif SC", Georgia, serif; font-size: 17px; font-weight: 700; color: var(--ink); }
+.sys-desc { margin: 0; font-size: 14px; color: var(--ink-light); line-height: 1.6; }
+.sys-cta { margin-top: auto; padding-top: 6px; font-size: 13.5px; font-weight: 600; color: var(--sys-color, var(--accent)); }
 
 /* Media gallery */
 .media-grid {
@@ -306,38 +364,13 @@ a:hover { text-decoration: underline; }
   background: #111827;
   display: block;
 }
-.media-card img {
-  background: #ffffff;
-  padding: 10px;
-  border-bottom: 1px solid var(--border);
-}
-.media-meta {
-  padding: 12px 15px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-}
-.media-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.5;
-}
-.media-link {
-  margin-top: auto;
-  font-size: 13px;
-  font-weight: 500;
-}
+.media-card img { background: #ffffff; padding: 10px; border-bottom: 1px solid var(--border); }
+.media-meta { padding: 12px 15px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.media-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.5; }
+.media-link { margin-top: auto; font-size: 13px; font-weight: 500; }
 
 /* Paper filter & list */
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
-}
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
 .filter-btn {
   border: 1px solid var(--border);
   background: #fff;
@@ -349,17 +382,8 @@ a:hover { text-decoration: underline; }
   transition: all 0.15s ease;
 }
 .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
-.filter-btn.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  font-weight: 500;
-}
-.filter-count {
-  margin-left: auto;
-  font-size: 13px;
-  color: var(--ink-faint);
-}
+.filter-btn.is-active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+.filter-count { margin-left: auto; font-size: 13px; color: var(--ink-faint); }
 .year-block { margin-bottom: 22px; }
 .year-block.is-empty { display: none; }
 .year-title {
@@ -383,17 +407,9 @@ a:hover { text-decoration: underline; }
   margin-bottom: 10px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.paper-card:hover {
-  border-color: #c5beb2;
-  box-shadow: var(--shadow);
-}
+.paper-card:hover { border-color: #c5beb2; box-shadow: var(--shadow); }
 .paper-card.is-hidden { display: none; }
-.paper-side {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  align-items: flex-start;
-}
+.paper-side { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
 .vtag {
   display: inline-block;
   font-size: 12px;
@@ -416,26 +432,11 @@ a:hover { text-decoration: underline; }
   padding: 1px 6px;
   font-weight: 600;
 }
-.paper-title {
-  font-size: 15.5px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.48;
-  margin-bottom: 4px;
-}
+.paper-title { font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.48; margin-bottom: 4px; }
 .paper-title a { color: var(--ink); }
 .paper-title a:hover { color: var(--accent); }
-.paper-authors {
-  font-size: 13.5px;
-  color: var(--ink-light);
-  line-height: 1.55;
-}
-.paper-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
+.paper-authors { font-size: 13.5px; color: var(--ink-light); line-height: 1.55; }
+.paper-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .pbadge {
   display: inline-flex;
   align-items: center;
@@ -454,11 +455,7 @@ a:hover { text-decoration: underline; }
 .pbadge.paper { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
 
 /* Other directions footer grid */
-.other-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px;
-}
+.other-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .other-card {
   display: block;
   background: var(--paper-warm);
@@ -468,12 +465,7 @@ a:hover { text-decoration: underline; }
   color: var(--ink);
   transition: all 0.16s ease;
 }
-.other-card:hover {
-  background: #fff;
-  border-color: var(--ruc);
-  box-shadow: var(--shadow);
-  text-decoration: none;
-}
+.other-card:hover { background: #fff; border-color: var(--ruc); box-shadow: var(--shadow); text-decoration: none; }
 .other-card .en { font-size: 11.5px; color: var(--ink-faint); display: block; }
 .other-card .zh { font-size: 15px; font-weight: 600; color: var(--ink); }
 
@@ -485,8 +477,9 @@ footer {
   color: var(--ink-faint);
 }
 
-@media (max-width: 780px) {
-  .pillars, .systems-grid { grid-template-columns: 1fr; }
+@media (max-width: 860px) {
+  .contrib-grid { grid-template-columns: 1fr; }
+  .systems-grid { grid-template-columns: 1fr; }
   .paper-card { grid-template-columns: 1fr; gap: 8px; }
   .paper-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .filter-count { margin-left: 0; width: 100%; }
@@ -522,18 +515,29 @@ footer {
   </div>
 </header>
 
+<div class="subnav"><a href='#overview'>方向综述</a><a href='#roadmap'>演进脉络</a><a href='#contributions'>主要工作贡献总结</a><a href='#demos'>演示视频 / 架构</a><a href='#publications'>完整论文清单 (22)</a></div>
+
 <main class="wrap">
   <section class="sec" id="overview">
-    <div class="sec-head"><h2>方向概览与研究主线</h2><div class="sec-line"></div></div>
-    <div class="summary-box"><p>精准定位与地图构建是机器人和无人系统自主运行的空间基石。课题组深耕十余年，构建了从底层数学理论（刚性图划分、无翻转条件、重心坐标可定位性）到系统级视觉定位建图（移动端协同 SLAM、先验点云地图视觉重定位、序列匹配深度视觉里程计、Gaussian Splatting SLAM 以及 SLAM-MOT 联合框架）的完整技术链条。</p></div>
-    <div class="pillars"><div class='pillar-card'><div class='pillar-num'>01</div><h3>3DGS SLAM 与深度视觉里程计</h3><p>探索高效关键帧与补充建图策略的 Gaussian Splatting SLAM（SupGS-SLAM）以及基于序列匹配精炼与训练平滑的深度视觉里程计（MambaVO）。</p></div><div class='pillar-card'><div class='pillar-num'>02</div><h3>协同 SLAM 与追踪联合系统</h3><p>构建面向移动终端的点线特征与地图缓存协同系统（ColSLAM），并提出基于轨迹段与查询图的同步定位、建图与多目标追踪一体化框架（GSLAMOT）。</p></div><div class='pillar-card'><div class='pillar-num'>03</div><h3>先验地图视觉重定位</h3><p>研究面向压缩激光雷达先验地图的视觉位置识别（VOLoc），并系统总结先验地图视觉重定位领域进展（《软件学报》2024 综述）。</p></div><div class='pillar-card'><div class='pillar-num'>04</div><h3>图实现与稀疏网络可定位性理论</h3><p>建立距离图最大刚性簇识别（EMI）、冗余/全局刚性划分（GPART）、无翻转定位条件（Flipping-Free）与稀疏网络联合边推断定位（InferLoc）等理论基础。</p></div></div>
+    <div class="sec-head"><h2>方向综述与定位</h2><div class="sec-line"></div></div>
+    <div class="summary-box"><p>精准定位与空间建图是课题组深耕十余年的核心积淀，构建了罕见的「底层几何与图论可定位性理论 ↔ 移动端/多机协同视觉 SLAM ↔ 压缩先验地图视觉重定位 ↔ 深度视觉里程计与 3DGS 高保真建图」全栈技术谱系。既在 IEEE/ACM TON、TMC、Ubicomp 等顶刊顶会奠定了距离图刚性与无翻转定位理论基础，也在 CVPR、ACM MM、ICRA、《软件学报》等持续产出高影响开源视觉 SLAM 系统与权威综述。</p></div>
+  </section>
+
+  <section class="sec" id="roadmap">
+    <div class="sec-head"><h2>技术演进脉络</h2><div class="sec-line"></div></div>
+    <div class="roadmap"><div class='rm-step'><span class='rm-era'>2014–2023</span><h3>稀疏网络定位、无翻转条件与三维刚性图理论奠基</h3><p>系统攻克稀疏网络可定位性判定与图实现难题，提出 WCS、无翻转条件（TMC&#x27;22）、重心坐标可定位性理论（TON&#x27;23）、EMI 最大刚性簇与 GPART 刚性分量划分，并发表《自动化学报》图实现综述。</p><div class='rm-chips'><span class='rm-chip'>Ubicomp</span><span class='rm-chip'>TMC&#x27;22</span><span class='rm-chip'>TON&#x27;23</span><span class='rm-chip'>EMI / GPART</span></div></div><div class='rm-step'><span class='rm-era'>2023–2024</span><h3>移动端协同 SLAM、跨模态视觉重定位与 SLAM-MOT 联合</h3><p>在系统层面接连推出手机端多机协同 SLAM（ColSLAM）、压缩激光雷达先验地图视觉重定位（VOLoc）、动态定位建图追踪一体化框架（GSLAMOT）及《软件学报》先验地图视觉重定位综述。</p><div class='rm-chips'><span class='rm-chip'>ColSLAM</span><span class='rm-chip'>VOLoc</span><span class='rm-chip'>GSLAMOT</span><span class='rm-chip'>软件学报&#x27;24</span></div></div><div class='rm-step'><span class='rm-era'>2025</span><h3>复杂视觉挑战下的鲁棒深度视觉里程计</h3><p>提出 MambaVO（CVPR&#x27;25），通过序列匹配精炼与训练平滑机制解决困难场景误匹配引发的几何优化退化难题。</p><div class='rm-chips'><span class='rm-chip'>MambaVO (CVPR&#x27;25)</span></div></div><div class='rm-step'><span class='rm-era'>2026</span><h3>实时高保真 3D Gaussian Splatting SLAM</h3><p>提出 SupGS-SLAM（ICRA&#x27;26），结合高效关键帧策略与补充建图机制，在实时位姿跟踪的同时实现照片级三维场景建图。</p><div class='rm-chips'><span class='rm-chip'>SupGS-SLAM (ICRA&#x27;26)</span></div></div></div>
+  </section>
+
+  <section class="sec" id="contributions">
+    <div class="sec-head"><h2>主要工作与核心学术贡献总结</h2><div class="sec-line"></div></div>
+    <div class="contrib-list"><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>3DGS 高保真建图 · 前沿突破</span><span class='contrib-venues'>ICRA 2026</span></div><h3>高效关键帧与补充建图驱动的 Gaussian Splatting SLAM（SupGS-SLAM）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>基于 3D Gaussian Splatting 的视觉 SLAM 虽能实现照片级稠密渲染，但常因关键帧冗余与增量覆盖不足面临实时性下降或未充分观测区域几何空洞问题。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>设计高效关键帧选择策略与针对性补充建图机制，在严格控制高斯元数量与优化开销的同时补齐视角盲区几何细节，兼顾实时相机跟踪精度与高质量新视角合成。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>发表于 ICRA 2026 并开源完整代码，推进 3DGS-SLAM 向实用化实时建图迈进。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='https://events.infovaya.com/uploads/documents/6e/b1/220154-5109.pdf' target='_blank' rel='noopener noreferrer'>SupGS-SLAM Paper ↗</a><a class='pbadge code' href='https://github.com/rucliushuai/SupGS-SLAM' target='_blank' rel='noopener noreferrer'>SupGS-SLAM Code ↗</a></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>深度视觉里程计 · 顶会代表作</span><span class='contrib-venues'>CVPR 2025（CCF A）</span></div><h3>基于序列匹配精炼与训练平滑的深度视觉里程计（MambaVO）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>基于「学习优化」的深度视觉里程计高度依赖跨帧视觉对应，在弱纹理、快速运动与光照变化等挑战场景中，歧义匹配会导致几何建模与光束法平差（BA）出现剧烈漂移。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>提出序列匹配精炼机制（Sequential Matching Refinement）以利用长时序上下文剔除歧义对应，并引入训练平滑策略稳定端到端位姿优化过程。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>发表于 CVPR 2025，在复杂真实轨迹基准上显著提升深度视觉里程计的轨迹精度与抗退化鲁棒性。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='https://openaccess.thecvf.com/content/CVPR2025/html/Wang_MambaVO_Deep_Visual_Odometry_Based_on_Sequential_Matching_Refinement_and_CVPR_2025_paper.html' target='_blank' rel='noopener noreferrer'>MambaVO Paper ↗</a></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>协同建图与动态 SLAM-追踪一体化</span><span class='contrib-venues'>ACM MM 2024 · ACM MM 2023</span></div><h3>动态多目标联合 SLAM（GSLAMOT）与移动端协同建图（ColSLAM）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>动态场景中的运动目标往往被传统 SLAM 视为外点剔除，而多移动终端协同建图受限于端侧算力、通信带宽与特征退化。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>ColSLAM 融合点线特征与云端地图缓存机制，构建面向普通智能手机的通用多机协同 SLAM 系统；GSLAMOT 融合视觉与激光雷达多模态信息，通过轨迹段图（Tracklet Graph）与查询图（Query Graph）实现陌生动态环境下的定位、建图与多目标 3D 追踪统一建模。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>两项系统均发表于 ACM MM 并开源代码与实测演示视频，拓展了 SLAM 在多端协同与动态交互场景中的能力边界。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='https://github.com/markinruc/GSLAMOT' target='_blank' rel='noopener noreferrer'>GSLAMOT Paper ↗</a><a class='pbadge code' href='https://github.com/markinruc/GSLAMOT' target='_blank' rel='noopener noreferrer'>GSLAMOT Code ↗</a><a class='pbadge paper' href='../../colslam/ColSLAM.pdf' target='_blank' rel='noopener noreferrer'>ColSLAM Paper ↗</a><a class='pbadge project' href='../../colslam/ColSLAM.html' target='_blank' rel='noopener noreferrer'>ColSLAM Project ↗</a></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>先验地图视觉重定位与权威综述</span><span class='contrib-venues'>ICRA 2024 · 《软件学报》2024</span></div><h3>压缩点云先验地图视觉重定位（VOLoc）及领域系统综述</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>大规模高精度激光雷达点云地图存储成本极高，如何仅凭低成本单目相机实时查询高度压缩的三维点云先验地图完成精准视觉重定位是一大工程难题。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>VOLoc 提出面向压缩激光雷达先验地图的跨模态视觉位置识别与重定位方法，大幅降低地图存储与检索开销；同步在《软件学报》发表系统综述，全面梳理先验地图视觉重定位的技术脉络与评测体系。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>论文与演示项目广泛支撑智能车与机器人低成本视觉重定位应用。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='../../VOLoc/VOLoc.pdf' target='_blank' rel='noopener noreferrer'>VOLoc Paper ↗</a><a class='pbadge project' href='../../VOLoc/VOLoc.html' target='_blank' rel='noopener noreferrer'>VOLoc Project ↗</a><a class='pbadge paper' href='../../papers/relocalization_survey.pdf' target='_blank' rel='noopener noreferrer'>软件学报 Paper Paper ↗</a></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>稀疏网络可定位性与刚性图理论</span><span class='contrib-venues'>IEEE/ACM TON 2023 · IEEE TMC 2022 · ACM TOSN 2023/2024 · 《自动化学报》</span></div><h3>距离图刚性分解、无翻转条件与稀疏网络定位理论体系（EMI / GPART / Flipping-Free / InferLoc）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>在仅有稀疏距离测量、缺乏全局锚点的传感器与移动网络中，哪些节点在理论上可唯一确定位置、如何高效分解最大刚性子结构并避免翻转歧义，是图实现领域的核心数学问题。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>提出三维通用图最大刚性簇高效识别算法（EMI）、最大冗余/全局刚性分量划分算法（GPART）、无翻转定位充分必要条件（Flipping-Free）、重心坐标线性定位可定位性判定理论，以及稀疏网络联合边推断定位框架（InferLoc）。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>在 TON、TMC、TOSN、Ubicomp 及《自动化学报》形成深厚的原创理论体系，获业界广泛关注与引用。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='../../EMI/EMI.pdf' target='_blank' rel='noopener noreferrer'>EMI Paper ↗</a><a class='pbadge project' href='../../EMI/EMI.html' target='_blank' rel='noopener noreferrer'>EMI Project ↗</a><a class='pbadge paper' href='../../papers/TOSN_2023_GPART.pdf' target='_blank' rel='noopener noreferrer'>GPART Paper ↗</a><a class='pbadge project' href='../../Gpart/Gpart.html' target='_blank' rel='noopener noreferrer'>GPART Project ↗</a><a class='pbadge paper' href='../../flippingfree/flippingfree.pdf' target='_blank' rel='noopener noreferrer'>TMC Paper Paper ↗</a><a class='pbadge project' href='../../flippingfree/flippingfree.html' target='_blank' rel='noopener noreferrer'>TMC Paper Project ↗</a></div></article></div>
   </section>
 
   
   <section class='sec' id='demos'><div class='sec-head'><h2>代表性成果可视化与演示</h2><div class='sec-line'></div></div><div class='media-grid'><div class='media-card'><video controls preload='metadata' playsinline src='../../colslam/colSLAM.mp4'></video><div class='media-meta'><div class='media-title'>ColSLAM（ACM MM 2023）：移动端多机协同视觉 SLAM 系统演示</div><a class='media-link' href='../../colslam/ColSLAM.html'>查看 ColSLAM 项目页 ↗</a></div></div><div class='media-card'><video controls preload='metadata' playsinline src='../../VOLoc/VOLoc.mp4'></video><div class='media-meta'><div class='media-title'>VOLoc（ICRA 2024）：基于压缩激光雷达先验地图的视觉重定位演示</div><a class='media-link' href='../../VOLoc/VOLoc.html'>查看 VOLoc 项目页 ↗</a></div></div><div class='media-card'><video controls preload='metadata' playsinline src='../../Gpart/gpart.mp4'></video><div class='media-meta'><div class='media-title'>GPART（ACM TOSN 2023）：通用距离图刚性分量划分可视化演示</div><a class='media-link' href='../../Gpart/Gpart.html'>查看 GPART 项目页 ↗</a></div></div></div></section>
 
   <section class="sec" id="publications">
-    <div class="sec-head"><h2>代表性论文清单</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><h2>完整代表性论文清单</h2><div class="sec-line"></div></div>
     <div class="filter-bar">
       <button type="button" class="filter-btn is-active" data-mode="all">全部论文</button>
       <button type="button" class="filter-btn" data-mode="ccfa">CCF A</button>

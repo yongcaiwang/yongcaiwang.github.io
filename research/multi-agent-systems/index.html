@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>智能体系统（Multi-Agent Systems）— 王永才教授课题组研究方向</title>
-<meta name="description" content="智能体系统 — 具身视觉语言与零样本导航 · 无人系统目标检测与追踪 · LLM 协同驾驶与集群状态估计。中国人民大学王永才教授课题组代表性研究方向与论文成果。">
+<meta name="description" content="智能体系统 — 具身视觉语言与零样本导航 · 无人系统目标检测与追踪 · LLM 协同驾驶与集群状态估计。中国人民大学王永才教授课题组主要工作贡献总结与代表性论文。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ a:hover { text-decoration: underline; }
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 249, 247, 0.94);
+  background: rgba(250, 249, 247, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
 }
@@ -59,10 +59,7 @@ a:hover { text-decoration: underline; }
   font-size: 13.5px;
   font-weight: 500;
 }
-.back-home {
-  color: var(--ink);
-  font-weight: 600;
-}
+.back-home { color: var(--ink); font-weight: 600; }
 .back-home:hover { color: var(--ruc); text-decoration: none; }
 .lang-pill {
   font-size: 12px;
@@ -73,11 +70,7 @@ a:hover { text-decoration: underline; }
   background: #fff;
 }
 .lang-pill:hover { border-color: var(--ruc); color: var(--ruc); text-decoration: none; }
-.dir-nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
+.dir-nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .dir-nav a {
   font-size: 12.5px;
   padding: 4px 11px;
@@ -87,17 +80,8 @@ a:hover { text-decoration: underline; }
   border: 1px solid transparent;
   transition: all 0.16s ease;
 }
-.dir-nav a:hover {
-  color: var(--ink);
-  border-color: var(--border);
-  background: #fff;
-  text-decoration: none;
-}
-.dir-nav a.is-current {
-  background: var(--accent);
-  color: #fff;
-  font-weight: 500;
-}
+.dir-nav a:hover { color: var(--ink); border-color: var(--border); background: #fff; text-decoration: none; }
+.dir-nav a.is-current { background: var(--accent); color: #fff; font-weight: 500; }
 
 /* Hero */
 .hero {
@@ -105,10 +89,7 @@ a:hover { text-decoration: underline; }
   color: #fff;
   padding: 44px 22px 38px;
 }
-.hero-inner {
-  max-width: 1120px;
-  margin: 0 auto;
-}
+.hero-inner { max-width: 1120px; margin: 0 auto; }
 .hero-kicker {
   display: inline-flex;
   align-items: center;
@@ -127,19 +108,9 @@ a:hover { text-decoration: underline; }
   font-family: "Noto Serif SC", Georgia, serif;
   font-size: clamp(26px, 4vw, 36px);
   font-weight: 700;
-  letter-spacing: 0.01em;
 }
-.hero-en {
-  font-size: 15px;
-  opacity: 0.85;
-  margin: 0 0 14px;
-  font-weight: 400;
-}
-.hero-tagline {
-  font-size: 14.5px;
-  opacity: 0.92;
-  margin: 0 0 22px;
-}
+.hero-en { font-size: 15px; opacity: 0.85; margin: 0 0 12px; }
+.hero-tagline { font-size: 14.5px; opacity: 0.92; margin: 0 0 22px; }
 .kpi-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -152,26 +123,35 @@ a:hover { text-decoration: underline; }
   border-radius: 10px;
   padding: 12px 15px;
 }
-.kpi-val {
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.2;
+.kpi-val { font-size: 24px; font-weight: 700; line-height: 1.2; }
+.kpi-label { font-size: 12px; opacity: 0.84; margin-top: 3px; }
+
+/* Sub-anchor bar */
+.subnav {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 22px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.kpi-label {
-  font-size: 12px;
-  opacity: 0.84;
-  margin-top: 3px;
+.subnav a {
+  font-size: 13px;
+  color: var(--ink-light);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 12px;
 }
+.subnav a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
 
 /* Main */
 .wrap {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 32px 22px 64px;
+  padding: 26px 22px 64px;
 }
-.sec {
-  margin-bottom: 38px;
-}
+.sec { margin-bottom: 42px; }
 .sec-head {
   display: flex;
   align-items: center;
@@ -185,53 +165,155 @@ a:hover { text-decoration: underline; }
   color: var(--ink);
   white-space: nowrap;
 }
-.sec-line {
-  flex: 1;
-  height: 1px;
-  background: var(--border);
-}
+.sec-line { flex: 1; height: 1px; background: var(--border); }
 .summary-box {
   background: var(--card);
   border: 1px solid var(--border);
   border-left: 4px solid var(--accent);
   border-radius: 8px;
-  padding: 18px 20px;
+  padding: 18px 22px;
   color: var(--ink);
   box-shadow: var(--shadow);
-  margin-bottom: 18px;
 }
 .summary-box p { margin: 0; }
 
-/* Pillars */
-.pillars {
+/* Roadmap Timeline */
+.roadmap {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 14px;
 }
-.pillar-card {
+.rm-step {
   background: var(--card);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
   border-radius: 8px;
-  padding: 16px 18px;
+  padding: 15px 17px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.rm-era {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--accent);
+  padding: 2px 9px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+.rm-step h3 {
+  margin: 2px 0 0;
+  font-size: 15.5px;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.rm-step p {
+  margin: 0;
+  font-size: 13.8px;
+  color: var(--ink-light);
+  line-height: 1.62;
+}
+.rm-chips {
+  margin-top: auto;
+  padding-top: 4px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.rm-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 7px;
+}
+
+/* Key Contributions Cards */
+.contrib-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.contrib-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
   box-shadow: var(--shadow);
 }
-.pillar-num {
+.contrib-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.contrib-tag {
   font-size: 12px;
   font-weight: 700;
   color: var(--accent);
-  letter-spacing: 0.06em;
-  margin-bottom: 4px;
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
 }
-.pillar-card h3 {
-  margin: 0 0 6px;
-  font-size: 16px;
+.contrib-venues {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-faint);
+}
+.contrib-card h3 {
+  margin: 0 0 12px;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 17.5px;
   color: var(--ink);
+  line-height: 1.45;
 }
-.pillar-card p {
+.contrib-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.cblock {
+  background: var(--paper);
+  border: 1px solid #ebe6dc;
+  border-radius: 7px;
+  padding: 11px 13px;
+}
+.cblock.is-core {
+  background: #fdfbf7;
+  border-color: var(--border);
+  border-left: 3px solid var(--accent);
+}
+.cblock-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+.cblock.is-core .cblock-label { color: var(--accent); }
+.cblock p {
   margin: 0;
-  font-size: 14px;
+  font-size: 13.8px;
   color: var(--ink-light);
-  line-height: 1.65;
+  line-height: 1.62;
+}
+.contrib-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
 }
 
 /* Featured systems */
@@ -251,37 +333,13 @@ a:hover { text-decoration: underline; }
   padding: 18px 20px;
   box-shadow: var(--shadow);
   color: inherit;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
-.sys-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(26, 26, 46, 0.12);
-  text-decoration: none;
-}
-.sys-kicker {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--sys-color, var(--accent));
-}
-.sys-title {
-  font-family: "Noto Serif SC", Georgia, serif;
-  font-size: 17px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.sys-desc {
-  margin: 0;
-  font-size: 14px;
-  color: var(--ink-light);
-  line-height: 1.6;
-}
-.sys-cta {
-  margin-top: auto;
-  padding-top: 6px;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--sys-color, var(--accent));
-}
+.sys-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26, 26, 46, 0.12); text-decoration: none; }
+.sys-kicker { font-size: 12px; font-weight: 600; color: var(--sys-color, var(--accent)); }
+.sys-title { font-family: "Noto Serif SC", Georgia, serif; font-size: 17px; font-weight: 700; color: var(--ink); }
+.sys-desc { margin: 0; font-size: 14px; color: var(--ink-light); line-height: 1.6; }
+.sys-cta { margin-top: auto; padding-top: 6px; font-size: 13.5px; font-weight: 600; color: var(--sys-color, var(--accent)); }
 
 /* Media gallery */
 .media-grid {
@@ -306,38 +364,13 @@ a:hover { text-decoration: underline; }
   background: #111827;
   display: block;
 }
-.media-card img {
-  background: #ffffff;
-  padding: 10px;
-  border-bottom: 1px solid var(--border);
-}
-.media-meta {
-  padding: 12px 15px 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
-}
-.media-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.5;
-}
-.media-link {
-  margin-top: auto;
-  font-size: 13px;
-  font-weight: 500;
-}
+.media-card img { background: #ffffff; padding: 10px; border-bottom: 1px solid var(--border); }
+.media-meta { padding: 12px 15px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.media-title { font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.5; }
+.media-link { margin-top: auto; font-size: 13px; font-weight: 500; }
 
 /* Paper filter & list */
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
-}
+.filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
 .filter-btn {
   border: 1px solid var(--border);
   background: #fff;
@@ -349,17 +382,8 @@ a:hover { text-decoration: underline; }
   transition: all 0.15s ease;
 }
 .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
-.filter-btn.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  font-weight: 500;
-}
-.filter-count {
-  margin-left: auto;
-  font-size: 13px;
-  color: var(--ink-faint);
-}
+.filter-btn.is-active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 500; }
+.filter-count { margin-left: auto; font-size: 13px; color: var(--ink-faint); }
 .year-block { margin-bottom: 22px; }
 .year-block.is-empty { display: none; }
 .year-title {
@@ -383,17 +407,9 @@ a:hover { text-decoration: underline; }
   margin-bottom: 10px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.paper-card:hover {
-  border-color: #c5beb2;
-  box-shadow: var(--shadow);
-}
+.paper-card:hover { border-color: #c5beb2; box-shadow: var(--shadow); }
 .paper-card.is-hidden { display: none; }
-.paper-side {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  align-items: flex-start;
-}
+.paper-side { display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
 .vtag {
   display: inline-block;
   font-size: 12px;
@@ -416,26 +432,11 @@ a:hover { text-decoration: underline; }
   padding: 1px 6px;
   font-weight: 600;
 }
-.paper-title {
-  font-size: 15.5px;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.48;
-  margin-bottom: 4px;
-}
+.paper-title { font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.48; margin-bottom: 4px; }
 .paper-title a { color: var(--ink); }
 .paper-title a:hover { color: var(--accent); }
-.paper-authors {
-  font-size: 13.5px;
-  color: var(--ink-light);
-  line-height: 1.55;
-}
-.paper-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 8px;
-}
+.paper-authors { font-size: 13.5px; color: var(--ink-light); line-height: 1.55; }
+.paper-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .pbadge {
   display: inline-flex;
   align-items: center;
@@ -454,11 +455,7 @@ a:hover { text-decoration: underline; }
 .pbadge.paper { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
 
 /* Other directions footer grid */
-.other-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px;
-}
+.other-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .other-card {
   display: block;
   background: var(--paper-warm);
@@ -468,12 +465,7 @@ a:hover { text-decoration: underline; }
   color: var(--ink);
   transition: all 0.16s ease;
 }
-.other-card:hover {
-  background: #fff;
-  border-color: var(--ruc);
-  box-shadow: var(--shadow);
-  text-decoration: none;
-}
+.other-card:hover { background: #fff; border-color: var(--ruc); box-shadow: var(--shadow); text-decoration: none; }
 .other-card .en { font-size: 11.5px; color: var(--ink-faint); display: block; }
 .other-card .zh { font-size: 15px; font-weight: 600; color: var(--ink); }
 
@@ -485,8 +477,9 @@ footer {
   color: var(--ink-faint);
 }
 
-@media (max-width: 780px) {
-  .pillars, .systems-grid { grid-template-columns: 1fr; }
+@media (max-width: 860px) {
+  .contrib-grid { grid-template-columns: 1fr; }
+  .systems-grid { grid-template-columns: 1fr; }
   .paper-card { grid-template-columns: 1fr; gap: 8px; }
   .paper-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
   .filter-count { margin-left: 0; width: 100%; }
@@ -522,18 +515,29 @@ footer {
   </div>
 </header>
 
+<div class="subnav"><a href='#overview'>方向综述</a><a href='#roadmap'>演进脉络</a><a href='#contributions'>主要工作贡献总结</a><a href='#systems'>系统展示</a><a href='#demos'>演示视频 / 架构</a><a href='#publications'>完整论文清单 (16)</a></div>
+
 <main class="wrap">
   <section class="sec" id="overview">
-    <div class="sec-head"><h2>方向概览与研究主线</h2><div class="sec-line"></div></div>
-    <div class="summary-box"><p>面向开放动态物理世界中的自主智能体与无人集群，本方向围绕「环境理解—语言推理—持续追踪—集群协同」全链路展开研究：在具身导航方面，推进可修正视觉确认零样本目标导航（ReConNav）、任务驱动地图学习（MapDream）、全景想象（MonoDream）与语义进度推理（Progress-Think），显著提升具身导航的数据效率与泛化能力；在协同智能体与多目标追踪方面，探索 LLM 协同自动驾驶决策-轨迹落地（CoDriveD2T）、时空轨迹匹配（STAR）与可学习关联（LA-MOTR），并落地至地对空反无人机与空对地无人机巡检两大双模态实测系统。</p></div>
-    <div class="pillars"><div class='pillar-card'><div class='pillar-num'>01</div><h3>具身视觉语言与零样本目标导航</h3><p>围绕可修正视觉确认零样本导航（ReConNav, AAAI&#x27;27）、任务驱动建图（MapDream, ICML&#x27;26）、语义进度推理（Progress-Think, CVPR&#x27;26）、单目全景想象（MonoDream）与辅助思维链（Aux-Think），打通语言指令、空间记忆与自主导航闭环。</p></div><div class='pillar-card'><div class='pillar-num'>02</div><h3>大模型协同决策与自主驾驶</h3><p>针对多智能体语义协商与底层运动规划脱节难题，提出面向 LLM 协同自动驾驶的决策-轨迹落地框架（CoDriveD2T, AAAI&#x27;27），实现安全可控的连续轨迹生成。</p></div><div class='pillar-card'><div class='pillar-num'>03</div><h3>端到端多目标追踪与反无人机/巡检系统</h3><p>提出时空轨迹段匹配（STAR）、可学习关联（LA-MOTR）、无人机追踪（DroneMOT）及 SLAM-追踪联合框架（GSLAMOT），并构建地对空反无人机与空对地郊野巡检两套双模态实测系统。</p></div><div class='pillar-card'><div class='pillar-num'>04</div><h3>无人集群编队与状态估计</h3><p>面向通信受限的空中无人集群，研究通信高效分布式相对状态估计、稀疏编队追踪与精细化多机协同轨迹规划。</p></div></div>
+    <div class="sec-head"><h2>方向综述与定位</h2><div class="sec-line"></div></div>
+    <div class="summary-box"><p>面向开放动态物理世界中的自主智能体与无人集群，本方向长期围绕「环境感知与追踪—具身空间推理与导航—多智能体协同决策」三条紧密耦合的技术主线展开系统研究。从早期无线传感与空中无人集群的分布式追踪估计出发，逐步演进至无人机复杂视角端到端多目标追踪、单目/任务驱动的具身视觉语言导航（VLN），以及大模型赋能的协同自动驾驶轨迹落地，同时完成了地对空反无人机与空对地郊野巡检两套双模态视觉监测追踪系统的实测验证。</p></div>
+  </section>
+
+  <section class="sec" id="roadmap">
+    <div class="sec-head"><h2>技术演进脉络</h2><div class="sec-line"></div></div>
+    <div class="roadmap"><div class='rm-step'><span class='rm-era'>2014–2023</span><h3>多目标感知理论与无人集群分布式估计</h3><p>从稀疏二元传感网多目标计数追踪、机载稀疏网络编队追踪起步，推进至带宽受限无人机群分布式相对状态估计（JSAC&#x27;23）与精细化多机轨迹规划（TON&#x27;21）。</p><div class='rm-chips'><span class='rm-chip'>MOBIHOC</span><span class='rm-chip'>JSAC&#x27;23</span><span class='rm-chip'>TON&#x27;21</span></div></div><div class='rm-step'><span class='rm-era'>2024–2025</span><h3>复杂动态多目标追踪与双模态实测系统</h3><p>针对无人机移动视角小目标漏检、相机同步运动与长时遮挡难题，接连提出 DroneMOT、GSLAMOT、LA-MOTR 与 STAR，并落地地对空反无人机与空对地巡检双模态追踪系统。</p><div class='rm-chips'><span class='rm-chip'>DroneMOT</span><span class='rm-chip'>GSLAMOT</span><span class='rm-chip'>LA-MOTR</span><span class='rm-chip'>STAR</span></div></div><div class='rm-step'><span class='rm-era'>2025–2026</span><h3>具身视觉语言导航（VLN）范式革新</h3><p>围绕数据效率、低成本单目感知、长视野语义进度监控与任务驱动空间建图四大痛点，形成 Aux-Think → MonoDream → Progress-Think → MapDream 完整技术体系。</p><div class='rm-chips'><span class='rm-chip'>Aux-Think</span><span class='rm-chip'>MonoDream</span><span class='rm-chip'>Progress-Think</span><span class='rm-chip'>MapDream</span></div></div><div class='rm-step'><span class='rm-era'>2027</span><h3>零样本具身导航与大模型协同驾驶落地</h3><p>推进开放场景可修正视觉确认零样本目标导航（ReConNav）及 LLM 协同自动驾驶决策-轨迹落地框架（CoDriveD2T），打通高层语义推理到物理安全执行的闭环。</p><div class='rm-chips'><span class='rm-chip'>ReConNav (AAAI&#x27;27)</span><span class='rm-chip'>CoDriveD2T (AAAI&#x27;27)</span></div></div></div>
+  </section>
+
+  <section class="sec" id="contributions">
+    <div class="sec-head"><h2>主要工作与核心学术贡献总结</h2><div class="sec-line"></div></div>
+    <div class="contrib-list"><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>具身视觉语言导航 · 核心系列</span><span class='contrib-venues'>ICML 2026 · CVPR 2026 · AAAI 2026 · NeurIPS 2025</span></div><h3>从数据高效推理到任务驱动建图的具身 VLN 体系（MapDream / Progress-Think / MonoDream / Aux-Think）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>现有 VLN 方法往往依赖昂贵的全景 RGB-D 传感器或与策略解耦的手工地图，且直接动作预测或纯数值进度估计忽视了观测与多步指令间的单调共进关系，导致长视野导航泛化受限。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>系统构建了四项递进式创新：① Aux-Think 揭示辅助推理策略对数据高效 VLN 的关键增益机制；② MonoDream 提出面向轻量单目输入的「全景想象（Panoramic Dreaming）」机制，在不增加硬件成本的前提下补全空间上下文；③ Progress-Think 刻画观测与指令的单调共进特性，实现显式语义进度推理；④ MapDream 打破传统手工建图范式，让空间地图表征直接由导航任务目标端到端驱动学习。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>与地平线机器人实验室深度合作，连续发表于 ICML、CVPR、NeurIPS、AAAI 四大顶会，并开源多套在线 Project 页面与代码。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='https://arxiv.org/abs/2602.00222' target='_blank' rel='noopener noreferrer'>MapDream Paper ↗</a><a class='pbadge project' href='https://horizonrobotics.github.io/robot_lab/mapdream/' target='_blank' rel='noopener noreferrer'>MapDream Project ↗</a><a class='pbadge news' href='https://www.horizon.auto/news/technology/436' target='_blank' rel='noopener noreferrer'>MapDream News ↗</a><a class='pbadge paper' href='https://horizonrobotics.github.io/robot_lab/progress-think/' target='_blank' rel='noopener noreferrer'>Progress-Think Paper ↗</a><a class='pbadge project' href='https://horizonrobotics.github.io/robot_lab/progress-think/' target='_blank' rel='noopener noreferrer'>Progress-Think Project ↗</a><a class='pbadge paper' href='https://openreview.net/forum?id=Fus8j5fewA' target='_blank' rel='noopener noreferrer'>MonoDream Paper ↗</a></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>零样本具身导航 · 最新突破</span><span class='contrib-venues'>AAAI 2027（CCF A）</span></div><h3>可修正视觉确认的零样本目标导航（ReConNav）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>在无需训练微调的零样本目标导航场景中，开放世界视觉感知易产生早期误判与虚假确认，一旦错误锁定便会导致导航轨迹持续偏离。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>提出可修正视觉确认机制（Revisable Visual Confirmation），在探索过程中动态检视、修正先前的目标视觉假设与空间语义信念，将一次性确认升级为可回溯纠偏的闭环决策。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>显著增强零样本具身智能体在陌生复杂室内环境中的目标搜寻成功率与抗误检鲁棒性。</p></div></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>大模型协同驾驶 · 最新突破</span><span class='contrib-venues'>AAAI 2027（CCF A）</span></div><h3>面向 LLM 协同自动驾驶的决策-轨迹落地框架（CoDriveD2T）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>现有大模型协同驾驶系统存在明显的「共识-执行鸿沟」：语言层协商的高层意图缺乏与未来轨迹运动阶段的显式对齐，且容易忽视车辆动力学约束，难以转化为安全连续的可执行轨迹。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>提出由三部分构成的决策-轨迹接地框架：① 融入车辆动力学知识的 LLM 共识决策模块（LCDM）；② 预测未来路点运动学阶段边界并与高层语义逐段对齐的有序边界对齐模块（OBA）；③ 将对齐语义持续注入底层规划的语义引导轨迹精炼模块（STR）。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>在复杂多车交互与高难度换道场景中实现显著驾驶得分提升（最高 +16.78%），架起多智能体语言协商与物理安全控制之间的桥梁。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='https://arxiv.org/abs/2612.09397' target='_blank' rel='noopener noreferrer'>CoDriveD2T Paper ↗</a></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>多目标追踪与无人机系统</span><span class='contrib-venues'>NeurIPS 2025 · ICCV 2025 · ACM MM 2024 · ICRA 2024</span></div><h3>面向复杂遮挡与无人机移动视角的多目标追踪体系（STAR / LA-MOTR / GSLAMOT / DroneMOT）</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>航拍与动态载体场景中存在小目标检测困难、相机与目标同步剧烈运动、密集交错与长时遮挡导致 ID 频繁切换等核心难题。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>形成从专用无人机追踪到通用端到端范式的完整演进：DroneMOT 联合建模检测难点与机-物同步运动；GSLAMOT 基于轨迹段图与查询图打通 SLAM 与多目标 3D 追踪；LA-MOTR 引入可学习关联实现端到端多目标追踪；STAR 通过时空轨迹段匹配进一步提升遮挡重现与长时关联一致性。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>多项成果发表于 NeurIPS、ICCV、ACM MM、ICRA 并开源代码，同时支撑课题组完成地对空反无人机与空对地郊野巡检两大双模态系统实测。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='https://neurips.cc/virtual/2025/poster/116808' target='_blank' rel='noopener noreferrer'>STAR Paper ↗</a><a class='pbadge code' href='https://github.com/baixuewei430-dotcom/STAR' target='_blank' rel='noopener noreferrer'>STAR Code ↗</a><a class='pbadge paper' href='https://openreview.net/forum?id=TPRpvvuvYM' target='_blank' rel='noopener noreferrer'>LA-MOTR Paper ↗</a><a class='pbadge code' href='https://github.com/PenK1nG/LA-MOTR' target='_blank' rel='noopener noreferrer'>LA-MOTR Code ↗</a><a class='pbadge paper' href='https://github.com/markinruc/GSLAMOT' target='_blank' rel='noopener noreferrer'>GSLAMOT Paper ↗</a><a class='pbadge code' href='https://github.com/markinruc/GSLAMOT' target='_blank' rel='noopener noreferrer'>GSLAMOT Code ↗</a></div></article><article class='contrib-card'><div class='contrib-top'><span class='contrib-tag'>无人集群分布式估计与轨迹规划</span><span class='contrib-venues'>IEEE JSAC 2023 · IEEE/ACM TON 2021 · IEEE JSAC</span></div><h3>通信受限无人机网络相对状态估计与多机轨迹协同优化</h3><div class='contrib-grid'><div class='cblock'><div class='cblock-label'>针对痛点与科学问题</div><p>在无 GPS 或通信带宽严格受限的空中无人集群中，实现高精度相对状态估计、稀疏编队维持与高效数据采集面临计算与通信双重瓶颈。</p></div><div class='cblock is-core'><div class='cblock-label'>核心学术贡献</div><p>设计通信高效的分布式相对状态估计算法（JSAC&#x27;23）、稀疏机载网络编队追踪方法以及精细化多无人机协同数据采集轨迹优化算法（TON&#x27;21），在低通信开销下保证收敛精度与任务吞吐。</p></div><div class='cblock'><div class='cblock-label'>代表成果与价值</div><p>奠定课题组面向无人集群协同感知与编队控制的理论与算法基础。</p></div></div><div class='contrib-links'><a class='pbadge paper' href='../../JSAC2023/JSAC2023Wang.pdf' target='_blank' rel='noopener noreferrer'>JSAC Paper Paper ↗</a><a class='pbadge project' href='../../JSAC2023/JSAC2023Wang.html' target='_blank' rel='noopener noreferrer'>JSAC Paper Project ↗</a><a class='pbadge paper' href='../../finegrained/Fine-Grained.pdf' target='_blank' rel='noopener noreferrer'>TON Paper Paper ↗</a></div></article></div>
   </section>
 
   <section class='sec' id='systems'><div class='sec-head'><h2>代表性系统与实验展示</h2><div class='sec-line'></div></div><div class='systems-grid'><a class='sys-card' href='../../antiuav_project/' style='--sys-color:#1d4ed8;'><span class='sys-kicker'>方向一 · 地对空反无人机系统</span><span class='sys-title'>地对空反无人机视觉检测与追踪实验报告</span><p class='sys-desc'>地面仰视可见光/红外双模态监测与持续追踪，覆盖 DUT Anti-UAV 公开基准、318 段真实双模态采集及远距困难极小目标评测。</p><span class='sys-cta'>进入专题实验报告 ↗</span></a><a class='sys-card' href='../../field_uav_project/' style='--sys-color:#047857;'><span class='sys-kicker'>方向二 · 空对地巡检系统</span><span class='sys-title'>空对地无人机郊野巡检目标检测与追踪实验报告</span><p class='sys-desc'>机载可见光与热红外双模态 8 类小目标检测与多目标持续追踪，在 AI-TOD、DeSARD、MONET 三个独立官方测试集上系统评估。</p><span class='sys-cta'>进入专题实验报告 ↗</span></a></div></section>
   <section class='sec' id='demos'><div class='sec-head'><h2>代表性成果可视化与演示</h2><div class='sec-line'></div></div><div class='media-grid'><div class='media-card'><video controls preload='metadata' playsinline src='../../DroneMOT/DroneMOT.mp4'></video><div class='media-meta'><div class='media-title'>DroneMOT（ICRA 2024）：无人机移动视角多目标检测与追踪演示</div><a class='media-link' href='../../DroneMOT/DroneMOT.html'>查看 DroneMOT 项目页 ↗</a></div></div><div class='media-card'><video controls preload='metadata' playsinline src='../../JSAC2023/JSAC.mp4'></video><div class='media-meta'><div class='media-title'>JSAC 2023：通信高效的无人机网络分布式相对状态估计演示</div><a class='media-link' href='../../JSAC2023/JSAC2023Wang.html'>查看 JSAC2023 项目页 ↗</a></div></div></div></section>
 
   <section class="sec" id="publications">
-    <div class="sec-head"><h2>代表性论文清单</h2><div class="sec-line"></div></div>
+    <div class="sec-head"><h2>完整代表性论文清单</h2><div class="sec-line"></div></div>
     <div class="filter-bar">
       <button type="button" class="filter-btn is-active" data-mode="all">全部论文</button>
       <button type="button" class="filter-btn" data-mode="ccfa">CCF A</button>
