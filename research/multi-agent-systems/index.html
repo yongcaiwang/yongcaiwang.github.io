@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能体系统（Multi-Agent Systems）— 王永才教授课题组研究方向</title>
+<meta name="description" content="智能体系统 — 具身视觉语言导航 · 无人系统目标检测与追踪 · 多机协同状态估计。中国人民大学王永才教授课题组代表性研究方向与论文成果。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #faf9f7;
+  --paper-warm: #f3f0ea;
+  --card: #ffffff;
+  --ink: #1a1a2e;
+  --ink-light: #4a4a6a;
+  --ink-faint: #7b7b98;
+  --border: #ddd8ce;
+  --ruc: #9b1b1b;
+  --accent: #9b1b1b;
+  --shadow: 0 2px 18px rgba(26, 26, 46, 0.07);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.72;
+  font-size: 15.5px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Top sticky nav */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 249, 247, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.back-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.back-home {
+  color: var(--ink);
+  font-weight: 600;
+}
+.back-home:hover { color: var(--ruc); text-decoration: none; }
+.lang-pill {
+  font-size: 12px;
+  color: var(--ink-light);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: #fff;
+}
+.lang-pill:hover { border-color: var(--ruc); color: var(--ruc); text-decoration: none; }
+.dir-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dir-nav a {
+  font-size: 12.5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: var(--ink-light);
+  background: var(--paper-warm);
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+.dir-nav a:hover {
+  color: var(--ink);
+  border-color: var(--border);
+  background: #fff;
+  text-decoration: none;
+}
+.dir-nav a.is-current {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #241926 0%, #5c1927 55%, #8a2424 100%);
+  color: #fff;
+  padding: 44px 22px 38px;
+}
+.hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.hero-en {
+  font-size: 15px;
+  opacity: 0.85;
+  margin: 0 0 14px;
+  font-weight: 400;
+}
+.hero-tagline {
+  font-size: 14.5px;
+  opacity: 0.92;
+  margin: 0 0 22px;
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  max-width: 760px;
+}
+.kpi {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 12px 15px;
+}
+.kpi-val {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.kpi-label {
+  font-size: 12px;
+  opacity: 0.84;
+  margin-top: 3px;
+}
+
+/* Main */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 22px 64px;
+}
+.sec {
+  margin-bottom: 38px;
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 21px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.sec-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.summary-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 18px 20px;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+.summary-box p { margin: 0; }
+.notice-box {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 8px;
+  padding: 13px 16px;
+  color: #4c1d95;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+/* Pillars */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.pillar-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.pillar-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.pillar-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.pillar-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-light);
+  line-height: 1.65;
+}
+
+/* Featured systems */
+.systems-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.sys-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--sys-color, var(--accent));
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  color: inherit;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.sys-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26, 26, 46, 0.12);
+  text-decoration: none;
+}
+.sys-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sys-color, var(--accent));
+}
+.sys-title {
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sys-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+.sys-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sys-color, var(--accent));
+}
+
+/* Media gallery */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.media-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.media-card video,
+.media-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #111827;
+  display: block;
+}
+.media-card img {
+  background: #ffffff;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.media-meta {
+  padding: 12px 15px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.media-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.media-link {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Paper filter & list */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.filter-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink-light);
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.filter-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 500;
+}
+.filter-count {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+.year-block { margin-bottom: 22px; }
+.year-block.is-empty { display: none; }
+.year-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-light);
+  letter-spacing: 0.04em;
+  padding-bottom: 6px;
+  margin: 0 0 10px;
+  border-bottom: 1px dashed var(--border);
+}
+.paper-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.paper-card:hover {
+  border-color: #c5beb2;
+  box-shadow: var(--shadow);
+}
+.paper-card.is-hidden { display: none; }
+.paper-side {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+}
+.vtag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: #fff;
+  background: #475569;
+  line-height: 1.4;
+}
+.vtag.ccfa { background: #9b1b1b; }
+.vtag.ccfb { background: #1d4ed8; }
+.vtag.ccfx { background: #0f766e; }
+.note-tag {
+  font-size: 11.5px;
+  color: #9b1b1b;
+  background: #fff5f0;
+  border: 1px solid #f0c0b8;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-weight: 600;
+}
+.paper-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.48;
+  margin-bottom: 4px;
+}
+.paper-title a { color: var(--ink); }
+.paper-title a:hover { color: var(--accent); }
+.paper-authors {
+  font-size: 13.5px;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+.paper-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.pbadge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--paper-warm);
+  color: var(--ink);
+}
+.pbadge:hover { text-decoration: none; opacity: 0.88; }
+.pbadge.code { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.pbadge.project { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+.pbadge.news { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+.pbadge.paper { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+/* Other directions footer grid */
+.other-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+.other-card {
+  display: block;
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 15px;
+  color: var(--ink);
+  transition: all 0.16s ease;
+}
+.other-card:hover {
+  background: #fff;
+  border-color: var(--ruc);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+}
+.other-card .en { font-size: 11.5px; color: var(--ink-faint); display: block; }
+.other-card .zh { font-size: 15px; font-weight: 600; color: var(--ink); }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 22px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 780px) {
+  .pillars, .systems-grid { grid-template-columns: 1fr; }
+  .paper-card { grid-template-columns: 1fr; gap: 8px; }
+  .paper-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .filter-count { margin-left: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="back-links">
+      <a class="back-home" href="../../#research">← 王永才教授主页</a>
+      <a class="lang-pill" href="../../index_en.html#research">EN</a>
+    </div>
+    <div class="dir-nav">
+      <a href='../multi-agent-systems/' class='is-current'>智能体系统</a><a href='../spatial-ai/'>Spatial AI</a><a href='../collaborative-perception/'>协同感知</a><a href='../slam/'>SLAM</a><a href='../multi-agent-rl/'>多智能体强化学习</a><a href='../ai4science/'>AI4Science</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">研究方向专题 · Research Area</div>
+    <h1>智能体系统</h1>
+    <p class="hero-en">Multi-Agent Systems</p>
+    <p class="hero-tagline">具身视觉语言导航 · 无人系统目标检测与追踪 · 多机协同状态估计</p>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-val">14 篇</div><div class="kpi-label">收录代表性论文</div></div>
+      <div class="kpi"><div class="kpi-val">10 篇</div><div class="kpi-label">CCF A 顶会 / 顶刊</div></div>
+      <div class="kpi"><div class="kpi-val">9 篇</div><div class="kpi-label">2023–2026 近年成果</div></div>
+      <div class="kpi"><div class="kpi-val">9 项</div><div class="kpi-label">含开源代码 / 项目页</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="sec" id="overview">
+    <div class="sec-head"><h2>方向概览与研究主线</h2><div class="sec-line"></div></div>
+    <div class="summary-box"><p>面向开放动态物理世界中的自主智能体与无人集群，本方向围绕「环境理解—语言推理—持续追踪—集群协同」全链路展开研究：在具身导航方面，与地平线机器人实验室等合作推进任务驱动地图学习、全景想象与语义进度推理，显著提升视觉语言导航（VLN）的数据效率与泛化能力；在智能感知与追踪方面，提出时空轨迹匹配与可学习关联等端到端多目标追踪范式，并落地至地对空反无人机与空对地无人机巡检两大双模态实测系统。</p></div>
+    
+    <div class="pillars"><div class='pillar-card'><div class='pillar-num'>01</div><h3>具身视觉语言导航（VLN）</h3><p>围绕任务驱动建图（MapDream）、语义进度推理（Progress-Think）、单目全景想象（MonoDream）与辅助思维链（Aux-Think），打通语言指令、空间记忆与自主导航闭环。</p></div><div class='pillar-card'><div class='pillar-num'>02</div><h3>端到端多目标追踪（MOT）</h3><p>针对复杂遮挡、航拍小目标与相机同步运动挑战，提出时空轨迹段匹配（STAR）、可学习关联（LA-MOTR）、无人机追踪（DroneMOT）及 SLAM-追踪联合框架（GSLAMOT）。</p></div><div class='pillar-card'><div class='pillar-num'>03</div><h3>反无人机与巡检系统落地</h3><p>构建地对空反无人机可见光/红外双模态监测追踪系统，以及空对地无人机郊野/边境巡检 8 类目标检测追踪系统，在真实多模态与公开基准上完成系统验证。</p></div><div class='pillar-card'><div class='pillar-num'>04</div><h3>无人集群编队与状态估计</h3><p>面向通信受限的空中无人集群，研究通信高效分布式相对状态估计、稀疏编队追踪与精细化多机协同轨迹规划。</p></div></div>
+  </section>
+
+  <section class='sec' id='systems'><div class='sec-head'><h2>代表性系统与实验展示</h2><div class='sec-line'></div></div><div class='systems-grid'><a class='sys-card' href='../../antiuav_project/' style='--sys-color:#1d4ed8;'><span class='sys-kicker'>方向一 · 地对空反无人机系统</span><span class='sys-title'>地对空反无人机视觉检测与追踪实验报告</span><p class='sys-desc'>地面仰视可见光/红外双模态监测与持续追踪，覆盖 DUT Anti-UAV 公开基准、318 段真实双模态采集及远距困难极小目标评测。</p><span class='sys-cta'>进入专题实验报告 ↗</span></a><a class='sys-card' href='../../field_uav_project/' style='--sys-color:#047857;'><span class='sys-kicker'>方向二 · 空对地巡检系统</span><span class='sys-title'>空对地无人机郊野巡检目标检测与追踪实验报告</span><p class='sys-desc'>机载可见光与热红外双模态 8 类小目标检测与多目标持续追踪，在 AI-TOD、DeSARD、MONET 三个独立官方测试集上系统评估。</p><span class='sys-cta'>进入专题实验报告 ↗</span></a></div></section>
+  <section class='sec' id='demos'><div class='sec-head'><h2>代表性成果可视化与演示</h2><div class='sec-line'></div></div><div class='media-grid'><div class='media-card'><video controls preload='metadata' playsinline src='../../DroneMOT/DroneMOT.mp4'></video><div class='media-meta'><div class='media-title'>DroneMOT（ICRA 2024）：无人机移动视角多目标检测与追踪演示</div><a class='media-link' href='../../DroneMOT/DroneMOT.html'>查看 DroneMOT 项目页 ↗</a></div></div><div class='media-card'><video controls preload='metadata' playsinline src='../../JSAC2023/JSAC.mp4'></video><div class='media-meta'><div class='media-title'>JSAC 2023：通信高效的无人机网络分布式相对状态估计演示</div><a class='media-link' href='../../JSAC2023/JSAC2023Wang.html'>查看 JSAC2023 项目页 ↗</a></div></div></div></section>
+
+  <section class="sec" id="publications">
+    <div class="sec-head"><h2>代表性论文清单</h2><div class="sec-line"></div></div>
+    <div class="filter-bar">
+      <button type="button" class="filter-btn is-active" data-mode="all">全部论文</button>
+      <button type="button" class="filter-btn" data-mode="ccfa">CCF A</button>
+      <button type="button" class="filter-btn" data-mode="ccfb">CCF B</button>
+      <button type="button" class="filter-btn" data-mode="ccfx">交叉领域</button>
+      <button type="button" class="filter-btn" data-mode="open">含开源代码 / 项目页</button>
+      <span class="filter-count" id="filter-count"></span>
+    </div>
+    <div class='year-block'><h3 class='year-title'>2026</h3><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>ICML</span></div><div><div class='paper-title'><a href='https://arxiv.org/abs/2602.00222' target='_blank' rel='noopener noreferrer'>MapDream: Task-Driven Map Learning for Vision-Language Navigation</a></div><div class='paper-authors'>Guoxin Lian, Shuo Wang, Yucheng Wang, <strong>Yongcai Wang</strong>, et al. ICML 2026</div><div class='paper-badges'><a class='pbadge paper' href='https://arxiv.org/abs/2602.00222' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge project' href='https://horizonrobotics.github.io/robot_lab/mapdream/' target='_blank' rel='noopener noreferrer'>Project ↗</a><a class='pbadge news' href='https://www.horizon.auto/news/technology/436' target='_blank' rel='noopener noreferrer'>News ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>CVPR</span></div><div><div class='paper-title'><a href='https://horizonrobotics.github.io/robot_lab/progress-think/' target='_blank' rel='noopener noreferrer'>Progress-Think: Semantic Progress Reasoning for Vision-Language Navigation</a></div><div class='paper-authors'>Shuo Wang, Yucheng Wang, Guoxin Lian, <strong>Yongcai Wang*</strong>, et al. CVPR 2026</div><div class='paper-badges'><a class='pbadge paper' href='https://horizonrobotics.github.io/robot_lab/progress-think/' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge project' href='https://horizonrobotics.github.io/robot_lab/progress-think/' target='_blank' rel='noopener noreferrer'>Project ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2025</h3><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>AAAI</span></div><div><div class='paper-title'><a href='https://openreview.net/forum?id=Fus8j5fewA' target='_blank' rel='noopener noreferrer'>MonoDream: Monocular Vision-Language Navigation with Panoramic Dreaming</a></div><div class='paper-authors'>Shuo Wang, <strong>Yongcai Wang*</strong>, Wanting Li, et al. AAAI 2026</div><div class='paper-badges'><a class='pbadge paper' href='https://openreview.net/forum?id=Fus8j5fewA' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge project' href='https://horizonrobotics.github.io/robot_lab/monodream/' target='_blank' rel='noopener noreferrer'>Project ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>NeurIPS</span></div><div><div class='paper-title'><a href='https://neurips.cc/virtual/2025/poster/116808' target='_blank' rel='noopener noreferrer'>STAR: Spatial-Temporal Tracklet Matching for Multi-Object Tracking</a></div><div class='paper-authors'>Xuewei Bai, <strong>Yongcai Wang*</strong>, Deying Li, et al. NeurIPS 2025</div><div class='paper-badges'><a class='pbadge paper' href='https://neurips.cc/virtual/2025/poster/116808' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/baixuewei430-dotcom/STAR' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>NeurIPS</span></div><div><div class='paper-title'><a href='https://horizonrobotics.github.io/robot_lab/aux-think/index.html' target='_blank' rel='noopener noreferrer'>Aux-Think: Exploring Reasoning Strategies for Data-Efficient Vision-Language Navigation</a></div><div class='paper-authors'>Shuo Wang, <strong>Yongcai Wang*</strong>, et al. NeurIPS 2025</div><div class='paper-badges'><a class='pbadge paper' href='https://horizonrobotics.github.io/robot_lab/aux-think/index.html' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/HorizonRobotics/RoboOrchardLab/tree/master/projects/aux_think' target='_blank' rel='noopener noreferrer'>Code ↗</a><a class='pbadge project' href='https://horizonrobotics.github.io/robot_lab/aux-think/index.html' target='_blank' rel='noopener noreferrer'>Project ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>ICCV</span></div><div><div class='paper-title'><a href='https://openreview.net/forum?id=TPRpvvuvYM' target='_blank' rel='noopener noreferrer'>LA-MOTR: End-to-End Multi-Object Tracking by Learnable Association</a></div><div class='paper-authors'>Peng Wang, <strong>Yongcai Wang*</strong>, Hualong Cao, et al. ICCV 2025</div><div class='paper-badges'><a class='pbadge paper' href='https://openreview.net/forum?id=TPRpvvuvYM' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/PenK1nG/LA-MOTR' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2024</h3><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>MM</span></div><div><div class='paper-title'><a href='https://github.com/markinruc/GSLAMOT' target='_blank' rel='noopener noreferrer'>GSLAMOT: A Tracklet and Query Graph-based Simultaneous Locating, Mapping, and Multiple Object Tracking System</a></div><div class='paper-authors'>Shuo Wang, <strong>Yongcai Wang*</strong>, et al. ACM MM 2024</div><div class='paper-badges'><a class='pbadge paper' href='https://github.com/markinruc/GSLAMOT' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/markinruc/GSLAMOT' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='1'><div class='paper-side'><span class='vtag ccfb'>ICRA</span></div><div><div class='paper-title'><a href='../../DroneMOT/DroneMOT.html' target='_blank' rel='noopener noreferrer'>DroneMOT: Drone-based Multi-Object Tracking Considering Detection Difficulties and Simultaneous Moving of Drones and Objects</a></div><div class='paper-authors'>Peng Wang, <strong>Yongcai Wang*</strong>, Deying Li. ICRA 2024</div><div class='paper-badges'><a class='pbadge paper' href='../../DroneMOT/DroneMOT.html' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge project' href='../../DroneMOT/DroneMOT.html' target='_blank' rel='noopener noreferrer'>Project ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2023</h3><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>JSAC</span></div><div><div class='paper-title'><a href='../../JSAC2023/JSAC2023Wang.pdf' target='_blank' rel='noopener noreferrer'>Communication Efficient, Distributed Relative State Estimation in UAV Networks</a></div><div class='paper-authors'>Shuo Wang, <strong>Yongcai Wang*</strong>, Xuewei Bai, Deying Li. IEEE JSAC 2023</div><div class='paper-badges'><a class='pbadge paper' href='../../JSAC2023/JSAC2023Wang.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge project' href='../../JSAC2023/JSAC2023Wang.html' target='_blank' rel='noopener noreferrer'>Project ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2021 and Before</h3><div class='paper-card' data-ccf='ccfa' data-open='0'><div class='paper-side'><span class='vtag ccfa'>TON</span></div><div><div class='paper-title'><a href='../../finegrained/Fine-Grained.pdf' target='_blank' rel='noopener noreferrer'>Fine-grained Trajectory Optimization of Multiple UAVs for Efficient Data Gathering from WSNs</a></div><div class='paper-authors'>Chuanwen Luo, Deying Li, <strong>Yongcai Wang</strong>, Wenping Chen, Weili Wu. IEEE/ACM TON 29(1), 162-175, 2021</div><div class='paper-badges'><a class='pbadge paper' href='../../finegrained/Fine-Grained.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='0'><div class='paper-side'><span class='vtag ccfa'>JSAC</span></div><div><div class='paper-title'><a href='../../papers/jsac.pdf' target='_blank' rel='noopener noreferrer'>Formation Tracking in Sparse Airborne Networks</a></div><div class='paper-authors'><strong>Yongcai Wang*</strong>, Tianyuan Sun, Guoyao Rao, Deying Li. IEEE JSAC 36(9), 2000-2014, 2018</div><div class='paper-badges'><a class='pbadge paper' href='../../papers/jsac.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='0'><div class='paper-side'><span class='vtag ccfb'>SECON</span></div><div><div class='paper-title'><a href='../../papers/intenct.pdf' target='_blank' rel='noopener noreferrer'>IntenCT: Efficient Multi-Target Counting and Tracking By Binary Proximity Sensors</a></div><div class='paper-authors'><strong>Yongcai Wang*</strong>, Lei Song, Zhaoquan Gu, Deying Li. SECON 2016</div><div class='paper-badges'><a class='pbadge paper' href='../../papers/intenct.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='0'><div class='paper-side'><span class='vtag ccfb'>MOBIHOC</span></div><div><div class='paper-title'>Multiple Target Counting and Tracking using Binary Proximity Sensors: Bounds, Coloring, and Filter</div><div class='paper-authors'>Lei Song, <strong>Yongcai Wang*</strong>. MOBIHOC 2014</div></div></div><div class='paper-card' data-ccf='ccfb' data-open='0'><div class='paper-side'><span class='vtag ccfb'>EWSN</span></div><div><div class='paper-title'><a href='../../papers/Li-EWSN-2015.pdf' target='_blank' rel='noopener noreferrer'>On Target Counting by Sequential Snapshots of Binary Proximity Sensors</a></div><div class='paper-authors'>Tongyang Li, <strong>Yongcai Wang*</strong>, Lei Song, Haisheng Tan. EWSN 2015</div><div class='paper-badges'><a class='pbadge paper' href='../../papers/Li-EWSN-2015.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div></div>
+  </section>
+
+  <section class="sec" id="more-directions">
+    <div class="sec-head"><h2>探索其他主要研究方向</h2><div class="sec-line"></div></div>
+    <div class="other-grid"><a class='other-card' href='../spatial-ai/'><span class='en'>Spatial AI &amp; 3D Scene Understanding</span><span class='zh'>Spatial AI →</span></a><a class='other-card' href='../collaborative-perception/'><span class='en'>Collaborative Perception</span><span class='zh'>协同感知 →</span></a><a class='other-card' href='../slam/'><span class='en'>SLAM &amp; Spatial Localization</span><span class='zh'>SLAM →</span></a><a class='other-card' href='../multi-agent-rl/'><span class='en'>Multi-Agent Reinforcement Learning &amp; Control</span><span class='zh'>多智能体强化学习 →</span></a><a class='other-card' href='../ai4science/'><span class='en'>AI for Science &amp; Interdisciplinary Computing</span><span class='zh'>AI4Science →</span></a></div>
+  </section>
+</main>
+
+<footer>
+  王永才教授课题组 · 中国人民大学信息学院计算机系 · 河北省虚实融合无人系统研发重点实验室（RIAS）｜ <a href="../../#research">返回个人主页</a>
+</footer>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('.paper-card');
+  var blocks = document.querySelectorAll('.year-block');
+  var countEl = document.getElementById('filter-count');
+
+  function apply(mode) {
+    var shown = 0;
+    blocks.forEach(function (blk) {
+      var vis = 0;
+      blk.querySelectorAll('.paper-card').forEach(function (c) {
+        var ok = mode === 'all'
+          || (mode === 'open' && c.dataset.open === '1')
+          || c.dataset.ccf === mode;
+        c.classList.toggle('is-hidden', !ok);
+        if (ok) { vis += 1; shown += 1; }
+      });
+      blk.classList.toggle('is-empty', vis === 0);
+    });
+    if (countEl) countEl.textContent = '显示 ' + shown + ' / ' + cards.length + ' 篇';
+  }
+
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.remove('is-active'); });
+      b.classList.add('is-active');
+      apply(b.dataset.mode);
+    });
+  });
+  apply('all');
+})();
+</script>
+
+</body>
+</html>

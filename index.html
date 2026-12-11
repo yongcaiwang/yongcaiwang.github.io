@@ -1626,18 +1626,18 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
+    margin-top: 14px;
   }
 
   .research-demo-card {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 14px 16px;
+    gap: 7px;
+    padding: 15px 17px;
     background: var(--paper-warm);
     border: 1px solid var(--border);
     border-left: 3px solid var(--accent);
     border-radius: 6px;
-    text-decoration: none;
     color: inherit;
     transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
   }
@@ -1649,6 +1649,13 @@
     transform: translateY(-1px);
   }
 
+  .research-demo-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
   .research-demo-kicker {
     font-size: var(--text-xs);
     color: var(--accent);
@@ -1656,12 +1663,24 @@
     letter-spacing: 0.02em;
   }
 
+  .research-demo-venues {
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+  }
+
   .research-demo-title {
     font-family: 'Noto Serif SC', serif;
-    font-size: var(--text-base);
+    font-size: var(--text-md);
     font-weight: 600;
     color: var(--ink);
-    line-height: 1.4;
+    line-height: 1.38;
+    text-decoration: none;
+  }
+
+  .research-demo-title:hover {
+    color: var(--accent);
   }
 
   .research-demo-desc {
@@ -1671,12 +1690,45 @@
     margin: 0;
   }
 
+  .research-sub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .research-sub-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+
+  .research-sub-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: #fff7f7;
+  }
+
   .research-demo-link {
     margin-top: auto;
     padding-top: 4px;
     font-size: var(--text-xs);
     color: var(--accent);
     font-weight: 500;
+    text-decoration: none;
+    align-self: flex-start;
+  }
+
+  .research-demo-link:hover {
+    text-decoration: underline;
   }
 
   .text-caption {
@@ -2049,28 +2101,65 @@
 <h2>主要研究方向</h2>
 <div class="section-line"></div>
 </div>
-<div class="research-tags">
-<span class="research-tag">智能体系统</span>
-<span class="research-tag">Spatial AI</span>
-<span class="research-tag">协同感知</span>
-<span class="research-tag">SLAM</span>
-<span class="research-tag">多智能体强化学习</span>
-<span class="research-tag">AI4Science</span>
-</div>
-<div class="research-demos-label">专题实验与系统展示</div>
 <div class="research-demos">
-<a class="research-demo-card" href="antiuav_project/" rel="noopener noreferrer" target="_blank">
-<span class="research-demo-kicker">地对空 · 可见光 / 红外双模态</span>
-<span class="research-demo-title">地对空反无人机视觉检测与追踪</span>
-<p class="research-demo-desc">地面视角仰视监测空中来袭无人机，涵盖公开基准、真实双模态实拍及远距极小目标检测与持续追踪评测。</p>
-<span class="research-demo-link">查看实验报告 ↗</span>
-</a>
-<a class="research-demo-card" href="field_uav_project/" rel="noopener noreferrer" target="_blank">
-<span class="research-demo-kicker">空对地 · 可见光 / 热红外双模态</span>
-<span class="research-demo-title">空对地无人机郊野巡检目标检测与追踪</span>
-<p class="research-demo-desc">无人机机载俯视/斜视监测地面人员与车辆等小目标，涵盖多场景多模态独立测试集评估与多目标持续追踪演示。</p>
-<span class="research-demo-link">查看实验报告 ↗</span>
-</a>
+<div class="research-demo-card">
+<div class="research-demo-head">
+<span class="research-demo-kicker">Multi-Agent Systems</span>
+<span class="research-demo-venues">ICML · CVPR · NeurIPS · ICCV</span>
+</div>
+<a class="research-demo-title" href="research/multi-agent-systems/">智能体系统</a>
+<p class="research-demo-desc">具身视觉语言导航（VLN）、多目标持续追踪与无人集群状态估计，涵盖地对空反无人机与空对地巡检两大双模态实测系统。</p>
+<div class="research-sub-links">
+<a class="research-sub-link" href="antiuav_project/" rel="noopener noreferrer" target="_blank">地对空反无人机实验报告 ↗</a>
+<a class="research-sub-link" href="field_uav_project/" rel="noopener noreferrer" target="_blank">空对地巡检实验报告 ↗</a>
+</div>
+<a class="research-demo-link" href="research/multi-agent-systems/">查看方向介绍与代表论文 →</a>
+</div>
+<div class="research-demo-card">
+<div class="research-demo-head">
+<span class="research-demo-kicker">3D Vision &amp; Reconstruction</span>
+<span class="research-demo-venues">NeurIPS · CVPR · AAAI · TVCG</span>
+</div>
+<a class="research-demo-title" href="research/spatial-ai/">Spatial AI</a>
+<p class="research-demo-desc">3D/4D 动态与稀疏视角照片级重建、实时开放世界 3D 分割、泛化点云理解与低重叠三维几何配准。</p>
+<a class="research-demo-link" href="research/spatial-ai/">查看方向介绍与代表论文 →</a>
+</div>
+<div class="research-demo-card">
+<div class="research-demo-head">
+<span class="research-demo-kicker">Collaborative Perception</span>
+<span class="research-demo-venues">NeurIPS · ECCV · MM Oral · ICRA</span>
+</div>
+<a class="research-demo-title" href="research/collaborative-perception/">协同感知</a>
+<p class="research-demo-desc">异构智能体无准备在线协同、鲁棒位姿对齐、不确定性增强融合与多模态实例级车路/集群协同感知。</p>
+<a class="research-demo-link" href="research/collaborative-perception/">查看方向介绍与代表论文 →</a>
+</div>
+<div class="research-demo-card">
+<div class="research-demo-head">
+<span class="research-demo-kicker">SLAM &amp; Localization</span>
+<span class="research-demo-venues">CVPR · MM · ICRA · TON</span>
+</div>
+<a class="research-demo-title" href="research/slam/">SLAM</a>
+<p class="research-demo-desc">3DGS SLAM、深度视觉里程计、移动端协同建图、先验地图视觉重定位及稀疏网络可定位性理论。</p>
+<a class="research-demo-link" href="research/slam/">查看方向介绍与代表论文 →</a>
+</div>
+<div class="research-demo-card">
+<div class="research-demo-head">
+<span class="research-demo-kicker">Multi-Agent RL &amp; Control</span>
+<span class="research-demo-venues">CASE · EnB · TON · AAAI</span>
+</div>
+<a class="research-demo-title" href="research/multi-agent-rl/">多智能体强化学习</a>
+<p class="research-demo-desc">三维多无人机博弈追逃、产线扰动恢复协同规划、设备级多智能体节能控制及共识通信与在线优化决策。</p>
+<a class="research-demo-link" href="research/multi-agent-rl/">查看方向介绍与代表论文 →</a>
+</div>
+<div class="research-demo-card">
+<div class="research-demo-head">
+<span class="research-demo-kicker">Interdisciplinary Computing</span>
+<span class="research-demo-venues">TKDE · WWW · SIGMOD · EnB</span>
+</div>
+<a class="research-demo-title" href="research/ai4science/">AI4Science</a>
+<p class="research-demo-desc">面向低碳建筑能源控制、医学影像智能分析、复杂网络高阶结构发现与三维距离几何刚性理论的前沿交叉研究。</p>
+<a class="research-demo-link" href="research/ai4science/">查看方向介绍与交叉成果 →</a>
+</div>
 </div>
 </section>
 <!-- RECRUIT -->

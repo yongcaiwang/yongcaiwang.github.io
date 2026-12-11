@@ -1624,18 +1624,18 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
+    margin-top: 14px;
   }
 
   .research-demo-card {
     display: flex;
     flex-direction: column;
-    gap: 6px;
-    padding: 14px 16px;
+    gap: 7px;
+    padding: 15px 17px;
     background: var(--paper-warm);
     border: 1px solid var(--border);
     border-left: 3px solid var(--accent);
     border-radius: 6px;
-    text-decoration: none;
     color: inherit;
     transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
   }
@@ -1647,6 +1647,13 @@
     transform: translateY(-1px);
   }
 
+  .research-demo-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
   .research-demo-kicker {
     font-size: var(--text-xs);
     color: var(--accent);
@@ -1654,12 +1661,24 @@
     letter-spacing: 0.02em;
   }
 
+  .research-demo-venues {
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+  }
+
   .research-demo-title {
     font-family: 'Noto Serif', serif;
-    font-size: var(--text-base);
+    font-size: var(--text-md);
     font-weight: 600;
     color: var(--ink);
-    line-height: 1.4;
+    line-height: 1.38;
+    text-decoration: none;
+  }
+
+  .research-demo-title:hover {
+    color: var(--accent);
   }
 
   .research-demo-desc {
@@ -1669,12 +1688,45 @@
     margin: 0;
   }
 
+  .research-sub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .research-sub-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+
+  .research-sub-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: #fff7f7;
+  }
+
   .research-demo-link {
     margin-top: auto;
     padding-top: 4px;
     font-size: var(--text-xs);
     color: var(--accent);
     font-weight: 500;
+    text-decoration: none;
+    align-self: flex-start;
+  }
+
+  .research-demo-link:hover {
+    text-decoration: underline;
   }
 
   .text-caption {
@@ -2038,28 +2090,65 @@
 <h2>Research Areas</h2>
 <div class="section-line"></div>
 </div>
-<div class="research-tags">
-<span class="research-tag">Multi-Agent Systems</span>
-<span class="research-tag">Spatial AI</span>
-<span class="research-tag">Collaborative Perception</span>
-<span class="research-tag">SLAM</span>
-<span class="research-tag">Multi-Agent RL</span>
-<span class="research-tag">AI4Science</span>
-</div>
-<div class="research-demos-label">Featured Experimental Reports &amp; Demos</div>
 <div class="research-demos">
-<a class="research-demo-card" href="antiuav_project/" rel="noopener noreferrer" target="_blank">
-<span class="research-demo-kicker">Ground-to-Air · RGB / IR Dual-Modal</span>
-<span class="research-demo-title">Ground-to-Air Anti-UAV Visual Detection &amp; Tracking</span>
-<p class="research-demo-desc">Dual-modal visual detection and continuous tracking of aerial UAVs from ground viewpoints across public benchmarks, real-world recordings, and distant tiny-target evaluations.</p>
-<span class="research-demo-link">View Report ↗</span>
-</a>
-<a class="research-demo-card" href="field_uav_project/" rel="noopener noreferrer" target="_blank">
-<span class="research-demo-kicker">Air-to-Ground · RGB / Thermal Dual-Modal</span>
-<span class="research-demo-title">Air-to-Ground UAV Field Inspection Detection &amp; Tracking</span>
-<p class="research-demo-desc">Airborne multi-modal small-object detection and multi-object tracking for wilderness/border patrol and search-and-rescue scenarios evaluated on independent official benchmarks.</p>
-<span class="research-demo-link">View Report ↗</span>
-</a>
+<div class="research-demo-card">
+<div class="research-demo-head">
+<span class="research-demo-kicker">Embodied Agents &amp; Tracking</span>
+<span class="research-demo-venues">ICML · CVPR · NeurIPS · ICCV</span>
+</div>
+<a class="research-demo-title" href="research/multi-agent-systems/">Multi-Agent Systems</a>
+<p class="research-demo-desc">Vision-language navigation (VLN), end-to-end multi-object tracking, and UAV swarm state estimation, featuring dual-modal anti-UAV and field inspection systems.</p>
+<div class="research-sub-links">
+<a class="research-sub-link" href="antiuav_project/" rel="noopener noreferrer" target="_blank">Ground-to-Air Anti-UAV Report ↗</a>
+<a class="research-sub-link" href="field_uav_project/" rel="noopener noreferrer" target="_blank">Air-to-Ground Inspection Report ↗</a>
+</div>
+<a class="research-demo-link" href="research/multi-agent-systems/">Explore Research Area &amp; Papers →</a>
+</div>
+<div class="research-demo-card">
+<div class="research-demo-head">
+<span class="research-demo-kicker">3D Vision &amp; Reconstruction</span>
+<span class="research-demo-venues">NeurIPS · CVPR · AAAI · TVCG</span>
+</div>
+<a class="research-demo-title" href="research/spatial-ai/">Spatial AI</a>
+<p class="research-demo-desc">3D/4D dynamic and sparse-view photo-realistic reconstruction, real-time open-world 3D segmentation, generalizable point cloud analysis, and low-overlap registration.</p>
+<a class="research-demo-link" href="research/spatial-ai/">Explore Research Area &amp; Papers →</a>
+</div>
+<div class="research-demo-card">
+<div class="research-demo-head">
+<span class="research-demo-kicker">Multi-Agent Perception</span>
+<span class="research-demo-venues">NeurIPS · ECCV · MM Oral · ICRA</span>
+</div>
+<a class="research-demo-title" href="research/collaborative-perception/">Collaborative Perception</a>
+<p class="research-demo-desc">Preparation-free heterogeneous cooperative adaptation, robust pose alignment, uncertainty-enhanced fusion, and instance-aware multi-modal collaboration.</p>
+<a class="research-demo-link" href="research/collaborative-perception/">Explore Research Area &amp; Papers →</a>
+</div>
+<div class="research-demo-card">
+<div class="research-demo-head">
+<span class="research-demo-kicker">Localization &amp; Mapping</span>
+<span class="research-demo-venues">CVPR · MM · ICRA · TON</span>
+</div>
+<a class="research-demo-title" href="research/slam/">SLAM</a>
+<p class="research-demo-desc">3D Gaussian Splatting SLAM, deep visual odometry, collaborative mobile SLAM, prior-map visual relocalization, and sparse network localizability theory.</p>
+<a class="research-demo-link" href="research/slam/">Explore Research Area &amp; Papers →</a>
+</div>
+<div class="research-demo-card">
+<div class="research-demo-head">
+<span class="research-demo-kicker">Decision-Making &amp; Control</span>
+<span class="research-demo-venues">CASE · EnB · TON · AAAI</span>
+</div>
+<a class="research-demo-title" href="research/multi-agent-rl/">Multi-Agent RL</a>
+<p class="research-demo-desc">3D multi-UAV pursuit-evasion, disturbance-recovery planning with recurrent MAPPO, device-level collaborative energy control, and online optimization.</p>
+<a class="research-demo-link" href="research/multi-agent-rl/">Explore Research Area &amp; Papers →</a>
+</div>
+<div class="research-demo-card">
+<div class="research-demo-head">
+<span class="research-demo-kicker">Interdisciplinary Computing</span>
+<span class="research-demo-venues">TKDE · WWW · SIGMOD · EnB</span>
+</div>
+<a class="research-demo-title" href="research/ai4science/">AI4Science</a>
+<p class="research-demo-desc">Interdisciplinary research across smart building energy control, medical image segmentation, complex network structure discovery, and 3D distance-geometry rigidity.</p>
+<a class="research-demo-link" href="research/ai4science/">Explore Research Area &amp; Works →</a>
+</div>
 </div>
 </section>
 <!-- RECRUIT -->

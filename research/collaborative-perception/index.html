@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>协同感知（Collaborative Perception）— 王永才教授课题组研究方向</title>
+<meta name="description" content="协同感知 — 异构智能体即插即用协同 · 不确定性增强融合 · 鲁棒位姿对齐与实例级多模态交互。中国人民大学王永才教授课题组代表性研究方向与论文成果。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #faf9f7;
+  --paper-warm: #f3f0ea;
+  --card: #ffffff;
+  --ink: #1a1a2e;
+  --ink-light: #4a4a6a;
+  --ink-faint: #7b7b98;
+  --border: #ddd8ce;
+  --ruc: #9b1b1b;
+  --accent: #0f766e;
+  --shadow: 0 2px 18px rgba(26, 26, 46, 0.07);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.72;
+  font-size: 15.5px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Top sticky nav */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 249, 247, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.back-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.back-home {
+  color: var(--ink);
+  font-weight: 600;
+}
+.back-home:hover { color: var(--ruc); text-decoration: none; }
+.lang-pill {
+  font-size: 12px;
+  color: var(--ink-light);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: #fff;
+}
+.lang-pill:hover { border-color: var(--ruc); color: var(--ruc); text-decoration: none; }
+.dir-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dir-nav a {
+  font-size: 12.5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: var(--ink-light);
+  background: var(--paper-warm);
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+.dir-nav a:hover {
+  color: var(--ink);
+  border-color: var(--border);
+  background: #fff;
+  text-decoration: none;
+}
+.dir-nav a.is-current {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #0d2b2a 0%, #115e59 55%, #0f766e 100%);
+  color: #fff;
+  padding: 44px 22px 38px;
+}
+.hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.hero-en {
+  font-size: 15px;
+  opacity: 0.85;
+  margin: 0 0 14px;
+  font-weight: 400;
+}
+.hero-tagline {
+  font-size: 14.5px;
+  opacity: 0.92;
+  margin: 0 0 22px;
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  max-width: 760px;
+}
+.kpi {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 12px 15px;
+}
+.kpi-val {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.kpi-label {
+  font-size: 12px;
+  opacity: 0.84;
+  margin-top: 3px;
+}
+
+/* Main */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 22px 64px;
+}
+.sec {
+  margin-bottom: 38px;
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 21px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.sec-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.summary-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 18px 20px;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+.summary-box p { margin: 0; }
+.notice-box {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 8px;
+  padding: 13px 16px;
+  color: #4c1d95;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+/* Pillars */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.pillar-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.pillar-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.pillar-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.pillar-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-light);
+  line-height: 1.65;
+}
+
+/* Featured systems */
+.systems-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.sys-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--sys-color, var(--accent));
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  color: inherit;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.sys-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26, 26, 46, 0.12);
+  text-decoration: none;
+}
+.sys-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sys-color, var(--accent));
+}
+.sys-title {
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sys-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+.sys-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sys-color, var(--accent));
+}
+
+/* Media gallery */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.media-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.media-card video,
+.media-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #111827;
+  display: block;
+}
+.media-card img {
+  background: #ffffff;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.media-meta {
+  padding: 12px 15px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.media-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.media-link {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Paper filter & list */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.filter-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink-light);
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.filter-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 500;
+}
+.filter-count {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+.year-block { margin-bottom: 22px; }
+.year-block.is-empty { display: none; }
+.year-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-light);
+  letter-spacing: 0.04em;
+  padding-bottom: 6px;
+  margin: 0 0 10px;
+  border-bottom: 1px dashed var(--border);
+}
+.paper-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.paper-card:hover {
+  border-color: #c5beb2;
+  box-shadow: var(--shadow);
+}
+.paper-card.is-hidden { display: none; }
+.paper-side {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+}
+.vtag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: #fff;
+  background: #475569;
+  line-height: 1.4;
+}
+.vtag.ccfa { background: #9b1b1b; }
+.vtag.ccfb { background: #1d4ed8; }
+.vtag.ccfx { background: #0f766e; }
+.note-tag {
+  font-size: 11.5px;
+  color: #9b1b1b;
+  background: #fff5f0;
+  border: 1px solid #f0c0b8;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-weight: 600;
+}
+.paper-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.48;
+  margin-bottom: 4px;
+}
+.paper-title a { color: var(--ink); }
+.paper-title a:hover { color: var(--accent); }
+.paper-authors {
+  font-size: 13.5px;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+.paper-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.pbadge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--paper-warm);
+  color: var(--ink);
+}
+.pbadge:hover { text-decoration: none; opacity: 0.88; }
+.pbadge.code { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.pbadge.project { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+.pbadge.news { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+.pbadge.paper { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+/* Other directions footer grid */
+.other-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+.other-card {
+  display: block;
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 15px;
+  color: var(--ink);
+  transition: all 0.16s ease;
+}
+.other-card:hover {
+  background: #fff;
+  border-color: var(--ruc);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+}
+.other-card .en { font-size: 11.5px; color: var(--ink-faint); display: block; }
+.other-card .zh { font-size: 15px; font-weight: 600; color: var(--ink); }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 22px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 780px) {
+  .pillars, .systems-grid { grid-template-columns: 1fr; }
+  .paper-card { grid-template-columns: 1fr; gap: 8px; }
+  .paper-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .filter-count { margin-left: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="back-links">
+      <a class="back-home" href="../../#research">← 王永才教授主页</a>
+      <a class="lang-pill" href="../../index_en.html#research">EN</a>
+    </div>
+    <div class="dir-nav">
+      <a href='../multi-agent-systems/'>智能体系统</a><a href='../spatial-ai/'>Spatial AI</a><a href='../collaborative-perception/' class='is-current'>协同感知</a><a href='../slam/'>SLAM</a><a href='../multi-agent-rl/'>多智能体强化学习</a><a href='../ai4science/'>AI4Science</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">研究方向专题 · Research Area</div>
+    <h1>协同感知</h1>
+    <p class="hero-en">Collaborative Perception</p>
+    <p class="hero-tagline">异构智能体即插即用协同 · 不确定性增强融合 · 鲁棒位姿对齐与实例级多模态交互</p>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-val">9 篇</div><div class="kpi-label">收录代表性论文</div></div>
+      <div class="kpi"><div class="kpi-val">3 篇</div><div class="kpi-label">CCF A 顶会 / 顶刊</div></div>
+      <div class="kpi"><div class="kpi-val">9 篇</div><div class="kpi-label">2023–2026 近年成果</div></div>
+      <div class="kpi"><div class="kpi-val">8 项</div><div class="kpi-label">含开源代码 / 项目页</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="sec" id="overview">
+    <div class="sec-head"><h2>方向概览与研究主线</h2><div class="sec-line"></div></div>
+    <div class="summary-box"><p>单机感知易受远距稀疏、遮挡与传感器视野局限影响。协同感知通过车-车、车-路与多无人机之间的信息互补，突破单视角物理瓶颈。课题组系统攻克了实际部署中最棘手的位姿误差、异构模型兼容、通信带宽受限与融合不确定性四大难题，在 NeurIPS、ECCV、ACM MM（Oral 3.97%）、ICRA、CASE、ADVEI 等连续产出开源成果。</p></div>
+    
+    <div class="pillars"><div class='pillar-card'><div class='pillar-num'>01</div><h3>异构无准备在线协同（BOLT）</h3><p>面向现实场景中不同架构与传感器的异构智能体，提出无需预先对齐准备的在线轻量适配机制，降低多主体协同接入成本。</p></div><div class='pillar-card'><div class='pillar-num'>02</div><h3>鲁棒位姿对齐与语义协同（RoCo）</h3><p>针对通信延迟与定位噪声导致的跨车特征错位，通过迭代目标匹配与位姿联合修正（ACM MM&#x27;24 Oral 3.97%），显著提升噪声环境下的协同检测稳定性。</p></div><div class='pillar-card'><div class='pillar-num'>03</div><h3>不确定性与离散化融合（UECP / ACCO）</h3><p>深入剖析多智能体特征融合中的空间与语义不确定性，结合不确定性增强与高效离散化表示，实现精度与通信开销的帕累托优化。</p></div><div class='pillar-card'><div class='pillar-num'>04</div><h3>多模态实例级协同与知识共享（EIMC / CCKS）</h3><p>融合视觉与点云多模态实例线索，并在共识通信机制下实现轻量级知识共享，支撑复杂交通与无人集群实时协同感知。</p></div></div>
+  </section>
+
+  
+  <section class='sec' id='demos'><div class='sec-head'><h2>代表性成果可视化与演示</h2><div class='sec-line'></div></div><div class='media-grid'><div class='media-card'><img loading='lazy' src='../../JSAC2023/overview.png' alt='分布式无人集群协同相对状态估计架构示意图（IEEE JSAC 2023）'><div class='media-meta'><div class='media-title'>分布式无人集群协同相对状态估计架构示意图（IEEE JSAC 2023）</div><a class='media-link' href='../../JSAC2023/JSAC2023Wang.html'>查看 JSAC2023 项目页 ↗</a></div></div><div class='media-card'><video controls preload='metadata' playsinline src='../../JSAC2023/JSAC.mp4'></video><div class='media-meta'><div class='media-title'>通信受限条件下的多无人机协同估计与追踪动态演示</div><a class='media-link' href='../../JSAC2023/JSAC2023Wang.html'>查看项目详情 ↗</a></div></div></div></section>
+
+  <section class="sec" id="publications">
+    <div class="sec-head"><h2>代表性论文清单</h2><div class="sec-line"></div></div>
+    <div class="filter-bar">
+      <button type="button" class="filter-btn is-active" data-mode="all">全部论文</button>
+      <button type="button" class="filter-btn" data-mode="ccfa">CCF A</button>
+      <button type="button" class="filter-btn" data-mode="ccfb">CCF B</button>
+      <button type="button" class="filter-btn" data-mode="ccfx">交叉领域</button>
+      <button type="button" class="filter-btn" data-mode="open">含开源代码 / 项目页</button>
+      <span class="filter-count" id="filter-count"></span>
+    </div>
+    <div class='year-block'><h3 class='year-title'>2026</h3><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>NeurIPS</span></div><div><div class='paper-title'><a href='https://arxiv.org/abs/2605.00405' target='_blank' rel='noopener noreferrer'>BOLT: Online Lightweight Adaptation for Preparation-Free Heterogeneous Cooperative Perception</a></div><div class='paper-authors'>Kang Yang, Tianci Bu, Peng Wang, Deying Li, <strong>Yongcai Wang*</strong>. NeurIPS 2026</div><div class='paper-badges'><a class='pbadge paper' href='https://arxiv.org/abs/2605.00405' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/sidiangongyuan/BOLT' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='1'><div class='paper-side'><span class='vtag ccfb'>ECCV</span></div><div><div class='paper-title'><a href='https://arxiv.org/abs/2606.23046' target='_blank' rel='noopener noreferrer'>UECP: Uncertainty-Enhanced Collaborative Perception</a></div><div class='paper-authors'>Kang Yang, Tianci Bu, Peng Wang, Deying Li, Wen Jie, <strong>Yongcai Wang*</strong>, ECCV 2026</div><div class='paper-badges'><a class='pbadge paper' href='https://arxiv.org/abs/2606.23046' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/sidiangongyuan/UECP' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='1'><div class='paper-side'><span class='vtag ccfb'>ICRA</span></div><div><div class='paper-title'><a href='https://arxiv.org/abs/2603.02532' target='_blank' rel='noopener noreferrer'>EIMC: Efficient Instance-aware Multi-modal Collaborative Perception</a></div><div class='paper-authors'>Kang Yang, Peng Wang, Lantao Li, <strong>Yongcai Wang*</strong>, et al. ICRA 2026</div><div class='paper-badges'><a class='pbadge paper' href='https://arxiv.org/abs/2603.02532' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/sidiangongyuan/EIMC' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfx' data-open='1'><div class='paper-side'><span class='vtag ccfx'>CASE</span></div><div><div class='paper-title'><a href='https://arxiv.org/abs/2606.12281' target='_blank' rel='noopener noreferrer'>CCKS: Consensus-based Communication and Knowledge Sharing</a></div><div class='paper-authors'>Jinyuan Zu, Xiaowei Lv, <strong>Yongcai Wang*</strong>, Deying Li, Yunjun Han, Wenping Chen, Fengyi Zhang, Naiqi Wu, CASE 2026</div><div class='paper-badges'><a class='pbadge paper' href='https://arxiv.org/abs/2606.12281' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/yuanxpy/CCKS' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2025</h3><div class='paper-card' data-ccf='ccfb' data-open='1'><div class='paper-side'><span class='vtag ccfb'>ICRA</span></div><div><div class='paper-title'><a href='https://arxiv.org/abs/2503.13946' target='_blank' rel='noopener noreferrer'>Is Discretization Fusion All You Need for Collaborative Perception?</a></div><div class='paper-authors'>Kang Yang, Tianci Bu, Lantao Li, <strong>Yongcai Wang*</strong>, et al. ICRA 2025</div><div class='paper-badges'><a class='pbadge paper' href='https://arxiv.org/abs/2503.13946' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/sidiangongyuan/ACCO' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='1'><div class='paper-side'><span class='vtag ccfb'>ADVEI</span></div><div><div class='paper-title'><a href='https://www.sciencedirect.com/science/article/abs/pii/S1474034625002447' target='_blank' rel='noopener noreferrer'>Collaborative 3D object detection by smart vehicles considering semantic information and agent heterogeneity</a></div><div class='paper-authors'>Zhe Huang, <strong>Yongcai Wang*</strong>, Deying Li, Yunjun Han, Lei Wang. Adv. Eng. Informatics 65 (2025)</div><div class='paper-badges'><a class='pbadge paper' href='https://www.sciencedirect.com/science/article/abs/pii/S1474034625002447' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/HuangZhe885/Collaborative-Perception' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2024</h3><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>MM</span><span class='note-tag'>Oral 3.97%</span></div><div><div class='paper-title'><a href='https://arxiv.org/html/2408.00257v1' target='_blank' rel='noopener noreferrer'>RoCo: Robust Cooperative Perception By Iterative Object Matching and Pose Adjustment</a></div><div class='paper-authors'>Zhe Huang, Shuo Wang, <strong>Yongcai Wang*</strong>, et al. ACM MM 2024</div><div class='paper-badges'><a class='pbadge paper' href='https://arxiv.org/html/2408.00257v1' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/HuangZhe885/RoCo' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfx' data-open='0'><div class='paper-side'><span class='vtag ccfx'>CASE</span></div><div><div class='paper-title'><a href='https://doi.org/10.1109/CASE59546.2024.10711318' target='_blank' rel='noopener noreferrer'>CoDRMA: Collaborative Depth Refinement via Dual-Mask and Dual-Attention for Bird&#x27;s Eye View Collaborative 3D Object Detection</a></div><div class='paper-authors'>Kang Yang, <strong>Yongcai Wang*</strong>, Yunjun Han, Qing-Shan Jia. CASE 2024</div><div class='paper-badges'><a class='pbadge paper' href='https://doi.org/10.1109/CASE59546.2024.10711318' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2023</h3><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>JSAC</span></div><div><div class='paper-title'><a href='../../JSAC2023/JSAC2023Wang.pdf' target='_blank' rel='noopener noreferrer'>Communication Efficient, Distributed Relative State Estimation in UAV Networks</a></div><div class='paper-authors'>Shuo Wang, <strong>Yongcai Wang*</strong>, Xuewei Bai, Deying Li. IEEE JSAC 2023</div><div class='paper-badges'><a class='pbadge paper' href='../../JSAC2023/JSAC2023Wang.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge project' href='../../JSAC2023/JSAC2023Wang.html' target='_blank' rel='noopener noreferrer'>Project ↗</a></div></div></div></div>
+  </section>
+
+  <section class="sec" id="more-directions">
+    <div class="sec-head"><h2>探索其他主要研究方向</h2><div class="sec-line"></div></div>
+    <div class="other-grid"><a class='other-card' href='../multi-agent-systems/'><span class='en'>Multi-Agent Systems</span><span class='zh'>智能体系统 →</span></a><a class='other-card' href='../spatial-ai/'><span class='en'>Spatial AI &amp; 3D Scene Understanding</span><span class='zh'>Spatial AI →</span></a><a class='other-card' href='../slam/'><span class='en'>SLAM &amp; Spatial Localization</span><span class='zh'>SLAM →</span></a><a class='other-card' href='../multi-agent-rl/'><span class='en'>Multi-Agent Reinforcement Learning &amp; Control</span><span class='zh'>多智能体强化学习 →</span></a><a class='other-card' href='../ai4science/'><span class='en'>AI for Science &amp; Interdisciplinary Computing</span><span class='zh'>AI4Science →</span></a></div>
+  </section>
+</main>
+
+<footer>
+  王永才教授课题组 · 中国人民大学信息学院计算机系 · 河北省虚实融合无人系统研发重点实验室（RIAS）｜ <a href="../../#research">返回个人主页</a>
+</footer>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('.paper-card');
+  var blocks = document.querySelectorAll('.year-block');
+  var countEl = document.getElementById('filter-count');
+
+  function apply(mode) {
+    var shown = 0;
+    blocks.forEach(function (blk) {
+      var vis = 0;
+      blk.querySelectorAll('.paper-card').forEach(function (c) {
+        var ok = mode === 'all'
+          || (mode === 'open' && c.dataset.open === '1')
+          || c.dataset.ccf === mode;
+        c.classList.toggle('is-hidden', !ok);
+        if (ok) { vis += 1; shown += 1; }
+      });
+      blk.classList.toggle('is-empty', vis === 0);
+    });
+    if (countEl) countEl.textContent = '显示 ' + shown + ' / ' + cards.length + ' 篇';
+  }
+
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.remove('is-active'); });
+      b.classList.add('is-active');
+      apply(b.dataset.mode);
+    });
+  });
+  apply('all');
+})();
+</script>
+
+</body>
+</html>

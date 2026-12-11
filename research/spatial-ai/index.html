@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spatial AI（Spatial AI &amp; 3D Scene Understanding）— 王永才教授课题组研究方向</title>
+<meta name="description" content="Spatial AI — 3D/4D 动态场景重建 · 实时开放世界 3D 分割 · 点云理解与低重叠几何配准。中国人民大学王永才教授课题组代表性研究方向与论文成果。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #faf9f7;
+  --paper-warm: #f3f0ea;
+  --card: #ffffff;
+  --ink: #1a1a2e;
+  --ink-light: #4a4a6a;
+  --ink-faint: #7b7b98;
+  --border: #ddd8ce;
+  --ruc: #9b1b1b;
+  --accent: #1d4ed8;
+  --shadow: 0 2px 18px rgba(26, 26, 46, 0.07);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.72;
+  font-size: 15.5px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Top sticky nav */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(250, 249, 247, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.back-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.back-home {
+  color: var(--ink);
+  font-weight: 600;
+}
+.back-home:hover { color: var(--ruc); text-decoration: none; }
+.lang-pill {
+  font-size: 12px;
+  color: var(--ink-light);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 9px;
+  background: #fff;
+}
+.lang-pill:hover { border-color: var(--ruc); color: var(--ruc); text-decoration: none; }
+.dir-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dir-nav a {
+  font-size: 12.5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: var(--ink-light);
+  background: var(--paper-warm);
+  border: 1px solid transparent;
+  transition: all 0.16s ease;
+}
+.dir-nav a:hover {
+  color: var(--ink);
+  border-color: var(--border);
+  background: #fff;
+  text-decoration: none;
+}
+.dir-nav a.is-current {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 55%, #1d4ed8 100%);
+  color: #fff;
+  padding: 44px 22px 38px;
+}
+.hero-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0 0 6px;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.hero-en {
+  font-size: 15px;
+  opacity: 0.85;
+  margin: 0 0 14px;
+  font-weight: 400;
+}
+.hero-tagline {
+  font-size: 14.5px;
+  opacity: 0.92;
+  margin: 0 0 22px;
+}
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  max-width: 760px;
+}
+.kpi {
+  background: rgba(255, 255, 255, 0.11);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 12px 15px;
+}
+.kpi-val {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.kpi-label {
+  font-size: 12px;
+  opacity: 0.84;
+  margin-top: 3px;
+}
+
+/* Main */
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 22px 64px;
+}
+.sec {
+  margin-bottom: 38px;
+}
+.sec-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 21px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.sec-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.summary-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 18px 20px;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  margin-bottom: 18px;
+}
+.summary-box p { margin: 0; }
+.notice-box {
+  background: #f5f3ff;
+  border: 1px solid #ddd6fe;
+  border-radius: 8px;
+  padding: 13px 16px;
+  color: #4c1d95;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+/* Pillars */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.pillar-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow);
+}
+.pillar-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+.pillar-card h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: var(--ink);
+}
+.pillar-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-light);
+  line-height: 1.65;
+}
+
+/* Featured systems */
+.systems-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.sys-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--sys-color, var(--accent));
+  border-radius: 10px;
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  color: inherit;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.sys-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(26, 26, 46, 0.12);
+  text-decoration: none;
+}
+.sys-kicker {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sys-color, var(--accent));
+}
+.sys-title {
+  font-family: "Noto Serif SC", Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.sys-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-light);
+  line-height: 1.6;
+}
+.sys-cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--sys-color, var(--accent));
+}
+
+/* Media gallery */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+.media-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+}
+.media-card video,
+.media-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #111827;
+  display: block;
+}
+.media-card img {
+  background: #ffffff;
+  padding: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.media-meta {
+  padding: 12px 15px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.media-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.media-link {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Paper filter & list */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.filter-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink-light);
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.filter-btn:hover { border-color: var(--accent); color: var(--accent); }
+.filter-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 500;
+}
+.filter-count {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+.year-block { margin-bottom: 22px; }
+.year-block.is-empty { display: none; }
+.year-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-light);
+  letter-spacing: 0.04em;
+  padding-bottom: 6px;
+  margin: 0 0 10px;
+  border-bottom: 1px dashed var(--border);
+}
+.paper-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 16px;
+  margin-bottom: 10px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.paper-card:hover {
+  border-color: #c5beb2;
+  box-shadow: var(--shadow);
+}
+.paper-card.is-hidden { display: none; }
+.paper-side {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: flex-start;
+}
+.vtag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: #fff;
+  background: #475569;
+  line-height: 1.4;
+}
+.vtag.ccfa { background: #9b1b1b; }
+.vtag.ccfb { background: #1d4ed8; }
+.vtag.ccfx { background: #0f766e; }
+.note-tag {
+  font-size: 11.5px;
+  color: #9b1b1b;
+  background: #fff5f0;
+  border: 1px solid #f0c0b8;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-weight: 600;
+}
+.paper-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.48;
+  margin-bottom: 4px;
+}
+.paper-title a { color: var(--ink); }
+.paper-title a:hover { color: var(--accent); }
+.paper-authors {
+  font-size: 13.5px;
+  color: var(--ink-light);
+  line-height: 1.55;
+}
+.paper-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.pbadge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--paper-warm);
+  color: var(--ink);
+}
+.pbadge:hover { text-decoration: none; opacity: 0.88; }
+.pbadge.code { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.pbadge.project { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+.pbadge.news { background: #fef3c7; border-color: #fde68a; color: #92400e; }
+.pbadge.paper { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
+
+/* Other directions footer grid */
+.other-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+.other-card {
+  display: block;
+  background: var(--paper-warm);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 15px;
+  color: var(--ink);
+  transition: all 0.16s ease;
+}
+.other-card:hover {
+  background: #fff;
+  border-color: var(--ruc);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+}
+.other-card .en { font-size: 11.5px; color: var(--ink-faint); display: block; }
+.other-card .zh { font-size: 15px; font-weight: 600; color: var(--ink); }
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 22px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-faint);
+}
+
+@media (max-width: 780px) {
+  .pillars, .systems-grid { grid-template-columns: 1fr; }
+  .paper-card { grid-template-columns: 1fr; gap: 8px; }
+  .paper-side { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .filter-count { margin-left: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="back-links">
+      <a class="back-home" href="../../#research">← 王永才教授主页</a>
+      <a class="lang-pill" href="../../index_en.html#research">EN</a>
+    </div>
+    <div class="dir-nav">
+      <a href='../multi-agent-systems/'>智能体系统</a><a href='../spatial-ai/' class='is-current'>Spatial AI</a><a href='../collaborative-perception/'>协同感知</a><a href='../slam/'>SLAM</a><a href='../multi-agent-rl/'>多智能体强化学习</a><a href='../ai4science/'>AI4Science</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-kicker">研究方向专题 · Research Area</div>
+    <h1>Spatial AI</h1>
+    <p class="hero-en">Spatial AI &amp; 3D Scene Understanding</p>
+    <p class="hero-tagline">3D/4D 动态场景重建 · 实时开放世界 3D 分割 · 点云理解与低重叠几何配准</p>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-val">16 篇</div><div class="kpi-label">收录代表性论文</div></div>
+      <div class="kpi"><div class="kpi-val">9 篇</div><div class="kpi-label">CCF A 顶会 / 顶刊</div></div>
+      <div class="kpi"><div class="kpi-val">15 篇</div><div class="kpi-label">2023–2026 近年成果</div></div>
+      <div class="kpi"><div class="kpi-val">11 项</div><div class="kpi-label">含开源代码 / 项目页</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="sec" id="overview">
+    <div class="sec-head"><h2>方向概览与研究主线</h2><div class="sec-line"></div></div>
+    <div class="summary-box"><p>Spatial AI 致力于赋予智能体对三维物理空间的高精度几何重建、开放语义理解与跨视角几何推理能力。课题组围绕「稀疏/动态输入 → 几何对齐与配准 → 照片级 3D/4D 重建 → 实时语义分割与泛化点云理解」形成系统化成果，在 NeurIPS、CVPR、AAAI、TVCG、ACM MM、ICRA 等顶会与顶刊连续发表多篇代表性工作。</p></div>
+    
+    <div class="pillars"><div class='pillar-card'><div class='pillar-num'>01</div><h3>3D/4D 场景分解与照片级重建</h3><p>提出可组合隐式三维分解（CoLa3D）、动静态记忆解耦的动态场景重建（Mem4D）以及稀疏未标定视角由粗到精照片级重建（Dust to Tower）。</p></div><div class='pillar-card'><div class='pillar-num'>02</div><h3>实时三维开放世界语义分割</h3><p>提出模块化场景装配框架（MOSAIC3D），面向实时 3D Segment Anything 需求实现高精度、低延迟的三维实例级语义感知。</p></div><div class='pillar-card'><div class='pillar-num'>03</div><h3>泛化与高效三维点云理解</h3><p>通过测试时动态层次缓存（Point-Cache）、提示学习正则化（Point-PRC）、参数高效提示（PPT）与多视图相关性挖掘（VSFormer / ViPFormer），显著提升点云跨分布泛化能力。</p></div><div class='pillar-card'><div class='pillar-num'>04</div><h3>低重叠点云配准与尺度不变匹配</h3><p>针对极低重叠、稀疏无纹理点云与跨尺度图像匹配难题，提出双层多尺度星图（DMS）、准团增强结构变换（QUEST）与渐进依赖最大化（PRISM）。</p></div></div>
+  </section>
+
+  
+  <section class='sec' id='demos'><div class='sec-head'><h2>代表性成果可视化与演示</h2><div class='sec-line'></div></div><div class='media-grid'><div class='media-card'><video controls preload='metadata' playsinline src='../../DMS/DMS.mp4'></video><div class='media-meta'><div class='media-title'>DMS（IEEE TVCG 2024）：基于双层多尺度星图的低重叠三维点云配准演示</div><a class='media-link' href='../../DMS/DMS.html'>查看 DMS 项目页 ↗</a></div></div><div class='media-card'><img loading='lazy' src='../../vsformer/architecture.png' alt='VSFormer（IEEE TVCG 2024）：面向灵活视图集的多视图三维形状理解架构'><div class='media-meta'><div class='media-title'>VSFormer（IEEE TVCG 2024）：面向灵活视图集的多视图三维形状理解架构</div><a class='media-link' href='../../vsformer/VSFormer.html'>查看 VSFormer 项目页 ↗</a></div></div><div class='media-card'><img loading='lazy' src='../../ppt/architecture.png' alt='PPT（ICRA 2024）：面向三维点云理解的参数高效提示学习框架'><div class='media-meta'><div class='media-title'>PPT（ICRA 2024）：面向三维点云理解的参数高效提示学习框架</div><a class='media-link' href='../../ppt/ppt.html'>查看 PPT 项目页 ↗</a></div></div><div class='media-card'><img loading='lazy' src='../../vipformer/architecture.png' alt='ViPFormer（ICRA 2023）：高效视觉-点云无监督理解 Transformer 框架'><div class='media-meta'><div class='media-title'>ViPFormer（ICRA 2023）：高效视觉-点云无监督理解 Transformer 框架</div><a class='media-link' href='../../vipformer/vipformer.html'>查看 ViPFormer 项目页 ↗</a></div></div></div></section>
+
+  <section class="sec" id="publications">
+    <div class="sec-head"><h2>代表性论文清单</h2><div class="sec-line"></div></div>
+    <div class="filter-bar">
+      <button type="button" class="filter-btn is-active" data-mode="all">全部论文</button>
+      <button type="button" class="filter-btn" data-mode="ccfa">CCF A</button>
+      <button type="button" class="filter-btn" data-mode="ccfb">CCF B</button>
+      <button type="button" class="filter-btn" data-mode="ccfx">交叉领域</button>
+      <button type="button" class="filter-btn" data-mode="open">含开源代码 / 项目页</button>
+      <span class="filter-count" id="filter-count"></span>
+    </div>
+    <div class='year-block'><h3 class='year-title'>2026</h3><div class='paper-card' data-ccf='ccfa' data-open='0'><div class='paper-side'><span class='vtag ccfa'>NeurIPS</span></div><div><div class='paper-title'>CoLa3D: Composable Latent 3D Decomposition</div><div class='paper-authors'>Xudong Cai, <strong>Yongcai Wang</strong>, Deying Li, Chuanxia Zheng. NeurIPS 2026</div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>TVCG</span></div><div><div class='paper-title'><a href='https://ieeexplore.ieee.org/document/11456202/media#media' target='_blank' rel='noopener noreferrer'>Dust to Tower: Prior-Driven Coarse-to-Fine Photo-Realistic Scene Reconstruction from Sparse Uncalibrated Images</a></div><div class='paper-authors'>Xudong Cai, <strong>Yongcai Wang</strong>, Zhaoxin Fan, et al. IEEE TVCG 2026</div><div class='paper-badges'><a class='pbadge paper' href='https://ieeexplore.ieee.org/document/11456202/media#media' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/minoTrey/DUSt3R-Paper-Collection/blob/main/docs/gaussian-splatting/dust-to-tower.md' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>CVPR</span></div><div><div class='paper-title'><a href='https://github.com/PenK1nG/SAMosaic3D' target='_blank' rel='noopener noreferrer'>MOSAIC3D: Modular Scene Assembly for Real-Time 3D Segment Anything</a></div><div class='paper-authors'>Peng Wang, <strong>Yongcai Wang*</strong>, Wang Chen, Hualong Cao, et al. CVPR 2026</div><div class='paper-badges'><a class='pbadge paper' href='https://github.com/PenK1nG/SAMosaic3D' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/PenK1nG/SAMosaic3D' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2025</h3><div class='paper-card' data-ccf='ccfa' data-open='0'><div class='paper-side'><span class='vtag ccfa'>AAAI</span></div><div><div class='paper-title'><a href='https://openreview.net/forum?id=wVCOgaKBn9' target='_blank' rel='noopener noreferrer'>Mem4D: Decoupling Static and Dynamic Memory for Dynamic Scene Reconstruction</a></div><div class='paper-authors'>Xudong Cai, Shuo Wang, Peng Wang, <strong>Yongcai Wang*</strong>, et al. AAAI 2026</div><div class='paper-badges'><a class='pbadge paper' href='https://openreview.net/forum?id=wVCOgaKBn9' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>CVPR</span></div><div><div class='paper-title'><a href='https://openaccess.thecvf.com/content/CVPR2025/html/Sun_Point-Cache_Test-time_Dynamic_and_Hierarchical_Cache_for_Robust_and_Generalizable_CVPR_2025_paper.html' target='_blank' rel='noopener noreferrer'>Point-Cache: Test-time Dynamic and Hierarchical Cache for Robust and Generalizable Point Cloud Analysis</a></div><div class='paper-authors'>Hongyu Sun, Qiuhong Ke, <strong>Yongcai Wang*</strong>, et al. CVPR 2025</div><div class='paper-badges'><a class='pbadge paper' href='https://openaccess.thecvf.com/content/CVPR2025/html/Sun_Point-Cache_Test-time_Dynamic_and_Hierarchical_Cache_for_Robust_and_Generalizable_CVPR_2025_paper.html' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/auniquesun/Point-Cache' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='0'><div class='paper-side'><span class='vtag ccfb'>TOSN</span></div><div><div class='paper-title'><a href='https://doi.org/10.1145/3746453' target='_blank' rel='noopener noreferrer'>A Geometric and Hypothesis-Based Method for Low-Overlap, Sparse, and Featureless Point Set Matching</a></div><div class='paper-authors'>Xuewei Bai, <strong>Yongcai Wang*</strong>, Peng Wang, Chunxu Li, Shuo Wang, Xudong Cai, Deying Li. ACM TOSN 21(5) (2025)</div><div class='paper-badges'><a class='pbadge paper' href='https://doi.org/10.1145/3746453' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='1'><div class='paper-side'><span class='vtag ccfb'>ICMR</span></div><div><div class='paper-title'><a href='https://doi.org/10.1145/3731715.3733416' target='_blank' rel='noopener noreferrer'>QUEST: QUasi-clique Enhanced Structure-aware Transformation for Low-overlap Point Cloud Registration</a></div><div class='paper-authors'>Yance Fang, Hualong Cao, <strong>Yongcai Wang*</strong>, Haoyu Liu, Deying Li. ICMR 2025</div><div class='paper-badges'><a class='pbadge paper' href='https://doi.org/10.1145/3731715.3733416' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/Flanture/QUEST-QUasi-clique-Enhanced-Structure-aware-Transformation-for-Low-overlap-Point-Cloud-Registration' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2024</h3><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>NeurIPS</span></div><div><div class='paper-title'><a href='../../papers/neurips2024/Point_PRC.pdf' target='_blank' rel='noopener noreferrer'>A Prompt Learning Based Regulation Framework for Generalizable Point Cloud Analysis</a></div><div class='paper-authors'>Hongyu Sun, Qiuhong Ke, <strong>Yongcai Wang*</strong>, et al. NeurIPS 2024</div><div class='paper-badges'><a class='pbadge paper' href='../../papers/neurips2024/Point_PRC.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/auniquesun/Point-PRC' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>MM</span></div><div><div class='paper-title'><a href='https://www.arxiv.org/abs/2408.03598' target='_blank' rel='noopener noreferrer'>PRISM: PRogressive dependency maxImization for Scale-invariant image Matching</a></div><div class='paper-authors'>Xudong Cai, <strong>Yongcai Wang*</strong>, et al. ACM MM 2024</div><div class='paper-badges'><a class='pbadge paper' href='https://www.arxiv.org/abs/2408.03598' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/Master-cai/PRISM' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>TVCG</span></div><div><div class='paper-title'><a href='../../DMS/DMS.pdf' target='_blank' rel='noopener noreferrer'>DMS: Low-overlap Registration of 3D Point Clouds with Double-layer Multi-scale Star-graph</a></div><div class='paper-authors'>Hualong Cao, <strong>Yongcai Wang*</strong>, Deying Li. IEEE TVCG 2024</div><div class='paper-badges'><a class='pbadge paper' href='../../DMS/DMS.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge project' href='../../DMS/DMS.html' target='_blank' rel='noopener noreferrer'>Project ↗</a></div></div></div><div class='paper-card' data-ccf='ccfa' data-open='1'><div class='paper-side'><span class='vtag ccfa'>TVCG</span></div><div><div class='paper-title'><a href='../../vsformer/VSFormer.pdf' target='_blank' rel='noopener noreferrer'>VSFormer: Mining Correlations in Flexible View Set for Multi-view 3D Shape Understanding</a></div><div class='paper-authors'>Hongyu Sun, <strong>Yongcai Wang*</strong>, et al. IEEE TVCG 2024</div><div class='paper-badges'><a class='pbadge paper' href='../../vsformer/VSFormer.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge project' href='../../vsformer/VSFormer.html' target='_blank' rel='noopener noreferrer'>Project ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='1'><div class='paper-side'><span class='vtag ccfb'>ICRA</span></div><div><div class='paper-title'><a href='../../ppt/ppt.pdf' target='_blank' rel='noopener noreferrer'>Parameter-efficient Prompt Learning for 3D Point Cloud Understanding</a></div><div class='paper-authors'>Hongyu Sun, <strong>Yongcai Wang*</strong>, et al. ICRA 2024</div><div class='paper-badges'><a class='pbadge paper' href='../../ppt/ppt.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge project' href='../../ppt/ppt.html' target='_blank' rel='noopener noreferrer'>Project ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2023</h3><div class='paper-card' data-ccf='ccfb' data-open='1'><div class='paper-side'><span class='vtag ccfb'>ICRA</span></div><div><div class='paper-title'><a href='../../vipformer/vipformer.pdf' target='_blank' rel='noopener noreferrer'>ViPFormer: Efficient Vision-and-Pointcloud Transformer for Unsupervised Pointcloud Understanding</a></div><div class='paper-authors'>Hongyu Sun, <strong>Yongcai Wang*</strong>, Xudong Cai, Xuewei Bai, Deying Li. ICRA 2023</div><div class='paper-badges'><a class='pbadge paper' href='../../vipformer/vipformer.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge project' href='../../vipformer/vipformer.html' target='_blank' rel='noopener noreferrer'>Project ↗</a></div></div></div><div class='paper-card' data-ccf='ccfb' data-open='0'><div class='paper-side'><span class='vtag ccfb'>ADVEI</span></div><div><div class='paper-title'><a href='../../papers/object_detection.pdf' target='_blank' rel='noopener noreferrer'>An object detection algorithm combining semantic and geometric information of the 3D point cloud</a></div><div class='paper-authors'>Zhe Huang, <strong>Yongcai Wang*</strong>, Jie Wen, Peng Wang, Xudong Cai. Adv. Eng. Informatics 56 (2023)</div><div class='paper-badges'><a class='pbadge paper' href='../../papers/object_detection.pdf' target='_blank' rel='noopener noreferrer'>Paper ↗</a></div></div></div><div class='paper-card' data-ccf='ccfx' data-open='1'><div class='paper-side'><span class='vtag ccfx'>IJCNN</span></div><div><div class='paper-title'><a href='https://doi.org/10.1109/IJCNN54540.2023.10191728' target='_blank' rel='noopener noreferrer'>Boundary-Aware Set Abstraction for 3D Object Detection</a></div><div class='paper-authors'>Zhe Huang, <strong>Yongcai Wang*</strong>, Xingui Tang, Hongyu Sun. IJCNN 2023</div><div class='paper-badges'><a class='pbadge paper' href='https://doi.org/10.1109/IJCNN54540.2023.10191728' target='_blank' rel='noopener noreferrer'>Paper ↗</a><a class='pbadge code' href='https://github.com/HuangZhe885/Boundary-Aware-SA' target='_blank' rel='noopener noreferrer'>Code ↗</a></div></div></div></div><div class='year-block'><h3 class='year-title'>2022</h3><div class='paper-card' data-ccf='ccfb' data-open='0'><div class='paper-side'><span class='vtag ccfb'>ISMAR</span></div><div><div class='paper-title'>VTONShoes: Virtual Try-on of Shoes in Augmented Reality on a Mobile Device</div><div class='paper-authors'>Wenshuang Song, Yanhe Gong, <strong>Yongcai Wang*</strong>. ISMAR 2022</div></div></div></div>
+  </section>
+
+  <section class="sec" id="more-directions">
+    <div class="sec-head"><h2>探索其他主要研究方向</h2><div class="sec-line"></div></div>
+    <div class="other-grid"><a class='other-card' href='../multi-agent-systems/'><span class='en'>Multi-Agent Systems</span><span class='zh'>智能体系统 →</span></a><a class='other-card' href='../collaborative-perception/'><span class='en'>Collaborative Perception</span><span class='zh'>协同感知 →</span></a><a class='other-card' href='../slam/'><span class='en'>SLAM &amp; Spatial Localization</span><span class='zh'>SLAM →</span></a><a class='other-card' href='../multi-agent-rl/'><span class='en'>Multi-Agent Reinforcement Learning &amp; Control</span><span class='zh'>多智能体强化学习 →</span></a><a class='other-card' href='../ai4science/'><span class='en'>AI for Science &amp; Interdisciplinary Computing</span><span class='zh'>AI4Science →</span></a></div>
+  </section>
+</main>
+
+<footer>
+  王永才教授课题组 · 中国人民大学信息学院计算机系 · 河北省虚实融合无人系统研发重点实验室（RIAS）｜ <a href="../../#research">返回个人主页</a>
+</footer>
+
+<script>
+(function () {
+  var btns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('.paper-card');
+  var blocks = document.querySelectorAll('.year-block');
+  var countEl = document.getElementById('filter-count');
+
+  function apply(mode) {
+    var shown = 0;
+    blocks.forEach(function (blk) {
+      var vis = 0;
+      blk.querySelectorAll('.paper-card').forEach(function (c) {
+        var ok = mode === 'all'
+          || (mode === 'open' && c.dataset.open === '1')
+          || c.dataset.ccf === mode;
+        c.classList.toggle('is-hidden', !ok);
+        if (ok) { vis += 1; shown += 1; }
+      });
+      blk.classList.toggle('is-empty', vis === 0);
+    });
+    if (countEl) countEl.textContent = '显示 ' + shown + ' / ' + cards.length + ' 篇';
+  }
+
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      btns.forEach(function (x) { x.classList.remove('is-active'); });
+      b.classList.add('is-active');
+      apply(b.dataset.mode);
+    });
+  });
+  apply('all');
+})();
+</script>
+
+</body>
+</html>
