@@ -1207,6 +1207,24 @@
     border: 1px solid #d4b8e0;
   }
 
+  .project-tag-industry {
+    background: #fef3e6;
+    color: #9a4a12;
+    border: 1px solid #ecc9a4;
+  }
+
+  .project-tag-ruc {
+    background: #f9ebeb;
+    color: #8b1e24;
+    border: 1px solid #e2bcbc;
+  }
+
+  .project-tag-univ {
+    background: #edf2f7;
+    color: #2b4c7e;
+    border: 1px solid #c3d3e6;
+  }
+
   .project-grant {
     font-family: 'JetBrains Mono', monospace;
     font-size: var(--text-2xs);
@@ -1520,121 +1538,144 @@
     letter-spacing: 0.02em;
   }
 
-  .research-demos-label {
-    font-size: var(--text-sm);
-    color: var(--ink-light);
-    font-weight: 500;
-    margin: 18px 0 10px;
-    letter-spacing: 0.03em;
-  }
-
   .research-demos {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
     margin-top: 14px;
   }
 
   .research-demo-card {
+    --dir-color: var(--accent);
+    --dir-soft: #fdf6f6;
+    --dir-border: #ebd2d2;
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 7px;
-    padding: 15px 17px;
-    background: var(--paper-warm);
-    border: 1px solid var(--border);
-    border-left: 3px solid var(--accent);
-    border-radius: 6px;
+    gap: 11px;
+    padding: 18px 18px 16px;
+    background: linear-gradient(155deg, #ffffff 20%, var(--dir-soft) 100%);
+    border: 1px solid var(--dir-border);
+    border-radius: 12px;
     color: inherit;
-    transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+    text-decoration: none;
+    box-shadow: 0 2px 10px rgba(26, 26, 46, 0.045), inset 0 2.5px 0 0 var(--dir-color);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
   }
 
   .research-demo-card:hover {
-    background: #fff;
-    border-color: var(--accent);
-    box-shadow: var(--shadow);
-    transform: translateY(-1px);
+    border-color: var(--dir-color);
+    box-shadow: 0 12px 24px -8px rgba(26, 26, 46, 0.14), inset 0 2.5px 0 0 var(--dir-color);
+    transform: translateY(-3px);
   }
 
   .research-demo-head {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: space-between;
     gap: 8px;
   }
 
-  .research-demo-kicker {
-    font-size: var(--text-xs);
-    color: var(--accent);
-    font-weight: 500;
-    letter-spacing: 0.02em;
+  .research-demo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
   }
 
-  .research-demo-venues {
-    font-size: 0.72rem;
-    color: var(--ink-faint);
+  .research-demo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--dir-border);
+    color: var(--dir-color);
+    box-shadow: 0 1px 3px rgba(26, 26, 46, 0.05);
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .research-demo-card:hover .research-demo-icon {
+    background: var(--dir-color);
+    border-color: var(--dir-color);
+    color: #ffffff;
+  }
+
+  .research-demo-num {
     font-family: 'JetBrains Mono', monospace;
-    white-space: nowrap;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--dir-color);
+    opacity: 0.85;
+    letter-spacing: 0.05em;
+  }
+
+  .research-demo-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--dir-border);
+    font-size: 0.85rem;
+    line-height: 1;
+    color: var(--dir-color);
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .research-demo-card:hover .research-demo-arrow {
+    background: var(--dir-color);
+    border-color: var(--dir-color);
+    color: #ffffff;
+    transform: translateX(2px);
   }
 
   .research-demo-title {
     font-family: 'Noto Serif SC', serif;
-    font-size: var(--text-md);
-    font-weight: 600;
+    font-size: 1.1rem;
+    font-weight: 700;
     color: var(--ink);
-    line-height: 1.38;
-    text-decoration: none;
-  }
-
-  .research-demo-title:hover {
-    color: var(--accent);
-  }
-
-  .research-demo-desc {
-    font-size: var(--text-sm);
-    color: var(--ink-light);
-    line-height: 1.55;
+    line-height: 1.32;
     margin: 0;
+    letter-spacing: 0.01em;
+    transition: color 0.2s ease;
   }
 
-  .research-sub-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 2px;
+  .research-demo-card:hover .research-demo-title {
+    color: var(--dir-color);
   }
 
-  .research-sub-link {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.76rem;
+  .research-demo-sub {
+    margin: auto 0 0;
+    padding-top: 10px;
+    border-top: 1px solid rgba(26, 26, 46, 0.07);
+    font-size: 0.83rem;
     font-weight: 500;
-    padding: 2px 9px;
-    border-radius: 999px;
-    background: #fff;
-    border: 1px solid var(--border);
-    color: var(--ink);
-    text-decoration: none;
-    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    color: var(--ink-light);
+    line-height: 1.5;
+    letter-spacing: 0.01em;
   }
 
-  .research-sub-link:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: #fff7f7;
+  .research-demo-sub .sep {
+    color: var(--dir-color);
+    opacity: 0.45;
+    margin: 0 5px;
+    font-weight: 700;
   }
 
-  .research-demo-link {
-    margin-top: auto;
-    padding-top: 4px;
-    font-size: var(--text-xs);
-    color: var(--accent);
-    font-weight: 500;
-    text-decoration: none;
-    align-self: flex-start;
+  @media (max-width: 980px) {
+    .research-demos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
-  .research-demo-link:hover {
-    text-decoration: underline;
+  @media (max-width: 600px) {
+    .research-demos {
+      grid-template-columns: 1fr;
+    }
   }
 
   .text-caption {
@@ -1669,7 +1710,7 @@
       min-width: 0;
       padding: 32px clamp(20px, 3vw, 40px) 48px;
     }
-    .teaching-grid, .awards-grid, .research-demos {
+    .teaching-grid, .awards-grid {
       grid-template-columns: 1fr;
     }
     .paper-item {
@@ -2130,10 +2171,12 @@
 <a class="has-home" href="#xiaowei-lv"><span class="student-linked-name">Xiaowei Lv</span><span class="toc-degree">M.S.</span></a>
 <a href="#xuehan-ye">Xuehan Ye<span class="toc-degree">M.S.</span></a>
 <a href="#tianyuan-sun">Tianyuan Sun<span class="toc-degree">M.S.</span></a>
+<a href="#zizhen-zhang">Zizhen Zhang<span class="toc-degree">M.S.</span></a>
 <a href="#guoxin-lian">Guoxin Lian<span class="toc-degree">M.S.</span></a>
 <a href="#hang-li">Hang Li<span class="toc-degree">M.S.</span></a>
 <a href="#haoyu-liu">Haoyu Liu<span class="toc-degree">M.S.</span></a>
 <a href="#jinyuan-zu">Jinyuan Zu<span class="toc-degree">M.S.</span></a>
+<a href="#mingzhe-lyu">Mingzhe Lyu<span class="toc-degree">M.S.</span></a>
 <a href="#qinhan-wei">Qinhan Wei<span class="toc-degree">M.S.</span></a>
 <a href="#wenshuang-song">Wenshuang Song<span class="toc-degree">M.S.</span></a>
 <a href="#xiaohang-yin">Xiaohang Yin<span class="toc-degree">M.S.</span></a>
@@ -2630,13 +2673,21 @@
 </div>
 </div></article>
 <article class="student-card" id="junzhe-hu">
-<header class="student-header"><div class="student-identity"><h3 class="student-name">Junzhe Hu</h3><span class="student-degree phd">Ph.D.</span></div><div class="student-meta"><span class="student-count">1 篇</span></div></header>
+<header class="student-header"><div class="student-identity"><h3 class="student-name">Junzhe Hu</h3><span class="student-degree phd">Ph.D.</span></div><div class="student-meta"><span class="student-count">2 篇</span></div></header>
 <div class="student-papers">
 <div class="paper-item">
 <span class="paper-venue-tag ccfx">EnB</span>
 <div class="paper-content">
 <a href="https://doi.org/10.1016/j.enbuild.2026.117849">DCMSAC: Device-level Collaborative Multi-agent Soft Actor-critic HVAC Control for Comfort and Energy Efficiency</a>
-<div class="paper-authors">Junzhe Hu, <strong>Yongcai Wang</strong>, Lifeng Qiao, Ruixuan Liu, Haoran Feng, Energy and Buildings 2026</div>
+<div class="paper-authors">Junzhe Hu, <strong>Yongcai Wang*</strong>, Lifeng Qiao, Ruixuan Liu, Haoran Feng, Energy and Buildings 2026</div>
+
+</div>
+</div>
+<div class="paper-item">
+<span class="paper-venue-tag ccfx">Energy</span>
+<div class="paper-content">
+<a href="https://doi.org/10.1016/j.energy.2026.140558">PI-MBKAN: Physics-Informed Multi Branch Kolmogorov–Arnold Network for High-Precision Chiller Power Prediction</a>
+<div class="paper-authors">Junzhe Hu, <strong>Yongcai Wang*</strong>, Ruixuan Liu, Haoran Feng, Yang Bai. Energy 348, 140558, 2026</div>
 
 </div>
 </div>
@@ -2744,6 +2795,26 @@
 </div>
 </div>
 </div></article>
+<article class="student-card" id="zizhen-zhang">
+<header class="student-header"><div class="student-identity"><h3 class="student-name">Zizhen Zhang</h3><span class="student-degree master">Master Student</span></div><div class="student-meta"><span class="student-count">2 篇</span></div></header>
+<div class="student-papers">
+<div class="paper-item">
+<span class="paper-venue-tag ccfb">TWEB</span>
+<div class="paper-content">
+<a href="https://doi.org/10.1145/3857769">Real-time Targeted Influence Maximization with a Pre-training and Fine-tuning Framework</a>
+<div class="paper-authors">Zizhen Zhang, Deying Li, <strong>Yongcai Wang</strong>, Wenping Chen, Yuqing Zhu. ACM TWEB 2026</div>
+
+</div>
+</div>
+<div class="paper-item">
+<span class="paper-venue-tag ccfb">TCS</span>
+<div class="paper-content">
+<a href="https://doi.org/10.1016/j.tcs.2026.116182">Symmetry alignment based neural solver for combinatorial optimization</a>
+<div class="paper-authors">Zizhen Zhang, Guoyao Rao, Deying Li, <strong>Yongcai Wang</strong>, Wenping Chen, Yuqing Zhu. Theoretical Computer Science 2026</div>
+
+</div>
+</div>
+</div></article>
 <article class="student-card" id="guoxin-lian">
 <header class="student-header"><div class="student-identity"><h3 class="student-name">Guoxin Lian</h3><span class="student-degree master">Master Student</span></div><div class="student-meta"><span class="student-count">1 篇</span></div></header>
 <div class="student-papers">
@@ -2789,6 +2860,18 @@
 <a href="https://arxiv.org/abs/2606.12281">CCKS: Consensus-based Communication and Knowledge Sharing</a>
 <div class="paper-authors">Jinyuan Zu, Xiaowei Lv, <strong>Yongcai Wang*</strong>, Deying Li, Yunjun Han, Wenping Chen, Fengyi Zhang, Naiqi Wu, CASE 2026</div>
 <div class="paper-tags"><a class="link-badge link-badge--code" href="https://github.com/yuanxpy/CCKS" target="_blank">Code</a></div>
+</div>
+</div>
+</div></article>
+<article class="student-card" id="mingzhe-lyu">
+<header class="student-header"><div class="student-identity"><h3 class="student-name">Mingzhe Lyu</h3><span class="student-degree master">Master Student</span></div><div class="student-meta"><span class="student-count">1 篇</span></div></header>
+<div class="student-papers">
+<div class="paper-item">
+<span class="paper-venue-tag ccfx">ICCA</span>
+<div class="paper-content">
+<a href="https://doi.org/10.1109/icca69928.2026.11618014">VINS-LIFT: Leveraging Visual-Language Models for Robust VI-SLAM in Environments with Elevators</a>
+<div class="paper-authors">Mingzhe Lyu, Yuxuan Feng, <strong>Yongcai Wang</strong>, Hong Zhang, Jinqiang Cui. IEEE ICCA 2026</div>
+
 </div>
 </div>
 </div></article>
