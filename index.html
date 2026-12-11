@@ -1635,36 +1635,65 @@
   .research-demos {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
+    gap: 16px;
     margin-top: 14px;
   }
 
   .research-demo-card {
     --dir-color: var(--accent);
+    --dir-soft: #fdf6f6;
+    --dir-border: #ebd2d2;
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 16px 18px 15px;
-    background: #fff;
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--dir-color);
-    border-radius: 8px;
+    gap: 11px;
+    padding: 18px 18px 16px;
+    background: linear-gradient(155deg, #ffffff 20%, var(--dir-soft) 100%);
+    border: 1px solid var(--dir-border);
+    border-radius: 12px;
     color: inherit;
     text-decoration: none;
-    box-shadow: 0 1px 6px rgba(26, 26, 46, 0.04);
-    transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    box-shadow: 0 2px 10px rgba(26, 26, 46, 0.045), inset 0 2.5px 0 0 var(--dir-color);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
   }
 
   .research-demo-card:hover {
     border-color: var(--dir-color);
-    box-shadow: 0 8px 20px rgba(26, 26, 46, 0.09);
-    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -8px rgba(26, 26, 46, 0.14), inset 0 2.5px 0 0 var(--dir-color);
+    transform: translateY(-3px);
   }
 
   .research-demo-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
+  }
+
+  .research-demo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .research-demo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 1px solid var(--dir-border);
+    color: var(--dir-color);
+    box-shadow: 0 1px 3px rgba(26, 26, 46, 0.05);
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .research-demo-card:hover .research-demo-icon {
+    background: var(--dir-color);
+    border-color: var(--dir-color);
+    color: #ffffff;
   }
 
   .research-demo-num {
@@ -1672,77 +1701,65 @@
     font-size: 0.72rem;
     font-weight: 700;
     color: var(--dir-color);
-    letter-spacing: 0.04em;
+    opacity: 0.85;
+    letter-spacing: 0.05em;
   }
 
   .research-demo-arrow {
-    font-size: 0.92rem;
-    color: var(--ink-faint);
-    transition: transform 0.18s ease, color 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--dir-border);
+    font-size: 0.85rem;
+    line-height: 1;
+    color: var(--dir-color);
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
   .research-demo-card:hover .research-demo-arrow {
-    color: var(--dir-color);
-    transform: translateX(3px);
+    background: var(--dir-color);
+    border-color: var(--dir-color);
+    color: #ffffff;
+    transform: translateX(2px);
   }
 
   .research-demo-title {
     font-family: 'Noto Serif SC', serif;
-    font-size: 1.08rem;
+    font-size: 1.1rem;
     font-weight: 700;
     color: var(--ink);
-    line-height: 1.35;
+    line-height: 1.32;
     margin: 0;
+    letter-spacing: 0.01em;
+    transition: color 0.2s ease;
   }
 
   .research-demo-card:hover .research-demo-title {
     color: var(--dir-color);
   }
 
-  .research-demo-desc {
-    font-size: 0.84rem;
-    color: var(--ink-light);
-    line-height: 1.5;
-    margin: 0;
-  }
-
-  .research-reports-bar {
+  .research-demo-tags {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 10px;
-    margin-top: 14px;
-    padding: 10px 14px;
-    background: var(--paper-warm);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    gap: 6px;
+    margin-top: auto;
   }
 
-  .research-reports-label {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--ink-light);
-    margin-right: 2px;
-  }
-
-  .research-sub-link {
+  .research-demo-tag {
     display: inline-flex;
     align-items: center;
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     font-weight: 500;
-    padding: 3px 11px;
-    border-radius: 999px;
-    background: #fff;
-    border: 1px solid var(--border);
-    color: var(--ink);
-    text-decoration: none;
-    transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
-  }
-
-  .research-sub-link:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: #fff7f7;
+    color: var(--ink-light);
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid rgba(26, 26, 46, 0.09);
+    border-radius: 6px;
+    padding: 2px 8px;
+    line-height: 1.45;
   }
 
   @media (max-width: 980px) {
@@ -2128,41 +2145,72 @@
 <div class="section-line"></div>
 </div>
 <div class="research-demos">
-<a class="research-demo-card" href="research/multi-agent-systems/" style="--dir-color:#9b1b1b;">
-<div class="research-demo-head"><span class="research-demo-num">01</span><span class="research-demo-arrow">→</span></div>
-<h3 class="research-demo-title">智能体系统</h3>
-<p class="research-demo-desc">具身导航 · 多目标追踪 · 无人集群</p>
-</a>
-<a class="research-demo-card" href="research/spatial-ai/" style="--dir-color:#1d4ed8;">
-<div class="research-demo-head"><span class="research-demo-num">02</span><span class="research-demo-arrow">→</span></div>
-<h3 class="research-demo-title">Spatial AI</h3>
-<p class="research-demo-desc">3D/4D 重建 · 三维分割 · 点云配准</p>
-</a>
-<a class="research-demo-card" href="research/collaborative-perception/" style="--dir-color:#0f766e;">
-<div class="research-demo-head"><span class="research-demo-num">03</span><span class="research-demo-arrow">→</span></div>
-<h3 class="research-demo-title">协同感知</h3>
-<p class="research-demo-desc">多机协同检测 · 异构融合 · 协同驾驶</p>
-</a>
-<a class="research-demo-card" href="research/slam/" style="--dir-color:#4338ca;">
-<div class="research-demo-head"><span class="research-demo-num">04</span><span class="research-demo-arrow">→</span></div>
-<h3 class="research-demo-title">SLAM</h3>
-<p class="research-demo-desc">3DGS SLAM · 视觉里程计 · 重定位</p>
-</a>
-<a class="research-demo-card" href="research/multi-agent-rl/" style="--dir-color:#b45309;">
-<div class="research-demo-head"><span class="research-demo-num">05</span><span class="research-demo-arrow">→</span></div>
-<h3 class="research-demo-title">多智能体强化学习</h3>
-<p class="research-demo-desc">无人机追逃 · 协同控制 · 决策优化</p>
-</a>
-<a class="research-demo-card" href="research/ai4science/" style="--dir-color:#6d28d9;">
-<div class="research-demo-head"><span class="research-demo-num">06</span><span class="research-demo-arrow">→</span></div>
-<h3 class="research-demo-title">AI4Science</h3>
-<p class="research-demo-desc">固态电池研发 · 能源系统优化</p>
-</a>
+<a class="research-demo-card" href="research/multi-agent-systems/" style="--dir-color:#9b1b1b;--dir-soft:#fdf6f6;--dir-border:#ebd2d2;">
+<div class="research-demo-head">
+<span class="research-demo-badge">
+<span class="research-demo-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="M10.8 7.2 6.7 15.8M13.2 7.2l4.1 8.6M8 18h8"/></svg></span>
+<span class="research-demo-num">01</span>
+</span>
+<span class="research-demo-arrow">→</span>
 </div>
-<div class="research-reports-bar">
-<span class="research-reports-label">系统实验报告：</span>
-<a class="research-sub-link" href="antiuav_project/" rel="noopener noreferrer" target="_blank">地对空反无人机检测与追踪 ↗</a>
-<a class="research-sub-link" href="field_uav_project/" rel="noopener noreferrer" target="_blank">空对地无人机郊野巡检 ↗</a>
+<h3 class="research-demo-title">智能体系统</h3>
+<div class="research-demo-tags"><span class="research-demo-tag">具身导航</span><span class="research-demo-tag">多目标追踪</span><span class="research-demo-tag">无人集群</span></div>
+</a>
+<a class="research-demo-card" href="research/spatial-ai/" style="--dir-color:#1e40af;--dir-soft:#f5f8ff;--dir-border:#d2dff7;">
+<div class="research-demo-head">
+<span class="research-demo-badge">
+<span class="research-demo-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3Z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg></span>
+<span class="research-demo-num">02</span>
+</span>
+<span class="research-demo-arrow">→</span>
+</div>
+<h3 class="research-demo-title">Spatial AI</h3>
+<div class="research-demo-tags"><span class="research-demo-tag">3D/4D 重建</span><span class="research-demo-tag">三维分割</span><span class="research-demo-tag">点云配准</span></div>
+</a>
+<a class="research-demo-card" href="research/collaborative-perception/" style="--dir-color:#0f766e;--dir-soft:#f3fbfa;--dir-border:#cbe8e4;">
+<div class="research-demo-head">
+<span class="research-demo-badge">
+<span class="research-demo-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><path d="M7.5 7.5a6.4 6.4 0 0 0 0 9M16.5 7.5a6.4 6.4 0 0 1 0 9M4.5 4.5a10.6 10.6 0 0 0 0 15M19.5 4.5a10.6 10.6 0 0 1 0 15"/></svg></span>
+<span class="research-demo-num">03</span>
+</span>
+<span class="research-demo-arrow">→</span>
+</div>
+<h3 class="research-demo-title">协同感知</h3>
+<div class="research-demo-tags"><span class="research-demo-tag">协同检测</span><span class="research-demo-tag">异构融合</span><span class="research-demo-tag">协同驾驶</span></div>
+</a>
+<a class="research-demo-card" href="research/slam/" style="--dir-color:#4338ca;--dir-soft:#f6f5ff;--dir-border:#d6d4f6;">
+<div class="research-demo-head">
+<span class="research-demo-badge">
+<span class="research-demo-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg></span>
+<span class="research-demo-num">04</span>
+</span>
+<span class="research-demo-arrow">→</span>
+</div>
+<h3 class="research-demo-title">SLAM</h3>
+<div class="research-demo-tags"><span class="research-demo-tag">3DGS SLAM</span><span class="research-demo-tag">视觉里程计</span><span class="research-demo-tag">重定位</span></div>
+</a>
+<a class="research-demo-card" href="research/multi-agent-rl/" style="--dir-color:#b45309;--dir-soft:#fffaf2;--dir-border:#f0dcbf;">
+<div class="research-demo-head">
+<span class="research-demo-badge">
+<span class="research-demo-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17 10 11l4 4 6-8"/><path d="M15 7h5v5"/></svg></span>
+<span class="research-demo-num">05</span>
+</span>
+<span class="research-demo-arrow">→</span>
+</div>
+<h3 class="research-demo-title">多智能体强化学习</h3>
+<div class="research-demo-tags"><span class="research-demo-tag">无人机追逃</span><span class="research-demo-tag">协同控制</span><span class="research-demo-tag">决策优化</span></div>
+</a>
+<a class="research-demo-card" href="research/ai4science/" style="--dir-color:#6d28d9;--dir-soft:#f8f5ff;--dir-border:#dfd3f7;">
+<div class="research-demo-head">
+<span class="research-demo-badge">
+<span class="research-demo-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(30 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.8" transform="rotate(-30 12 12)"/></svg></span>
+<span class="research-demo-num">06</span>
+</span>
+<span class="research-demo-arrow">→</span>
+</div>
+<h3 class="research-demo-title">AI4Science</h3>
+<div class="research-demo-tags"><span class="research-demo-tag">固态电池研发</span><span class="research-demo-tag">能源系统优化</span></div>
+</a>
 </div>
 </section>
 <!-- RECRUIT -->
@@ -3268,10 +3316,10 @@
 </div>
 <ul class="projects-list">
 <li class="project-item">
-<span class="project-period">在研</span>
+<span class="project-period">2026<span>—2028</span></span>
 <div class="project-main">
 <h3 class="project-title">面向低空经济与城市智慧治理的视觉感知关键技术研究与应用</h3>
-<div class="project-meta"><span class="project-tag project-tag-national">雄安新区项目</span><span class="project-role">子课题负责人</span></div>
+<div class="project-meta"><span class="project-tag project-tag-national">雄安新区项目</span><span class="project-role">子课题负责人</span><span class="meta-sep">·</span><span class="project-date">2026 — 2028</span></div>
 </div>
 </li>
 <li class="project-item">
