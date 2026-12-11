@@ -1,0 +1,57 @@
+{
+  "visdrone_person": {
+    "frames": 160,
+    "tracks": 40,
+    "tracks_by_class": {
+      "person": 40,
+      "vehicle": 1
+    },
+    "boxes_per_frame": 19.4375,
+    "inference_ms": 12.126758694648743,
+    "source": "runs/track/aerial_clips_src/uav0000086_00000_v"
+  },
+  "visdrone_vehicle": {
+    "frames": 160,
+    "tracks": 27,
+    "tracks_by_class": {
+      "person": 2,
+      "vehicle": 25
+    },
+    "boxes_per_frame": 9.2,
+    "inference_ms": 11.993317306041718,
+    "source": "runs/track/aerial_clips_src/uav0000182_00000_v"
+  },
+  "visdrone_mixed": {
+    "frames": 160,
+    "tracks": 76,
+    "tracks_by_class": {
+      "person": 27,
+      "vehicle": 63
+    },
+    "boxes_per_frame": 34.83125,
+    "inference_ms": 11.803829669952393,
+    "source": "runs/track/aerial_clips_src/uav0000137_00458_v"
+  },
+  "monet_dirtroad": {
+    "frames": 300,
+    "tracks": 40,
+    "tracks_by_class": {
+      "person": 39,
+      "vehicle": 1
+    },
+    "boxes_per_frame": 4.3933333333333335,
+    "inference_ms": 11.233071486155191,
+    "source": "data/raw/monet/test/dirtroad_02/lwir"
+  },
+  "monet_runway": {
+    "frames": 300,
+    "tracks": 97,
+    "tracks_by_class": {
+      "person": 78,
+      "vehicle": 19
+    },
+    "boxes_per_frame": 5.37,
+    "inference_ms": 11.16762081782023,
+    "source": "data/raw/monet/test/runway_11/lwir"
+  }
+}

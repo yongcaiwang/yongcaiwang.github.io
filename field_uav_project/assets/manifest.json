@@ -1,0 +1,1137 @@
+{
+  "aitod": {
+    "good": [
+      {
+        "file": "stills/aitod/good/01892.jpg",
+        "image": "01892.png",
+        "classes": [
+          "airplane"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/aitod/good/2370__1800_1800.jpg",
+        "image": "2370__1800_1800.png",
+        "classes": [
+          "airplane",
+          "vehicle"
+        ],
+        "gt": 42,
+        "pred": 42,
+        "hit": 20
+      },
+      {
+        "file": "stills/aitod/good/2181__600_1200.jpg",
+        "image": "2181__600_1200.png",
+        "classes": [
+          "airplane",
+          "vehicle"
+        ],
+        "gt": 65,
+        "pred": 71,
+        "hit": 54
+      },
+      {
+        "file": "stills/aitod/good/07732.jpg",
+        "image": "07732.png",
+        "classes": [
+          "airplane"
+        ],
+        "gt": 4,
+        "pred": 0,
+        "hit": 0
+      },
+      {
+        "file": "stills/aitod/good/2399__1200_600.jpg",
+        "image": "2399__1200_600.png",
+        "classes": [
+          "airplane",
+          "storage-tank",
+          "vehicle"
+        ],
+        "gt": 57,
+        "pred": 45,
+        "hit": 36
+      },
+      {
+        "file": "stills/aitod/good/P1610__1.0__3200___3200.jpg",
+        "image": "P1610__1.0__3200___3200.png",
+        "classes": [
+          "airplane"
+        ],
+        "gt": 31,
+        "pred": 13,
+        "hit": 11
+      },
+      {
+        "file": "stills/aitod/good/00190.jpg",
+        "image": "00190.png",
+        "classes": [
+          "bridge"
+        ],
+        "gt": 1,
+        "pred": 0,
+        "hit": 0
+      },
+      {
+        "file": "stills/aitod/good/P1305__1.0__4400___2400.jpg",
+        "image": "P1305__1.0__4400___2400.png",
+        "classes": [
+          "bridge",
+          "storage-tank"
+        ],
+        "gt": 54,
+        "pred": 35,
+        "hit": 23
+      },
+      {
+        "file": "stills/aitod/good/09032.jpg",
+        "image": "09032.png",
+        "classes": [
+          "bridge"
+        ],
+        "gt": 2,
+        "pred": 0,
+        "hit": 0
+      },
+      {
+        "file": "stills/aitod/good/P1354__1.0__0___2400.jpg",
+        "image": "P1354__1.0__0___2400.png",
+        "classes": [
+          "bridge"
+        ],
+        "gt": 2,
+        "pred": 2,
+        "hit": 2
+      },
+      {
+        "file": "stills/aitod/good/19815.jpg",
+        "image": "19815.png",
+        "classes": [
+          "bridge"
+        ],
+        "gt": 4,
+        "pred": 0,
+        "hit": 0
+      },
+      {
+        "file": "stills/aitod/good/13231.jpg",
+        "image": "13231.png",
+        "classes": [
+          "bridge"
+        ],
+        "gt": 16,
+        "pred": 3,
+        "hit": 3
+      },
+      {
+        "file": "stills/aitod/good/02551.jpg",
+        "image": "02551.png",
+        "classes": [
+          "airplane",
+          "storage-tank"
+        ],
+        "gt": 6,
+        "pred": 10,
+        "hit": 5
+      },
+      {
+        "file": "stills/aitod/good/79__0_0.jpg",
+        "image": "79__0_0.png",
+        "classes": [
+          "storage-tank",
+          "vehicle"
+        ],
+        "gt": 79,
+        "pred": 99,
+        "hit": 56
+      },
+      {
+        "file": "stills/aitod/good/P1384__1.0__4800___1800.jpg",
+        "image": "P1384__1.0__4800___1800.png",
+        "classes": [
+          "storage-tank"
+        ],
+        "gt": 2,
+        "pred": 140,
+        "hit": 0
+      },
+      {
+        "file": "stills/aitod/good/P1616__1.0__3200___2400.jpg",
+        "image": "P1616__1.0__3200___2400.png",
+        "classes": [
+          "storage-tank"
+        ],
+        "gt": 4,
+        "pred": 2,
+        "hit": 2
+      },
+      {
+        "file": "stills/aitod/good/73__1800_600.jpg",
+        "image": "73__1800_600.png",
+        "classes": [
+          "storage-tank",
+          "vehicle"
+        ],
+        "gt": 51,
+        "pred": 45,
+        "hit": 42
+      },
+      {
+        "file": "stills/aitod/good/P2753__1.0__1800___600.jpg",
+        "image": "P2753__1.0__1800___600.png",
+        "classes": [
+          "storage-tank",
+          "vehicle"
+        ],
+        "gt": 40,
+        "pred": 36,
+        "hit": 29
+      },
+      {
+        "file": "stills/aitod/good/00053c6ba.jpg",
+        "image": "00053c6ba.png",
+        "classes": [
+          "ship"
+        ],
+        "gt": 1,
+        "pred": 0,
+        "hit": 0
+      },
+      {
+        "file": "stills/aitod/good/5722b7ecf.jpg",
+        "image": "5722b7ecf.png",
+        "classes": [
+          "ship"
+        ],
+        "gt": 1,
+        "pred": 0,
+        "hit": 0
+      },
+      {
+        "file": "stills/aitod/good/aede8c419.jpg",
+        "image": "aede8c419.png",
+        "classes": [
+          "ship"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/aitod/good/1c48fd23e.jpg",
+        "image": "1c48fd23e.png",
+        "classes": [
+          "ship"
+        ],
+        "gt": 2,
+        "pred": 2,
+        "hit": 2
+      },
+      {
+        "file": "stills/aitod/good/fb5e642bb.jpg",
+        "image": "fb5e642bb.png",
+        "classes": [
+          "ship"
+        ],
+        "gt": 2,
+        "pred": 2,
+        "hit": 2
+      },
+      {
+        "file": "stills/aitod/good/1118__600_600.jpg",
+        "image": "1118__600_600.png",
+        "classes": [
+          "ship",
+          "vehicle"
+        ],
+        "gt": 41,
+        "pred": 4,
+        "hit": 2
+      },
+      {
+        "file": "stills/aitod/good/P0141__1.0__0___951.jpg",
+        "image": "P0141__1.0__0___951.png",
+        "classes": [
+          "ship",
+          "swimming-pool",
+          "vehicle"
+        ],
+        "gt": 42,
+        "pred": 43,
+        "hit": 32
+      },
+      {
+        "file": "stills/aitod/good/P1065__1.0__1800___1200.jpg",
+        "image": "P1065__1.0__1800___1200.png",
+        "classes": [
+          "ship",
+          "swimming-pool",
+          "vehicle"
+        ],
+        "gt": 4,
+        "pred": 4,
+        "hit": 2
+      },
+      {
+        "file": "stills/aitod/good/P2429__1.0__0___1800.jpg",
+        "image": "P2429__1.0__0___1800.png",
+        "classes": [
+          "swimming-pool"
+        ],
+        "gt": 1,
+        "pred": 0,
+        "hit": 0
+      },
+      {
+        "file": "stills/aitod/good/P2266__1.0__0___0.jpg",
+        "image": "P2266__1.0__0___0.png",
+        "classes": [
+          "swimming-pool",
+          "vehicle"
+        ],
+        "gt": 39,
+        "pred": 45,
+        "hit": 30
+      },
+      {
+        "file": "stills/aitod/good/P0141__1.0__600___0.jpg",
+        "image": "P0141__1.0__600___0.png",
+        "classes": [
+          "swimming-pool",
+          "vehicle"
+        ],
+        "gt": 34,
+        "pred": 31,
+        "hit": 28
+      },
+      {
+        "file": "stills/aitod/good/P2488__1.0__1522___1722.jpg",
+        "image": "P2488__1.0__1522___1722.png",
+        "classes": [
+          "swimming-pool"
+        ],
+        "gt": 13,
+        "pred": 8,
+        "hit": 1
+      },
+      {
+        "file": "stills/aitod/good/0000001_07999_d_0000012__1200_0.jpg",
+        "image": "0000001_07999_d_0000012__1200_0.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 19,
+        "pred": 5,
+        "hit": 3
+      },
+      {
+        "file": "stills/aitod/good/53__2400_1912.jpg",
+        "image": "53__2400_1912.png",
+        "classes": [
+          "vehicle"
+        ],
+        "gt": 2,
+        "pred": 4,
+        "hit": 1
+      },
+      {
+        "file": "stills/aitod/good/P0809__1.0__0___315.jpg",
+        "image": "P0809__1.0__0___315.png",
+        "classes": [
+          "swimming-pool",
+          "vehicle"
+        ],
+        "gt": 6,
+        "pred": 2,
+        "hit": 1
+      },
+      {
+        "file": "stills/aitod/good/05532.jpg",
+        "image": "05532.png",
+        "classes": [
+          "vehicle"
+        ],
+        "gt": 12,
+        "pred": 10,
+        "hit": 10
+      },
+      {
+        "file": "stills/aitod/good/1980__3600_600.jpg",
+        "image": "1980__3600_600.png",
+        "classes": [
+          "vehicle"
+        ],
+        "gt": 22,
+        "pred": 54,
+        "hit": 20
+      },
+      {
+        "file": "stills/aitod/good/P2173__1.0__3600___1433.jpg",
+        "image": "P2173__1.0__3600___1433.png",
+        "classes": [
+          "vehicle"
+        ],
+        "gt": 40,
+        "pred": 16,
+        "hit": 12
+      },
+      {
+        "file": "stills/aitod/good/0000142_00258_d_0000024__1120_0.jpg",
+        "image": "0000142_00258_d_0000024__1120_0.png",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 2,
+        "hit": 0
+      },
+      {
+        "file": "stills/aitod/good/9999994_00000_d_0000023__0_250.jpg",
+        "image": "9999994_00000_d_0000023__0_250.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 45,
+        "pred": 28,
+        "hit": 13
+      },
+      {
+        "file": "stills/aitod/good/9999984_00000_d_0000022__600_250.jpg",
+        "image": "9999984_00000_d_0000022__600_250.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 8,
+        "pred": 11,
+        "hit": 3
+      },
+      {
+        "file": "stills/aitod/good/9999994_00000_d_0000004__600_0.jpg",
+        "image": "9999994_00000_d_0000004__600_0.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 16,
+        "pred": 8,
+        "hit": 6
+      },
+      {
+        "file": "stills/aitod/good/9999945_00000_d_0000082__0_250.jpg",
+        "image": "9999945_00000_d_0000082__0_250.png",
+        "classes": [
+          "person"
+        ],
+        "gt": 17,
+        "pred": 4,
+        "hit": 4
+      },
+      {
+        "file": "stills/aitod/good/9999966_00000_d_0000014__0_250.jpg",
+        "image": "9999966_00000_d_0000014__0_250.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 60,
+        "pred": 34,
+        "hit": 19
+      },
+      {
+        "file": "stills/aitod/good/21529.jpg",
+        "image": "21529.png",
+        "classes": [
+          "wind-mill"
+        ],
+        "gt": 3,
+        "pred": 2,
+        "hit": 1
+      },
+      {
+        "file": "stills/aitod/good/15221.jpg",
+        "image": "15221.png",
+        "classes": [
+          "wind-mill"
+        ],
+        "gt": 6,
+        "pred": 11,
+        "hit": 4
+      },
+      {
+        "file": "stills/aitod/good/17473.jpg",
+        "image": "17473.png",
+        "classes": [
+          "wind-mill"
+        ],
+        "gt": 9,
+        "pred": 6,
+        "hit": 1
+      },
+      {
+        "file": "stills/aitod/good/14990.jpg",
+        "image": "14990.png",
+        "classes": [
+          "wind-mill"
+        ],
+        "gt": 11,
+        "pred": 12,
+        "hit": 1
+      },
+      {
+        "file": "stills/aitod/good/14502.jpg",
+        "image": "14502.png",
+        "classes": [
+          "wind-mill"
+        ],
+        "gt": 12,
+        "pred": 12,
+        "hit": 4
+      },
+      {
+        "file": "stills/aitod/good/19464.jpg",
+        "image": "19464.png",
+        "classes": [
+          "wind-mill"
+        ],
+        "gt": 19,
+        "pred": 2,
+        "hit": 0
+      }
+    ],
+    "hard": [
+      {
+        "file": "stills/aitod/hard/11595.jpg",
+        "image": "11595.png",
+        "classes": [
+          "bridge",
+          "vehicle"
+        ],
+        "gt": 5,
+        "pred": 1,
+        "hit": 0
+      },
+      {
+        "file": "stills/aitod/hard/6e7738878.jpg",
+        "image": "6e7738878.png",
+        "classes": [
+          "ship"
+        ],
+        "gt": 3,
+        "pred": 3,
+        "hit": 0
+      },
+      {
+        "file": "stills/aitod/hard/9999982_00000_d_0000097__0_250.jpg",
+        "image": "9999982_00000_d_0000097__0_250.png",
+        "classes": [
+          "person"
+        ],
+        "gt": 5,
+        "pred": 3,
+        "hit": 0
+      },
+      {
+        "file": "stills/aitod/hard/P2287__1.0__600___0.jpg",
+        "image": "P2287__1.0__600___0.png",
+        "classes": [
+          "vehicle"
+        ],
+        "gt": 9,
+        "pred": 1,
+        "hit": 0
+      },
+      {
+        "file": "stills/aitod/hard/42964f5ed.jpg",
+        "image": "42964f5ed.png",
+        "classes": [
+          "ship"
+        ],
+        "gt": 9,
+        "pred": 0,
+        "hit": 0
+      },
+      {
+        "file": "stills/aitod/hard/9999987_00000_d_0000065__600_0.jpg",
+        "image": "9999987_00000_d_0000065__600_0.png",
+        "classes": [
+          "person"
+        ],
+        "gt": 4,
+        "pred": 0,
+        "hit": 0
+      }
+    ]
+  },
+  "desard": {
+    "good": [
+      {
+        "file": "stills/desard/good/human_0027051406.jpg",
+        "image": "human_0027051406.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_0383560624.jpg",
+        "image": "human_0383560624.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_0863017355.jpg",
+        "image": "human_0863017355.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_1333249209.jpg",
+        "image": "human_1333249209.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_1974822578.jpg",
+        "image": "human_1974822578.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_2479646920.jpg",
+        "image": "human_2479646920.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_2868982296.jpg",
+        "image": "human_2868982296.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_3382457840.jpg",
+        "image": "human_3382457840.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_3796658951.jpg",
+        "image": "human_3796658951.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_4143744332.jpg",
+        "image": "human_4143744332.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_4585593383.jpg",
+        "image": "human_4585593383.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_5129205236.jpg",
+        "image": "human_5129205236.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_5636085271.jpg",
+        "image": "human_5636085271.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_6071857930.jpg",
+        "image": "human_6071857930.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_6477126822.jpg",
+        "image": "human_6477126822.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_6820771199.jpg",
+        "image": "human_6820771199.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_7209078550.jpg",
+        "image": "human_7209078550.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_7824067783.jpg",
+        "image": "human_7824067783.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_8225590534.jpg",
+        "image": "human_8225590534.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_8811752096.jpg",
+        "image": "human_8811752096.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_9240406220.jpg",
+        "image": "human_9240406220.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_9653890338.jpg",
+        "image": "human_9653890338.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/desard/good/human_1430364324.jpg",
+        "image": "human_1430364324.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 2,
+        "pred": 2,
+        "hit": 2
+      },
+      {
+        "file": "stills/desard/good/human_4559653755.jpg",
+        "image": "human_4559653755.jpg",
+        "classes": [
+          "person"
+        ],
+        "gt": 3,
+        "pred": 4,
+        "hit": 2
+      },
+      {
+        "file": "stills/desard/good/without_human_5069805888.jpg",
+        "image": "without_human_5069805888.jpg",
+        "classes": [],
+        "gt": 0,
+        "pred": 0,
+        "hit": 0
+      },
+      {
+        "file": "stills/desard/good/without_human_5513288753.jpg",
+        "image": "without_human_5513288753.jpg",
+        "classes": [],
+        "gt": 0,
+        "pred": 0,
+        "hit": 0
+      },
+      {
+        "file": "stills/desard/good/without_human_0458307436.jpg",
+        "image": "without_human_0458307436.jpg",
+        "classes": [],
+        "gt": 0,
+        "pred": 0,
+        "hit": 0
+      },
+      {
+        "file": "stills/desard/good/without_human_3503908805.jpg",
+        "image": "without_human_3503908805.jpg",
+        "classes": [],
+        "gt": 0,
+        "pred": 0,
+        "hit": 0
+      }
+    ],
+    "hard": []
+  },
+  "monet": {
+    "good": [
+      {
+        "file": "stills/monet/good/monet_dirtroad_02_image1.jpg",
+        "image": "monet_dirtroad_02_image1.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 5,
+        "pred": 6,
+        "hit": 5
+      },
+      {
+        "file": "stills/monet/good/monet_dirtroad_02_image1025.jpg",
+        "image": "monet_dirtroad_02_image1025.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 5,
+        "pred": 4,
+        "hit": 3
+      },
+      {
+        "file": "stills/monet/good/monet_dirtroad_02_image2005.jpg",
+        "image": "monet_dirtroad_02_image2005.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 5,
+        "pred": 5,
+        "hit": 4
+      },
+      {
+        "file": "stills/monet/good/monet_dirtroad_02_image2977.jpg",
+        "image": "monet_dirtroad_02_image2977.png",
+        "classes": [
+          "vehicle"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/monet/good/monet_dirtroad_02_image3717.jpg",
+        "image": "monet_dirtroad_02_image3717.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 5,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/monet/good/monet_dirtroad_02_image4459.jpg",
+        "image": "monet_dirtroad_02_image4459.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 4,
+        "pred": 3,
+        "hit": 3
+      },
+      {
+        "file": "stills/monet/good/monet_dirtroad_02_image5201.jpg",
+        "image": "monet_dirtroad_02_image5201.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 3,
+        "pred": 3,
+        "hit": 3
+      },
+      {
+        "file": "stills/monet/good/monet_dirtroad_02_image5941.jpg",
+        "image": "monet_dirtroad_02_image5941.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 5,
+        "pred": 6,
+        "hit": 5
+      },
+      {
+        "file": "stills/monet/good/monet_dirtroad_02_image6955.jpg",
+        "image": "monet_dirtroad_02_image6955.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 4,
+        "pred": 4,
+        "hit": 4
+      },
+      {
+        "file": "stills/monet/good/monet_dirtroad_02_image8027.jpg",
+        "image": "monet_dirtroad_02_image8027.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 5,
+        "pred": 3,
+        "hit": 3
+      },
+      {
+        "file": "stills/monet/good/monet_runway_11_image43.jpg",
+        "image": "monet_runway_11_image43.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 5,
+        "pred": 6,
+        "hit": 5
+      },
+      {
+        "file": "stills/monet/good/monet_runway_11_image1169.jpg",
+        "image": "monet_runway_11_image1169.png",
+        "classes": [
+          "vehicle"
+        ],
+        "gt": 2,
+        "pred": 2,
+        "hit": 2
+      },
+      {
+        "file": "stills/monet/good/monet_runway_11_image2333.jpg",
+        "image": "monet_runway_11_image2333.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 6,
+        "pred": 5,
+        "hit": 5
+      },
+      {
+        "file": "stills/monet/good/monet_runway_11_image3429.jpg",
+        "image": "monet_runway_11_image3429.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 6,
+        "pred": 5,
+        "hit": 5
+      },
+      {
+        "file": "stills/monet/good/monet_runway_11_image4837.jpg",
+        "image": "monet_runway_11_image4837.png",
+        "classes": [
+          "vehicle"
+        ],
+        "gt": 1,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/monet/good/monet_runway_11_image6207.jpg",
+        "image": "monet_runway_11_image6207.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 6,
+        "pred": 6,
+        "hit": 6
+      },
+      {
+        "file": "stills/monet/good/monet_runway_11_image7383.jpg",
+        "image": "monet_runway_11_image7383.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 6,
+        "pred": 5,
+        "hit": 5
+      },
+      {
+        "file": "stills/monet/good/monet_runway_11_image8443.jpg",
+        "image": "monet_runway_11_image8443.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 6,
+        "pred": 6,
+        "hit": 6
+      },
+      {
+        "file": "stills/monet/good/monet_runway_11_image9541.jpg",
+        "image": "monet_runway_11_image9541.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 7,
+        "pred": 8,
+        "hit": 7
+      },
+      {
+        "file": "stills/monet/good/monet_runway_11_image10601.jpg",
+        "image": "monet_runway_11_image10601.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 3,
+        "pred": 3,
+        "hit": 3
+      }
+    ],
+    "hard": [
+      {
+        "file": "stills/monet/hard/monet_dirtroad_02_image5711.jpg",
+        "image": "monet_dirtroad_02_image5711.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 3,
+        "pred": 0,
+        "hit": 0
+      },
+      {
+        "file": "stills/monet/hard/monet_dirtroad_02_image1167.jpg",
+        "image": "monet_dirtroad_02_image1167.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 4,
+        "pred": 0,
+        "hit": 0
+      },
+      {
+        "file": "stills/monet/hard/monet_dirtroad_02_image3871.jpg",
+        "image": "monet_dirtroad_02_image3871.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 5,
+        "pred": 1,
+        "hit": 0
+      },
+      {
+        "file": "stills/monet/hard/monet_runway_11_image1869.jpg",
+        "image": "monet_runway_11_image1869.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 6,
+        "pred": 1,
+        "hit": 1
+      },
+      {
+        "file": "stills/monet/hard/monet_runway_11_image313.jpg",
+        "image": "monet_runway_11_image313.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 5,
+        "pred": 2,
+        "hit": 1
+      },
+      {
+        "file": "stills/monet/hard/monet_runway_11_image319.jpg",
+        "image": "monet_runway_11_image319.png",
+        "classes": [
+          "person",
+          "vehicle"
+        ],
+        "gt": 5,
+        "pred": 2,
+        "hit": 1
+      }
+    ]
+  }
+}

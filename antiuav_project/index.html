@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>反无人机视觉监测与追踪实验报告</title>
+  <title>地对空反无人机视觉检测与追踪实验报告</title>
   <style>
 :root {
-  --bg: #f7f5f1;
+  --bg: #f4f6fa;
   --card: #ffffff;
   --ink: #1c2430;
   --muted: #5b6573;
-  --line: #d8dde5;
-  --accent: #0f5c4c;
-  --accent-soft: #e6f2ef;
+  --line: #d6dfeb;
+  --accent: #184a7a;
+  --accent-soft: #e7f0f9;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -21,7 +21,7 @@ body {
   font-family: "Source Han Sans SC", "Noto Sans SC", "PingFang SC", "Helvetica Neue", sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(1200px 600px at 10% -10%, #e8efe9 0%, transparent 55%),
+    radial-gradient(1200px 600px at 10% -10%, #e1ebf7 0%, transparent 55%),
     radial-gradient(900px 500px at 100% 0%, #e7eef6 0%, transparent 50%),
     var(--bg);
   line-height: 1.65;
@@ -33,11 +33,22 @@ body {
 }
 header.hero {
   padding: 1.5rem 1.5rem 1.25rem;
-  background: linear-gradient(135deg, #0f5c4c 0%, #1d4f72 100%);
+  background: linear-gradient(135deg, #143a61 0%, #245b8f 100%);
   color: #fff;
   border-radius: 16px;
   margin-bottom: 1.5rem;
-  box-shadow: 0 12px 30px rgba(15, 40, 50, 0.18);
+  box-shadow: 0 12px 30px rgba(20, 46, 78, 0.22);
+}
+header.hero .badge {
+  display: inline-block;
+  padding: 0.18rem 0.65rem;
+  margin-bottom: 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 header.hero h1 {
   margin: 0 0 0.6rem;
@@ -49,6 +60,16 @@ header.hero .meta {
   opacity: 0.92;
   font-size: 0.95rem;
 }
+blockquote {
+  margin: 0.9rem 0 1.2rem;
+  padding: 0.7rem 1rem;
+  background: var(--accent-soft);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  color: #20364d;
+  font-size: 0.93rem;
+}
+blockquote p { margin: 0; }
 nav.toc {
   background: var(--card);
   border: 1px solid var(--line);
@@ -164,13 +185,13 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
 <body>
   <div class="wrap">
     <header class="hero">
-      <h1>反无人机视觉监测与追踪实验报告</h1>
-      <div class="meta">实验室 GPU（direct241 · 6× RTX 2080 Ti） · YOLOv8n + ByteTrack · 2026-12-07<br>
-      离线网页包：图像 / GIF / MP4 / AVI 均已内嵌到 <code>assets/</code>，可用浏览器直接打开本页。</div>
+      <div class="badge">方向一 · 地对空反无人机（地面仰视 → 监测空中目标）</div>
+      <h1>地对空反无人机视觉检测与追踪实验报告</h1>
+      <div class="meta">地面可见光 / 红外相机仰视监测空中无人机（单类 <code>uav</code>） · YOLOv8n + ByteTrack · 2026-12-07<br>
+      实验室 GPU（direct241 · 6× RTX 2080 Ti） · 离线网页包（图像 / GIF / MP4 均已内嵌至 <code>assets/</code>）</div>
     </header>
     <nav class='toc'><h2>目录</h2><ul><li><a href="#1-实验结论摘要">1. 实验结论（摘要）</a></li>
 <li class='sub'><a href="#11-dut-anti-uav公开可见光">1.1 DUT Anti-UAV（公开可见光）</a></li>
-<li class='sub'><a href="#13-visdrone-mot空中多目标">1.3 VisDrone-MOT（空中多目标）</a></li>
 <li><a href="#2-dut-公开数据集实验">2. DUT 公开数据集实验</a></li>
 <li class='sub'><a href="#21-数据与方法">2.1 数据与方法</a></li>
 <li class='sub'><a href="#22-检测指标">2.2 检测指标</a></li>
@@ -183,23 +204,26 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1.5rem 0; }
 <li class='sub'><a href="#35-真实采集追踪可视">3.5 真实采集追踪可视</a></li>
 <li class='sub'><a href="#36-合成困难原始录像">3.6 合成困难原始录像</a></li>
 <li class='sub'><a href="#37-合成困难追踪可视">3.7 合成困难追踪可视</a></li>
-<li><a href="#4-visdrone-mot-空中多目标">4. VisDrone-MOT 空中多目标</a></li>
-<li><a href="#5-产物路径汇总">5. 产物路径汇总</a></li>
-<li><a href="#6-后续建议">6. 后续建议</a></li></ul></nav>
+<li><a href="#4-产物路径汇总">4. 产物路径汇总</a></li>
+<li><a href="#5-后续建议">5. 后续建议</a></li></ul></nav>
     <main>
 
 <header id="title-block-header">
-<h1 class="title">反无人机视觉监测与追踪实验报告</h1>
+<h1 class="title">地对空反无人机视觉检测与追踪实验报告</h1>
 </header>
 <h1
-id="反无人机视觉监测与追踪实验报告">反无人机视觉监测与追踪实验报告</h1>
-<p><strong>实验平台</strong>：实验室 GPU
-服务器（<code>direct241</code>，6× RTX 2080 Ti）<br />
-<strong>任务目标</strong>：地对空 UAV <strong>检测 +
-追踪</strong>基线（公开 DUT、本机真实采集 + 合成困难数据、VisDrone
-多目标）<br />
+id="地对空反无人机视觉检测与追踪实验报告">地对空反无人机视觉检测与追踪实验报告</h1>
+<p><strong>任务方向</strong>：<strong>地对空反无人机监测</strong>（地面相机仰视监测空中无人机，单类
+<code>uav</code>）<br />
+<strong>实验平台</strong>：实验室 GPU 服务器（<code>direct241</code>，6×
+RTX 2080 Ti）<br />
+<strong>数据与范围</strong>：公开 DUT Anti-UAV、本机真实采集 +
+合成困难数据（可见光 / 红外双模态）<br />
 <strong>模型</strong>：YOLOv8n + ByteTrack<br />
 <strong>日期</strong>：2026-12-07</p>
+<blockquote>
+<p>说明：本报告仅覆盖<strong>地对空反无人机检测与追踪</strong>；无人机机载俯视地面人员/车辆任务属于另一独立方向，见<a href="../field_uav_project/">《空对地无人机郊野巡检目标检测与追踪实验报告》</a>，两套数据与权重完全独立。</p>
+</blockquote>
 <hr />
 <h2 id="1-实验结论摘要">1. 实验结论（摘要）</h2>
 <h3 id="11-dut-anti-uav公开可见光">1.1 DUT Anti-UAV（公开可见光）</h3>
@@ -267,9 +291,6 @@ id="反无人机视觉监测与追踪实验报告">反无人机视觉监测与�
 </tbody>
 </table>
 <p>可见光极小合成目标显著更难；红外合成整体更高，但极小目标定位精度（mAP50-95）仍下降。</p>
-<h3 id="13-visdrone-mot空中多目标">1.3 VisDrone-MOT（空中多目标）</h3>
-<p>验证集 mAP50 <strong>0.399</strong>（10
-类、航拍小目标）；路口序列可同时框出多车与行人。</p>
 <hr />
 <h2 id="2-dut-公开数据集实验">2. DUT 公开数据集实验</h2>
 <h3 id="21-数据与方法">2.1 数据与方法</h3>
@@ -816,41 +837,7 @@ alt="合成红外 mid" / loading="lazy"></a></p>
 </tbody>
 </table>
 <hr />
-<h2 id="4-visdrone-mot-空中多目标">4. VisDrone-MOT 空中多目标</h2>
-<table>
-<thead>
-<tr>
-<th>项</th>
-<th>内容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>数据</td>
-<td>train 7.6GB + val 1.5GB，<code>data/raw/visdrone_mot/</code></td>
-</tr>
-<tr>
-<td>训练</td>
-<td>每隔 15 帧抽样，1646/194，10 类，25 epoch，imgsz 1280</td>
-</tr>
-<tr>
-<td>验证</td>
-<td>P 0.492，R 0.405，<strong>mAP50 0.399</strong>，mAP50-95 0.208</td>
-</tr>
-<tr>
-<td>追踪</td>
-<td><code>uav0000137</code>（约 180 IDs）、<code>uav0000086</code>（约
-82 IDs）</td>
-</tr>
-</tbody>
-</table>
-<p><a class="media-link" href="assets/preview_visdrone/visdrone_crowd.gif" target="_blank" rel="noopener"><img src="assets/preview_visdrone/visdrone_crowd.gif"
-alt="VisDrone 路口多目标" / loading="lazy"></a></p>
-<p><a class="media-link" href="assets/preview_visdrone/visdrone_street.gif" target="_blank" rel="noopener"><img src="assets/preview_visdrone/visdrone_street.gif"
-alt="VisDrone 街道多目标" / loading="lazy"></a></p>
-<p>权重：<code>runs/detect/aerial_visdrone_mot_yolov8n/weights/best.pt</code></p>
-<hr />
-<h2 id="5-产物路径汇总">5. 产物路径汇总</h2>
+<h2 id="4-产物路径汇总">4. 产物路径汇总</h2>
 <table>
 <thead>
 <tr>
@@ -885,10 +872,6 @@ alt="VisDrone 街道多目标" / loading="lazy"></a></p>
 <td>本地 <code>preview_mixed/</code></td>
 </tr>
 <tr>
-<td>VisDrone 配图</td>
-<td>本地 <code>preview_visdrone/</code></td>
-</tr>
-<tr>
 <td>脚本</td>
 <td><code>scripts/build_mixed_yolo.py</code>、<code>run_mixed_train_test.sh</code>
 等</td>
@@ -896,7 +879,7 @@ alt="VisDrone 街道多目标" / loading="lazy"></a></p>
 </tbody>
 </table>
 <hr />
-<h2 id="6-后续建议">6. 后续建议</h2>
+<h2 id="5-后续建议">5. 后续建议</h2>
 <ol type="1">
 <li><strong>可见光极小目标</strong>：更大
 imgsz、YOLOv8s/P2、SAHI、提高合成 small 占比。</li>
@@ -908,10 +891,10 @@ imgsz、YOLOv8s/P2、SAHI、提高合成 small 占比。</li>
 官方跟踪仍以单目标为主。</li>
 </ol>
 <hr />
-<p><em>Markdown 预览可直接播放 GIF；AVI 请用本地播放器打开。</em></p>
+<p><em>Markdown 预览可直接播放 GIF；完整视频支持浏览器直接播放。</em></p>
 
     </main>
-    <footer>本地离线包 · 由实验报告 Markdown 自动生成 · 打开 index.html 即可浏览</footer>
+    <footer>河北省重点实验室 · 颠覆性技术项目 · 地对空反无人机检测追踪实验（与空对地无人机巡检模型独立）</footer>
   </div>
 </body>
 </html>
