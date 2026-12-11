@@ -1612,6 +1612,71 @@
     letter-spacing: 0.02em;
   }
 
+  .research-demos-label {
+    font-size: var(--text-sm);
+    color: var(--ink-light);
+    font-weight: 500;
+    margin: 18px 0 10px;
+    letter-spacing: 0.03em;
+  }
+
+  .research-demos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .research-demo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+  }
+
+  .research-demo-card:hover {
+    background: #fff;
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+  }
+
+  .research-demo-kicker {
+    font-size: var(--text-xs);
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .research-demo-title {
+    font-family: 'Noto Serif', serif;
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .research-demo-desc {
+    font-size: var(--text-sm);
+    color: var(--ink-light);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .research-demo-link {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: var(--text-xs);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
   .text-caption {
     font-size: var(--text-base);
     color: var(--ink-faint);
@@ -1645,7 +1710,7 @@
       min-width: 0;
       padding: 32px clamp(20px, 3vw, 40px) 48px;
     }
-    .teaching-grid, .awards-grid {
+    .teaching-grid, .awards-grid, .research-demos {
       grid-template-columns: 1fr;
     }
     .paper-item {
@@ -1979,6 +2044,21 @@
 <span class="research-tag">Collaborative Perception</span>
 <span class="research-tag">SLAM</span>
 <span class="research-tag">Multi-Agent RL</span>
+</div>
+<div class="research-demos-label">Featured Experimental Reports &amp; Demos</div>
+<div class="research-demos">
+<a class="research-demo-card" href="antiuav_project/" rel="noopener noreferrer" target="_blank">
+<span class="research-demo-kicker">Ground-to-Air · RGB / IR Dual-Modal</span>
+<span class="research-demo-title">Ground-to-Air Anti-UAV Visual Detection &amp; Tracking</span>
+<p class="research-demo-desc">Dual-modal visual detection and continuous tracking of aerial UAVs from ground viewpoints across public benchmarks, real-world recordings, and distant tiny-target evaluations.</p>
+<span class="research-demo-link">View Report ↗</span>
+</a>
+<a class="research-demo-card" href="field_uav_project/" rel="noopener noreferrer" target="_blank">
+<span class="research-demo-kicker">Air-to-Ground · RGB / Thermal Dual-Modal</span>
+<span class="research-demo-title">Air-to-Ground UAV Field Inspection Detection &amp; Tracking</span>
+<p class="research-demo-desc">Airborne multi-modal small-object detection and multi-object tracking for wilderness/border patrol and search-and-rescue scenarios evaluated on independent official benchmarks.</p>
+<span class="research-demo-link">View Report ↗</span>
+</a>
 </div>
 </section>
 <!-- RECRUIT -->

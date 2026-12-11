@@ -1614,6 +1614,71 @@
     letter-spacing: 0.02em;
   }
 
+  .research-demos-label {
+    font-size: var(--text-sm);
+    color: var(--ink-light);
+    font-weight: 500;
+    margin: 18px 0 10px;
+    letter-spacing: 0.03em;
+  }
+
+  .research-demos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .research-demo-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 16px;
+    background: var(--paper-warm);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 6px;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.18s ease, border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+  }
+
+  .research-demo-card:hover {
+    background: #fff;
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+    transform: translateY(-1px);
+  }
+
+  .research-demo-kicker {
+    font-size: var(--text-xs);
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  .research-demo-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .research-demo-desc {
+    font-size: var(--text-sm);
+    color: var(--ink-light);
+    line-height: 1.55;
+    margin: 0;
+  }
+
+  .research-demo-link {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: var(--text-xs);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
   .text-caption {
     font-size: var(--text-base);
     color: var(--ink-faint);
@@ -1646,7 +1711,7 @@
       min-width: 0;
       padding: 32px clamp(20px, 3vw, 40px) 48px;
     }
-    .teaching-grid, .awards-grid {
+    .teaching-grid, .awards-grid, .research-demos {
       grid-template-columns: 1fr;
     }
     .paper-item {
@@ -1990,6 +2055,21 @@
 <span class="research-tag">协同感知</span>
 <span class="research-tag">SLAM</span>
 <span class="research-tag">多智能体强化学习</span>
+</div>
+<div class="research-demos-label">专题实验与系统展示</div>
+<div class="research-demos">
+<a class="research-demo-card" href="antiuav_project/" rel="noopener noreferrer" target="_blank">
+<span class="research-demo-kicker">地对空 · 可见光 / 红外双模态</span>
+<span class="research-demo-title">地对空反无人机视觉检测与追踪</span>
+<p class="research-demo-desc">地面视角仰视监测空中来袭无人机，涵盖公开基准、真实双模态实拍及远距极小目标检测与持续追踪评测。</p>
+<span class="research-demo-link">查看实验报告 ↗</span>
+</a>
+<a class="research-demo-card" href="field_uav_project/" rel="noopener noreferrer" target="_blank">
+<span class="research-demo-kicker">空对地 · 可见光 / 热红外双模态</span>
+<span class="research-demo-title">空对地无人机郊野巡检目标检测与追踪</span>
+<p class="research-demo-desc">无人机机载俯视/斜视监测地面人员与车辆等小目标，涵盖多场景多模态独立测试集评估与多目标持续追踪演示。</p>
+<span class="research-demo-link">查看实验报告 ↗</span>
+</a>
 </div>
 </section>
 <!-- RECRUIT -->
