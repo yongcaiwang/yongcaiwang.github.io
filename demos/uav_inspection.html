@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>低空无人机 AI 智能巡检平台（SkyEye / 天巡智眼） — 系统演示 | 王永才</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&amp;family=Noto+Sans+SC:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-light: #4a4a6a;
+    --paper: #faf9f7;
+    --paper-warm: #f3f0ea;
+    --accent: #9b1b1b;
+    --accent-soft: #f0dada;
+    --border: #ddd8ce;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.75;
+    padding: 28px 20px 60px;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 20px; font-size: 0.9rem;
+  }
+  .back-links { display: flex; gap: 14px; flex-wrap: wrap; }
+  .back-links a {
+    color: var(--ink-light); text-decoration: none; font-weight: 500;
+  }
+  .back-links a:hover { color: var(--accent); }
+  .badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 3px 11px; border-radius: 999px; font-weight: 500;
+  }
+  h1 {
+    font-family: 'Noto Serif SC', serif; font-size: 1.65rem; line-height: 1.35; margin-bottom: 6px;
+  }
+  .sub { color: var(--ink-light); font-size: 0.95rem; margin-bottom: 20px; }
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 4px 24px rgba(26,26,46,0.08);
+  }
+  .video-box { background: #070f1d; aspect-ratio: 16 / 9; width: 100%; }
+  video { display: block; width: 100%; height: 100%; object-fit: contain; background: #070f1d; }
+  .content { padding: 22px 26px 26px; }
+  .desc { color: var(--ink-light); font-size: 0.96rem; margin-bottom: 16px; }
+  .chapters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .ch-btn {
+    appearance: none; border: 1px solid var(--border); background: var(--paper-warm);
+    color: var(--ink-light); font-size: 0.82rem; padding: 5px 11px; border-radius: 999px;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .ch-btn span { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-weight: 500; margin-right: 4px; }
+  .ch-btn:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--ink-light);
+    background: var(--paper); border: 1px solid var(--border); padding: 2px 9px; border-radius: 6px;
+  }
+  .actions {
+    display: flex; flex-wrap: wrap; gap: 10px; padding-top: 14px; border-top: 1px dashed var(--border);
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    font-size: 0.86rem; font-weight: 500; padding: 7px 16px; border-radius: 8px; transition: all 0.16s ease;
+  }
+  .btn.primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+  .btn.primary:hover { background: #7f1515; }
+  .btn.secondary { background: var(--paper-warm); color: var(--ink); border: 1px solid var(--border); }
+  .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="back-links">
+      <a href="../demos.html">← 返回系统演示导航</a>
+      <a href="../index.html">返回个人主页</a>
+    </div>
+    <span class="badge">2026 · 全栈实景平台 · 48s</span>
+  </div>
+  <h1>低空无人机 AI 智能巡检平台（SkyEye / 天巡智眼）</h1>
+  <p class="sub">端到端低空无人机指挥调度 · 四路 1080P 实时视觉追踪 · 20+ 自研低空 AI 算法中心</p>
+  <div class="card">
+    <div class="video-box">
+      <video id="demo-vid" controls preload="metadata" playsinline poster="uav_inspection_platform_poster.jpg">
+        <source src="uav_inspection_platform_demo.mp4" type="video/mp4"/>
+      </video>
+    </div>
+    <div class="content">
+      <p class="desc">系统面向低空智能感知与自主巡检场景构建，集成<strong>卫星态势飞控指挥大屏</strong>、<strong>四路 1080P 真实航拍并行 AI 检测与 ByteTrack 多目标追踪墙</strong>（支持点击满屏与无刷新无缝轮切）、<strong>SAHI 2×2 重叠切片远景野生动物与人员增强识别</strong>、<strong>航拍船舶尺度先验门控与屋顶误报抑制</strong>、<strong>媒体中心成果归档回放</strong>、<strong>AI 事件复核与工单全链路闭环管理</strong>，以及 <strong>20+ 自研低空 AI 算法中心</strong>（RTX 2080 Ti 实时推理）。</p>
+      <div class="chapters"><button type="button" class="ch-btn" onclick="var v=document.getElementById('demo-vid');v.currentTime=0;v.play();"><span>00:00</span> 飞控大屏</button>
+<button type="button" class="ch-btn" onclick="var v=document.getElementById('demo-vid');v.currentTime=9;v.play();"><span>00:09</span> 四分屏 AI 墙</button>
+<button type="button" class="ch-btn" onclick="var v=document.getElementById('demo-vid');v.currentTime=18;v.play();"><span>00:18</span> 满屏 SAHI 生态追踪</button>
+<button type="button" class="ch-btn" onclick="var v=document.getElementById('demo-vid');v.currentTime=25;v.play();"><span>00:25</span> 全屏轮切 · 滨江船舶</button>
+<button type="button" class="ch-btn" onclick="var v=document.getElementById('demo-vid');v.currentTime=31;v.play();"><span>00:31</span> 媒体成果中心</button>
+<button type="button" class="ch-btn" onclick="var v=document.getElementById('demo-vid');v.currentTime=36;v.play();"><span>00:36</span> AI 复核与工单闭环</button>
+<button type="button" class="ch-btn" onclick="var v=document.getElementById('demo-vid');v.currentTime=44;v.play();"><span>00:44</span> 20+ 自研算法中心</button></div>
+      <div class="tags"><span class="tag">AI-TOD / DeSARD / VisDrone</span>
+<span class="tag">SAHI 2×2 切片放大</span>
+<span class="tag">ByteTrack 多目标追踪</span>
+<span class="tag">MONET 多模态热红外</span>
+<span class="tag">CVPR'25 SET</span></div>
+      <div class="actions"><a class="btn primary" href="http://202.112.113.241:8099/" target="_blank" rel="noopener noreferrer">进入在线实时平台 ↗</a>
+<a class="btn secondary" href="uav_inspection_platform_demo.mp4" download="uav_inspection_platform_demo.mp4">下载高清演示视频 (MP4 · 8.3 MB)</a></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

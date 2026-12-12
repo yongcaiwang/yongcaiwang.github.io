@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>地对空巡检 · 反无人机多模态探测与追踪 — 系统演示 | 王永才</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&amp;family=Noto+Sans+SC:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --ink-light: #4a4a6a;
+    --paper: #faf9f7;
+    --paper-warm: #f3f0ea;
+    --accent: #9b1b1b;
+    --accent-soft: #f0dada;
+    --border: #ddd8ce;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.75;
+    padding: 28px 20px 60px;
+  }
+  .wrap { max-width: 1020px; margin: 0 auto; }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 20px; font-size: 0.9rem;
+  }
+  .back-links { display: flex; gap: 14px; flex-wrap: wrap; }
+  .back-links a {
+    color: var(--ink-light); text-decoration: none; font-weight: 500;
+  }
+  .back-links a:hover { color: var(--accent); }
+  .badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 3px 11px; border-radius: 999px; font-weight: 500;
+  }
+  h1 {
+    font-family: 'Noto Serif SC', serif; font-size: 1.65rem; line-height: 1.35; margin-bottom: 6px;
+  }
+  .sub { color: var(--ink-light); font-size: 0.95rem; margin-bottom: 20px; }
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 4px 24px rgba(26,26,46,0.08);
+  }
+  .video-box { background: #070f1d; aspect-ratio: 16 / 9; width: 100%; }
+  video { display: block; width: 100%; height: 100%; object-fit: contain; background: #070f1d; }
+  .content { padding: 22px 26px 26px; }
+  .desc { color: var(--ink-light); font-size: 0.96rem; margin-bottom: 16px; }
+  .chapters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .ch-btn {
+    appearance: none; border: 1px solid var(--border); background: var(--paper-warm);
+    color: var(--ink-light); font-size: 0.82rem; padding: 5px 11px; border-radius: 999px;
+    cursor: pointer; transition: all 0.16s ease;
+  }
+  .ch-btn span { font-family: 'JetBrains Mono', monospace; color: var(--accent); font-weight: 500; margin-right: 4px; }
+  .ch-btn:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+  .tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--ink-light);
+    background: var(--paper); border: 1px solid var(--border); padding: 2px 9px; border-radius: 6px;
+  }
+  .actions {
+    display: flex; flex-wrap: wrap; gap: 10px; padding-top: 14px; border-top: 1px dashed var(--border);
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    font-size: 0.86rem; font-weight: 500; padding: 7px 16px; border-radius: 8px; transition: all 0.16s ease;
+  }
+  .btn.primary { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+  .btn.primary:hover { background: #7f1515; }
+  .btn.secondary { background: var(--paper-warm); color: var(--ink); border: 1px solid var(--border); }
+  .btn.secondary:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="back-links">
+      <a href="../demos.html">← 返回系统演示导航</a>
+      <a href="../index.html">返回个人主页</a>
+    </div>
+    <span class="badge">C-UAS · 2026 · 30s</span>
+  </div>
+  <h1>地对空巡检 · 反无人机多模态探测与追踪</h1>
+  <p class="sub">可见光 + LWIR 热红外双模态 · DUT Anti-UAV 远距微小目标 · UE5 虚实融合仿真</p>
+  <div class="card">
+    <div class="video-box">
+      <video id="demo-vid" controls preload="metadata" playsinline poster="ground_to_air_antiuav_poster.jpg">
+        <source src="ground_to_air_antiuav_demo.mp4" type="video/mp4"/>
+      </video>
+    </div>
+    <div class="content">
+      <p class="desc">面向低空安防与反无人机（C-UAS）任务，构建融合<strong>可见光 + 热红外双模态</strong>与 <strong>UE5 虚实融合仿真</strong>的远距小目标探测与 ByteTrack 长时追踪管线，覆盖复杂天际线实测可见光、夜间低照度热红外、DUT Anti-UAV 远距微小目标及虚实双域对齐评测。</p>
+      <div class="chapters"><button type="button" class="ch-btn" onclick="var v=document.getElementById('demo-vid');v.currentTime=0;v.play();"><span>00:00</span> 实测可见光追踪</button>
+<button type="button" class="ch-btn" onclick="var v=document.getElementById('demo-vid');v.currentTime=8.5;v.play();"><span>00:08</span> 实测热红外追踪</button>
+<button type="button" class="ch-btn" onclick="var v=document.getElementById('demo-vid');v.currentTime=17;v.play();"><span>00:17</span> DUT 远距微小目标</button>
+<button type="button" class="ch-btn" onclick="var v=document.getElementById('demo-vid');v.currentTime=24;v.play();"><span>00:24</span> UE5 双域对比仿真</button></div>
+      <div class="tags"><span class="tag">可见光 + LWIR 热红外</span>
+<span class="tag">DUT Anti-UAV</span>
+<span class="tag">ByteTrack 长时锁定</span>
+<span class="tag">UE5 虚实融合</span></div>
+      <div class="actions"><a class="btn primary" href="../antiuav_project/index.html" target="_blank" rel="noopener noreferrer">打开完整实验报告 ↗</a>
+<a class="btn secondary" href="ground_to_air_antiuav_demo.mp4" download="ground_to_air_antiuav_demo.mp4">下载演示视频 (MP4 · 2.3 MB)</a></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
