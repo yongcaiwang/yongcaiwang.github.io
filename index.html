@@ -2858,6 +2858,8 @@
 </div>
 </div>
 </div>
+<details class="papers-early-fold">
+<summary>展开 2023 年及更早的论文</summary>
 <div class="year-group">
 <div class="year-label">2023</div>
 <div class="paper-item">
@@ -3347,6 +3349,7 @@
 </div>
 </div>
 </div>
+</details>
 </section>
 <!-- PROJECTS -->
 <section class="section" id="projects">
@@ -3418,6 +3421,10 @@
 <div class="project-meta"><span class="project-role">项目负责人</span><span class="meta-sep">·</span><span class="project-date">2023.12 — 2025.12</span></div>
 </div>
 </li>
+</ul>
+<details class="projects-early-fold">
+<summary>展开 2023 年及更早的项目</summary>
+<ul class="projects-list">
 <li class="project-item">
 <span class="project-period">2022<span>—2023</span></span>
 <div class="project-main">
@@ -3482,6 +3489,7 @@
 </div>
 </li>
 </ul>
+</details>
 </section>
 <!-- PATENTS -->
 <section class="section" id="patents">
@@ -3740,6 +3748,8 @@
   }
 
   function applyFilter() {
+    var earlyFold = section.querySelector('.papers-early-fold');
+    if (earlyFold && (level !== 'all' || topic !== 'all')) earlyFold.open = true;
     var visible = 0;
     var total = 0;
     section.querySelectorAll('.year-group').forEach(function (group) {
