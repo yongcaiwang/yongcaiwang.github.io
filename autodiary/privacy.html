@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 · 自动日记（AutoDiary）</title>
+  <link rel="icon" href="../familyshare/assets/diary_icon.svg" type="image/svg+xml">
+  <style>
+    :root { --ink:#1f2a24; --muted:#5a6960; --line:#e3ebe6; --bg:#f8faf9; --accent:#216e4e; }
+    body { margin:0; font:15px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); }
+    main { max-width:820px; margin:0 auto; padding:32px 20px 64px; background:#fff; min-height:100vh; box-sizing:border-box; }
+    h1 { font-size:26px; margin:0 0 8px; }
+    .meta { color:var(--muted); font-size:13px; margin:0 0 24px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+    h2 { font-size:18px; margin:28px 0 10px; color:var(--accent); }
+    p, li { margin:8px 0; }
+    ul { padding-left:20px; }
+    .box { background:#f2f8f5; border-left:4px solid var(--accent); padding:12px 16px; border-radius:6px; margin:16px 0; }
+    a { color:var(--accent); }
+    footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); display:flex; gap:16px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>自动日记（AutoDiary）隐私政策</h1>
+  <p class="meta">更新日期：2026年12月28日 · 生效日期：2026年12月28日 · 适用平台：Android / iOS</p>
+
+  <div class="box">
+    <strong>核心隐私承诺：</strong>自动日记（AutoDiary）是一款本地优先的个人生活自动记录工具。<strong>您的所有日记文字、停留地点、活动轨迹、运动步数、照片及历史自学习样本全部保存在您的手机本地私有目录中，不设云端账号，云端不保存任何用户数据。</strong>本应用不含任何广告 SDK、行为统计 SDK 或亲友共享功能。
+  </div>
+
+  <h2>一、我们如何收集与使用个人信息</h2>
+  <p>仅在您明确同意本隐私政策并按需授予对应系统权限后，本应用才会在本机处理以下信息：</p>
+  <ul>
+    <li><strong>位置信息（精确/大致位置、后台定位）</strong>：用于低功耗识别停留地点与停留时长，并在本机绘制当天活动路线图。定位坐标仅保存在您手机本地，不上传开发者服务器。打开地图查看路线时，地图底图向高德地图（Android）或苹果地图（iOS）请求区域瓦片，请求中不含您的日记文字与自定义地点名称。</li>
+    <li><strong>运动与健身（步数传感器 / 协处理器）</strong>：用于读取每日步数，辅助记录当天运动情况，数据仅保存在本机。</li>
+    <li><strong>相机与相册照片</strong>：仅在您主动拍照或选取照片时将压缩图片保存在本机私有目录。若开启千问视觉大模型分析，本应用会先重新编码压缩图片并<strong>彻底剥离 EXIF 元数据（含拍摄 GPS 坐标与设备信息）</strong>，仅发送脱敏图片与时间/文字上下文以即时生成活动短句。</li>
+    <li><strong>麦克风与语音识别</strong>：仅在您主动点击语音记录时使用，采用设备端离线中文语音识别（Android 内置 Vosk / iOS 优先设备端识别）转写文字，不上传、不保留原始录音文件。</li>
+    <li><strong>匿名随机设备标识（仅用于云端 AI 额度计数）</strong>：当您使用免配 Key 的云端千问服务时，应用会在本地生成一个随机无意义字符串（如 <code>ad_xxxx</code>，不采集 IMEI、IDFA、OAID、MAC 或手机号），仅用于在转发节点记录免费体验剩余次数或激活码权益。</li>
+  </ul>
+
+  <h2>二、大模型服务与云端零留存说明</h2>
+  <ul>
+    <li>本应用支持两种千问视觉大模型接入方式：<strong>（1）云端千问服务</strong>（由开发者转发至阿里云百炼千问接口，转发节点仅在内存中完成鉴权与透传，<strong>不落盘、不记录、不保存</strong>您的照片、提示词与日记内容）；<strong>（2）自带阿里云百炼 API Key</strong>（密钥经 Android Keystore / iOS Keychain 加密仅存于本机，直连阿里云百炼）。</li>
+    <li>您也可随时在「我 → 千问大模型设置」中一键停用大模型分析，停用后本应用完全离线运行，不影响日记、停留、步数、离线语音和拍照本地保存。</li>
+  </ul>
+
+  <h2>三、系统权限调用清单</h2>
+  <ul>
+    <li>位置权限（使用期间 / 始终）：用于低功耗记录停留地点与当天路线；拒绝后仍可手动记日记、拍照和语音记录。</li>
+    <li>身体活动 / 运动与健身权限：用于读取系统计步数据；拒绝后仅步数显示为 0。</li>
+    <li>相机 / 相册权限：仅在您主动拍照或选图时触发。</li>
+    <li>麦克风 / 语音识别权限：仅在您主动语音记录时触发。</li>
+    <li>网络权限：仅用于地图底图加载、可选大模型文字生成及额度查询。</li>
+  </ul>
+
+  <h2>四、第三方 SDK 与数据共享</h2>
+  <p>本应用<strong>未接入任何第三方广告、统计、推送或社交登录 SDK</strong>。我们不会向任何第三方出售、出租或共享您的个人日记与轨迹数据。</p>
+
+  <h2>五、数据存储、备份、删除与注销</h2>
+  <ul>
+    <li><strong>存储地点</strong>：所有业务数据均存储于您手机本地应用私有空间。</li>
+    <li><strong>本地归档与迁移</strong>：应用支持每 2 小时自动备份与随时手动导出 <code>.zip</code> 存档至本机下载/文件目录，方便您换机恢复。</li>
+    <li><strong>一键删除与“注销”</strong>：由于本应用不设云端账号，您随时可以在应用内「我 → 隐私、权限与备案 → 清除全部本机记录」中一键彻底清空本机全部停留、轨迹、步数、日记、照片与学习样本，或直接卸载应用即彻底清除全部本地数据。</li>
+  </ul>
+
+  <h2>六、未成年人保护</h2>
+  <p>若您为未满 14 周岁的未成年人，请在监护人的陪同与同意下阅读本政策并使用本应用。</p>
+
+  <h2>七、开发者信息与联系方式</h2>
+  <p>开发者：王永才（AutoDiary 个人开发者）<br>
+  联系邮箱：<a href="mailto:ycw@ruc.edu.cn">ycw@ruc.edu.cn</a><br>
+  官方网站：<a href="https://yongcaiwang.cn/autodiary/">https://yongcaiwang.cn/autodiary/</a></p>
+  <p>如您对本隐私政策有任何疑问、建议或隐私权利请求，请通过上述邮箱联系我们，我们将在 15 个工作日内予以回复处理。</p>
+
+  <footer>
+    <a href="./">返回自动日记首页</a>
+    <a href="terms.html">用户协议</a>
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">工信部备案查询</a>
+  </footer>
+</main>
+</body>
+</html>

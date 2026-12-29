@@ -10,3 +10,11 @@ banner-rias-1x2m-preview.png
 banner-rias-1x2m.png
 主要科研项目总结.md
 在职证明-王永才-2.pdf
+
+# Local-only captures. Publish the cropped family-stickers.webp instead.
+/familyshare/assets/full_*.jpg
+/familyshare/assets/screen_*.jpg
+
+# App installers are published on yongcaiwang.cn, not stored in this repo.
+*.apk
+*.ipa

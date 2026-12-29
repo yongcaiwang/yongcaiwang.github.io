@@ -1506,6 +1506,49 @@
     }
   }
 
+  /* ── APPS ───────────────────────────────── */
+  .app-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .app-card {
+    display: block;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow);
+    transition: border-color 0.18s, transform 0.18s;
+  }
+
+  .app-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .app-card strong {
+    display: block;
+    font-family: 'Noto Serif SC', serif;
+    font-size: var(--text-md);
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .app-card span {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 720px) {
+    .app-links { grid-template-columns: 1fr; }
+  }
+
   /* ── HOBBIES ────────────────────────────── */
   .hobbies-row {
     display: flex;
@@ -1973,6 +2016,7 @@
 <a href="students.html"><span class="nav-icon">◇</span> Supervised Students</a>
 <a href="#projects"><span class="nav-icon">◈</span> Research Projects</a>
 <a href="demos_en.html"><span class="nav-icon">▶</span> System Demos</a>
+<a href="#apps"><span class="nav-icon">▣</span> Apps</a>
 <a href="#patents"><span class="nav-icon">◫</span> Granted Patents</a>
 <div class="nav-section-label">Service &amp; Honors</div>
 <a href="#service"><span class="nav-icon">◐</span> Academic Service</a>
@@ -3546,6 +3590,23 @@
 <div class="award-item"><span class="award-year">2018</span>Research Excellence Award, RUC School of Information</div>
 <div class="award-item"><span class="award-year">2011</span>CWSN Best Paper Award</div>
 <div class="award-item"><span class="award-year">2009</span>Best Paper Award, Ubiquitous Computing and Communications Conference</div>
+</div>
+</section>
+<!-- APPS -->
+<section class="section" id="apps">
+<div class="section-header">
+<h2>Apps</h2>
+<div class="section-line"></div>
+</div>
+<div class="app-links">
+<a class="app-card" href="http://yongcaiwang.cn/autodiary/">
+<strong>AutoDiary</strong>
+<span>Automatically records daily trips and life notes. All data stays on the phone; the cloud stores nothing.</span>
+</a>
+<a class="app-card" href="http://yongcaiwang.cn/familyshare/">
+<strong>FamilyShare</strong>
+<span>Automatically generates daily activity notes for close family. The cloud only helps relatives connect and stores no user data.</span>
+</a>
 </div>
 </section>
 <!-- HOBBIES -->

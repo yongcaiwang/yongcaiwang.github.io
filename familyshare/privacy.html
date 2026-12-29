@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>隐私政策 · 至亲分享（FamilyShare）</title>
+  <link rel="icon" href="assets/share_icon.svg" type="image/svg+xml">
+  <style>
+    :root { --ink:#1f2a24; --muted:#5a6960; --line:#e3ebe6; --bg:#f8faf9; --accent:#216e4e; }
+    body { margin:0; font:15px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); }
+    main { max-width:820px; margin:0 auto; padding:32px 20px 64px; background:#fff; min-height:100vh; box-sizing:border-box; }
+    h1 { font-size:26px; margin:0 0 8px; }
+    .meta { color:var(--muted); font-size:13px; margin:0 0 24px; padding-bottom:16px; border-bottom:1px solid var(--line); }
+    h2 { font-size:18px; margin:28px 0 10px; color:var(--accent); }
+    p, li { margin:8px 0; }
+    ul { padding-left:20px; }
+    .box { background:#f2f8f5; border-left:4px solid var(--accent); padding:12px 16px; border-radius:6px; margin:16px 0; }
+    a { color:var(--accent); }
+    footer { margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:13px; color:var(--muted); display:flex; gap:16px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>至亲分享（FamilyShare / 至亲活动）隐私政策</h1>
+  <p class="meta">更新日期：2026年12月28日 · 生效日期：2026年12月28日 · 适用平台：Android / iOS</p>
+
+  <div class="box">
+    <strong>核心隐私承诺：</strong>至亲分享（安装后显示名称为「至亲活动」）专为家庭至亲日常关怀与私密互动设计。<strong>所有活动日记、轨迹与照片均存储于各家庭成员的手机本地；云端仅负责在至亲之间牵线建立连接与临时中转，不建立云端个人资料库，不长期留存您的个人数据，数据仅在您明确授权的至亲好友与至亲群内共享。</strong>本应用不含任何广告 SDK 或第三方行为追踪 SDK。
+  </div>
+
+  <h2>一、我们如何收集与使用信息</h2>
+  <ul>
+    <li><strong>位置与停留记录</strong>：用于低功耗记录每日停留地点与活动行程，帮助远方的子女了解老人日常活动情况。<strong>精确经纬度与原始轨迹仅存于本机，不会分享给亲友，也不会上传至公开平台</strong>；共享给授权至亲的仅为您允许的文字活动概要与脱敏照片。</li>
+    <li><strong>运动步数</strong>：读取系统计步传感器数据，用于展示每日运动量与日常健康状态。</li>
+    <li><strong>照片与大模型分析</strong>：主动拍摄或选择的照片压缩保存于本机。使用千问视觉大模型生成活动描述时，应用会先彻底去除 EXIF 定位及设备元数据，转发节点仅在内存中实时透传至阿里云百炼，不留存任何照片与文字；您也可使用自带百炼 API Key 直连。</li>
+    <li><strong>麦克风与语音消息</strong>：用于语音记事（离线优先转文字）以及在至亲单聊/群聊中发送语音消息。</li>
+    <li><strong>匿名 8 位数字 ID 与昵称/头像</strong>：用于在家庭成员间互相添加好友、建立至亲群并标识消息发送者，无需提供手机号、身份证号或真实姓名。</li>
+  </ul>
+
+  <h2>二、至亲共享与隐私控制权</h2>
+  <ul>
+    <li><strong>严格授权制</strong>：必须双方互相添加对方的 8 位数字 ID（或扫描/粘贴专属授权邀请）后才可互相查看活动与聊天，不向任何陌生人或公开社交网络展示。</li>
+    <li><strong>精细权限控制</strong>：您可随时为每位好友单独设置允许查看的天数、是否共享照片，或随时暂停共享、移除/屏蔽好友。</li>
+    <li><strong>本地优先、云端牵线</strong>：云端仅负责牵线与同步中转，不存储用户长期档案；历史记录均保存在各自手机本地。</li>
+  </ul>
+
+  <h2>三、权限调用清单</h2>
+  <ul>
+    <li>位置权限（使用期间 / 始终）：用于低功耗记录停留地点与后台状态保活。</li>
+    <li>运动与健身 / 身体活动权限：用于读取每日步数。</li>
+    <li>相机 / 相册权限：用于拍照记录日常活动、设置头像及在至亲群发照片。</li>
+    <li>麦克风 / 语音识别权限：用于语音日记转文字与发送至亲语音消息。</li>
+    <li>网络与局域网权限：用于同 Wi-Fi 发现与跨网至亲同步、可选大模型文字生成及地图底图加载。</li>
+  </ul>
+
+  <h2>四、数据删除、屏蔽与退出</h2>
+  <p>您可随时删除单条消息或照片、屏蔽/移除任意好友、退出至亲群，或在「我 → 隐私、权限与备案 → 清除全部本机记录」中一键清空本机全部数据；卸载应用后本机数据将随应用沙盒一并清除。</p>
+
+  <h2>五、开发者信息与联系方式</h2>
+  <p>开发者：王永才<br>
+  联系邮箱：<a href="mailto:ycw@ruc.edu.cn">ycw@ruc.edu.cn</a><br>
+  官方网站：<a href="https://yongcaiwang.cn/familyshare/">https://yongcaiwang.cn/familyshare/</a></p>
+
+  <footer>
+    <a href="./">返回至亲分享首页</a>
+    <a href="terms.html">用户协议与社区规范</a>
+    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">工信部备案查询</a>
+  </footer>
+</main>
+</body>
+</html>

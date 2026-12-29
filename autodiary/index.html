@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自动日记 · 自动记录每天的生活旅程</title>
+  <meta name="description" content="自动日记（AutoDiary）：结合地理位置、停留时间、运动步数与大模型照片理解，自动记录每天的行程与生活日记；所有数据全部保存在手机本地、云端不保存任何数据，彻底保护用户隐私，全天低功耗省电，适合长期积累与按年月回顾。">
+  <link rel="icon" href="../familyshare/assets/diary_icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../familyshare/assets/landing.css?v=4">
+  <script src="../familyshare/assets/presentation.js" defer></script>
+</head>
+<body class="diary">
+  <header class="bar">
+    <a class="brand" href="./"><img src="../familyshare/assets/diary_icon.svg" alt="">自动日记</a>
+    <button class="pill" data-present hidden>▶ PPT 版</button>
+  </header>
+  <main class="deck">
+    <section class="slide hero split">
+      <div>
+        <p class="kicker">AUTODIARY · 自动生活日记</p>
+        <h1>每天的旅程，<br>自动为你记下。</h1>
+        <p class="lead">融合地理位置、停留时间、运动步数与随手照片，由大模型智能串联每天的行程与生活点滴。相邻建筑切换也能分开识别并自动记一笔。所有数据全部保存在手机本地，云端不会保存任何数据，全天低功耗省电，安心沉淀经年的私人记忆。</p>
+        <ul class="tags" aria-label="核心特点">
+          <li>大模型智能记录</li>
+          <li>全本机存储 · 云端零留存</li>
+          <li>后台极省电</li>
+          <li>按年月长期回顾</li>
+        </ul>
+        <div class="actions">
+          <a class="pill primary" href="autodiary-android-0.6.64.apk" download>下载 Android APK</a>
+          <a class="pill" href="autodiary-ios-0.6.64.ipa" download>下载 iOS IPA</a>
+          <a href="#install">安装说明</a>
+        </div>
+        <p class="note">Android 10+ · iOS 16+ · 体验版。所有日记、轨迹与照片均保存在手机本地，云端不保存任何数据，不含亲友共享功能。</p>
+      </div>
+      <figure class="phone">
+        <img src="assets/shot-day.webp" width="720" height="1507" alt="自动日记的今日日记界面，有文字、活动记录和照片">
+        <figcaption>应用实际界面 · 内容为虚构示例</figcaption>
+      </figure>
+    </section>
+    <section class="slide">
+      <p class="kicker">01 / 核心思路</p>
+      <h2>安静运行在本地，把日子自动连成故事。</h2>
+      <div class="tiles four">
+        <article class="tile"><span>智能记录 · 多源感知</span><h3>大模型自动整理每日旅程</h3><p>结合地理位置、停留时长、运动步数与照片理解，自动记录每天的行程与生活片段；也支持离线语音补记，不用每天费心手动写日记。</p></article>
+        <article class="tile"><span>本地存储 · 隐私保障</span><h3>所有数据存本机，云端不保存任何数据</h3><p>轨迹、停留点、步数、照片与日记全部保存在手机本地，不设云端账号、不向云端同步或保存任何个人数据；调用大模型即时生成文字时也会去除定位与 EXIF，服务器不留存任何内容，彻底保证用户隐私。</p></article>
+        <article class="tile"><span>低功耗设计 · 非常省电</span><h3>全天候挂在后台，几乎无感耗电</h3><p>采用低功耗定位策略、硬件计步与按需采样，在不拖累手机续航的前提下持续记录每一天，让长期使用毫无负担。</p></article>
+        <article class="tile"><span>长期积累 · 岁月回望</span><h3>按年月回顾每段生活轨迹</h3><p>日复一日沉淀后，可按年、按月、按日翻看曾经走过的地方与生活记忆，越久越有意义；并支持本地自动与手动归档，换机轻松恢复。</p></article>
+      </div>
+    </section>
+    <section class="slide">
+      <p class="kicker">02 / 看看实际界面</p>
+      <h2>每一天的轨迹与点滴，都清晰留存。</h2>
+      <div class="shots">
+        <figure class="phone"><img src="assets/shot-places.webp" width="720" height="1507" loading="lazy" alt="停留位置列表和当天路线小地图"><figcaption>停留地点与时长</figcaption></figure>
+        <figure class="phone"><img src="assets/shot-route.webp" width="720" height="1507" loading="lazy" alt="全屏地图上的停留点和路线"><figcaption>当天路线与轨迹</figcaption></figure>
+        <figure class="phone"><img src="assets/shot-history.webp" width="720" height="1507" loading="lazy" alt="按年月日索引的历史日记列表"><figcaption>按年月回顾历史日记</figcaption></figure>
+      </div>
+      <p class="note">应用 0.6.64 实际运行界面，人物、地点、照片和内容均为虚构示例。</p>
+    </section>
+    <section class="slide" id="install">
+      <p class="kicker">03 / 下载与开始</p>
+      <h2>从今天起，给未来的自己留一份生活档案。</h2>
+      <p class="lead">安装后打开「今日日记」，定位、计步、拍照和语音权限按需开启。所有数据都只保存在你的手机本地，云端不会保存任何数据，一年后再回头翻看会格外有意思。</p>
+      <div class="actions">
+        <a class="pill primary" href="autodiary-android-0.6.64.apk" download>下载 Android · 0.6.64</a>
+        <a class="pill" href="autodiary-ios-0.6.64.ipa" download>下载 iOS IPA · 0.6.64</a>
+      </div>
+      <p class="note">Android 为独立发布签名体验包（旧测试版签名不同请先归档数据）。iPhone / iPad 的 .ipa 安装包需通过 AltStore、Sideloadly、爱思助手或 Xcode 签名安装。</p>
+    </section>
+  </main>
+  <footer class="footer"><a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="../familyshare/">想与家人分享日常？看看至亲分享 →</a><a href="/">返回王永才主页</a></footer>
+  <p class="visit-stats" aria-label="访问记录">访问记录：本页浏览 <span id="busuanzi_container_page_pv"><span id="busuanzi_value_page_pv">—</span></span> 次 · 访客 <span id="busuanzi_container_site_uv"><span id="busuanzi_value_site_uv">—</span></span> 人</p>
+  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+  <div class="presenter" aria-label="演示控制">
+    <button class="pill" id="previous">上一页</button>
+    <output id="count" aria-live="polite"></output>
+    <button class="pill" id="next">下一页</button>
+    <button class="pill" id="fullscreen">全屏</button>
+    <button class="pill" id="exit">退出演示</button>
+  </div>
+</body>
+</html>

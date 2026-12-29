@@ -1508,6 +1508,49 @@
     }
   }
 
+  /* ── APPS ───────────────────────────────── */
+  .app-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .app-card {
+    display: block;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: var(--shadow);
+    transition: border-color 0.18s, transform 0.18s;
+  }
+
+  .app-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  .app-card strong {
+    display: block;
+    font-family: 'Noto Serif SC', serif;
+    font-size: var(--text-md);
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+
+  .app-card span {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--ink-light);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 720px) {
+    .app-links { grid-template-columns: 1fr; }
+  }
+
   /* ── HOBBIES ────────────────────────────── */
   .hobbies-row {
     display: flex;
@@ -1986,6 +2029,7 @@
 <a href="students.html"><span class="nav-icon">◇</span> 指导学生</a>
 <a href="#projects"><span class="nav-icon">◈</span> 科研项目</a>
 <a href="demos.html"><span class="nav-icon">▶</span> 系统演示</a>
+<a href="#apps"><span class="nav-icon">▣</span> 应用作品</a>
 <a href="#patents"><span class="nav-icon">◫</span> 授权专利</a>
 <div class="nav-section-label">服务与荣誉</div>
 <a href="#service"><span class="nav-icon">◐</span> 学术服务</a>
@@ -3559,6 +3603,23 @@
 <div class="award-item"><span class="award-year">2018</span>中国人民大学信息学院科研先进个人</div>
 <div class="award-item"><span class="award-year">2011</span>CWSN 最佳论文奖</div>
 <div class="award-item"><span class="award-year">2009</span>Ubicomm 国际普适计算与通信大会最佳论文奖</div>
+</div>
+</section>
+<!-- APPS -->
+<section class="section" id="apps">
+<div class="section-header">
+<h2>应用作品</h2>
+<div class="section-line"></div>
+</div>
+<div class="app-links">
+<a class="app-card" href="http://yongcaiwang.cn/autodiary/">
+<strong>自动日记</strong>
+<span>自动记录每天的行程与生活日记。所有数据保存在手机本地，云端不保存任何数据。</span>
+</a>
+<a class="app-card" href="http://yongcaiwang.cn/familyshare/">
+<strong>至亲分享</strong>
+<span>自动生成至亲每天的活动记录，方便家人了解近况。云端只负责牵线，不存储用户数据。</span>
+</a>
 </div>
 </section>
 <!-- HOBBIES -->
